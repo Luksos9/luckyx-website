@@ -37,6 +37,7 @@
     if (path.indexOf('/courses/') === 0) return 'course';
     if (path.indexOf('/blog/') === 0) return 'blog';
     if (path === '/' || path === '/index.html') return 'home';
+    if (path === '/certifications.html') return 'hub';
     if (path === '/quiz.html') return 'quiz';
     if (path === '/compare.html') return 'compare';
     if (path === '/roadmap.html') return 'roadmap';
@@ -50,6 +51,8 @@
     if (link.dataset.trackPlacement) return link.dataset.trackPlacement;
     if (link.dataset.buyStage) return 'course-' + link.dataset.buyStage;
     if (link.closest('.latest-list')) return 'latest';
+    if (link.closest('.lx-library')) return 'hub';
+    if (link.closest('.lx-daily')) return 'daily';
     if (link.closest('.course-card')) return 'card';
     if (link.closest('.cta-section')) return 'final-cta';
     if (link.closest('.site-footer, .cp-footer')) return 'footer';

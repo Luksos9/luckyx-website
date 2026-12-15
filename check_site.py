@@ -90,8 +90,17 @@ def check_course_data():
     index = (ROOT / 'index.html').read_text(encoding='utf-8')
     compare = (ROOT / 'compare.html').read_text(encoding='utf-8')
     llms = (ROOT / 'llms.txt').read_text(encoding='utf-8')
+    hub = (ROOT / 'certifications.html').read_text(encoding='utf-8')
+    expected = sorted(c['slug'] for c in COURSES)
+    for name, page in [('index.html', index), ('certifications.html', hub)]:
+        daily = re.search(r'<script id="lx-exams" type="application/json">(.*?)</script>', page)
+        if not daily or sorted(x[0] for x in json.loads(daily[1])) != expected:
+            err(name, 'daily question list differs from data/courses.json')
     for c in COURSES:
         slug = c['slug']
+        entry = re.search(r'<article id="%s".*?</article>' % re.escape(slug), hub, re.S)
+        if not entry or ('%d questions' % c['questions']) not in entry[0] or ('/courses/%s.html#free-quiz' % slug) not in entry[0]:
+            err('certifications.html', 'missing or stale practice test for ' + slug)
         row = re.search(r'\{ title:"[^"]*", code:"%s", slug:"%s".*?\}' % (re.escape(c['code']), slug), index)
         if not row:
             err('index.html', 'missing course entry %s' % slug)

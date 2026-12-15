@@ -14,6 +14,10 @@
 - Author: Lukasz Szumilas — passed all 18 ServiceNow certification exams on the first attempt
 - Udemy sets the checkout price. Prices vary by market and promotion.
 
+## Practice tools
+- [ServiceNow certification hub](https://luckyx.dev/certifications.html) - 18 practice tests, study guides and a daily question from the free previews.
+- Readiness scores reflect preview answers only and do not estimate the probability of passing.
+
 ## Courses
 
 - [CIS Data Foundations / CSDM](https://luckyx.dev/courses/cis-data-foundations.html): 470 questions — CMDB health, CSDM, prerequisite for 7 other certs

@@ -2202,8 +2202,10 @@ h3.card-title,
 @media(max-width:620px){.hero .stats-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.hero .hero-links {display:grid;grid-template-columns:1fr 1fr;width:100%;margin-bottom:10px}.hero .hero-links a:nth-child(2){grid-column:1/-1;grid-row:2}.hero .hero-link {font-size:13px;padding:8px 0}.quick-tests a {padding:12px 14px}.hero .hero-brand {font-size:36px}.hero .hero-pill {font-size:11px}}
 </style>
 <script defer src="/analytics.js"></script>
+<link rel="stylesheet" href="/study.css">
+<script defer src="/study.js"></script>
 </head>
-<body>
+<body class="lx-shell">
 
 <a href="#courses" class="skip-link">Skip to practice tests</a>
 
@@ -2265,6 +2267,7 @@ h3.card-title,
   </div>
 </nav>
 
+<nav class="lx-nav" aria-label="Study links"><a href="/">Lucky <em>X</em></a><a href="/certifications.html">Certification hub</a><a href="#daily">Daily quiz</a><a class="lx-extra" href="/blog/">Study guides</a><a class="lx-extra" href="/compare.html">Compare</a></nav>
 <main>
 
 <!-- Hero -->
@@ -2276,18 +2279,27 @@ h3.card-title,
     <div class="hero-orb hero-orb-3"></div>
     <div class="hero-scan"></div>
   </div>
-  <div class="hero-pill"><span class="pulse"></span>Independent exam prep &bull; 18 certifications</div>
-  <div class="hero-brand" aria-hidden="true">Lucky <span class="x">X</span></div>
-  <h1 class="hero-title">ServiceNow practice tests with answers explained</h1>
-  <p class="hero-sub">Choose your exam and try five questions. See why each answer is right or wrong before you decide to buy.</p>
+  <div class="lx-split">
+    <div>
+      <span class="lx-tag">Independent exam prep &middot; 18 certifications</span>
+      <h1 class="hero-title">ServiceNow practice tests with answers explained</h1>
+      <p class="hero-sub">Pick your exam. Try five questions and see why each answer is right or wrong.</p>
   <nav class="quick-tests" aria-label="Start a free practice test"><a href="/courses/csa.html#free-quiz" data-preview="CSA">CSA <span aria-hidden="true">&rarr;</span></a><a href="/courses/cad.html#free-quiz" data-preview="CAD">CAD <span aria-hidden="true">&rarr;</span></a><a href="/courses/cis-data-foundations.html#free-quiz" data-preview="DF">CIS-DF <span aria-hidden="true">&rarr;</span></a><a href="/courses/cis-itsm.html#free-quiz" data-preview="ITSM">CIS-ITSM <span aria-hidden="true">&rarr;</span></a></nav>
   <div class="hero-links">
-    <a href="#courses" class="hero-link">Browse all courses &rarr;</a>
-    <a href="/quiz.html" class="hero-link">Which cert should I take first? &rarr;</a>
-    <a href="/compare.html" class="hero-link">Compare all 18 &rarr;</a>
+    <a href="#courses" class="hero-link">All 18 courses &rarr;</a>
+    <a href="/quiz.html" class="hero-link">Help me choose &rarr;</a>
+    <a href="/certifications.html" class="hero-link">Certification hub &rarr;</a>
   </div>
   <p class="hero-note">No account needed for the first 5 questions. Enter your email for 10 more.</p>
 
+    </div>
+    <section class="lx-daily" id="daily" aria-labelledby="lx-question">
+  <header><span class="lx-cert">Practice</span><h2 id="lx-question">Question of the day</h2><span class="lx-date"></span></header>
+  <div class="lx-daily-main"><p>Try one question from a free preview. The selection changes each day.</p></div>
+  <footer><span>Changes at local midnight</span><a class="lx-next" href="/courses/csa.html#free-quiz">Open CSA preview &rarr;</a></footer>
+</section>
+<script id="lx-exams" type="application/json">[["csa", "CSA"], ["cad", "CAD"], ["cis-data-foundations", "CIS-DF"], ["cis-itsm", "CIS-ITSM"], ["cis-spm", "CIS-SPM"], ["cis-csm", "CIS-CSM"], ["cis-grc-irm", "CIS-GRC"], ["cis-sir", "CIS-SIR"], ["cis-service-mapping", "CIS-SM"], ["cis-fsm", "CIS-FSM"], ["cis-ham", "CIS-HAM"], ["cis-sam", "CIS-SAM"], ["cis-hrsd", "CIS-HRSD"], ["cas-pa", "CAS-PA"], ["cis-vr", "CIS-VR"], ["cis-event-management", "CIS-EM"], ["cis-tprm", "CIS-TPRM"], ["cis-discovery", "CIS-Discovery"]]</script>
+  </div>
   <div class="stats-row">
     <div class="stat-item">
       <div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
@@ -2314,9 +2326,9 @@ h3.card-title,
 <section class="latest" id="latest" aria-labelledby="latest-title">
   <header><h2 id="latest-title">Latest updates</h2><time datetime="2026-12-15">December 15, 2026</time></header>
   <div class="latest-list">
-    <a href="/blog/csa-vs-cad.html#role-check"><strong>CSA or CAD first? &rarr;</strong><span>See how an admin and a developer would approach the same laptop request.</span></a>
-    <a href="/compare.html"><strong>Compare 18 practice tests &rarr;</strong><span>Check updated question counts and ratings before choosing a course.</span></a>
-    <a href="/courses/csa.html#free-quiz"><strong>Practice with a friend &rarr;</strong><span>Try five CSA questions, then copy the preview link to compare your reasoning.</span></a>
+    <a href="/certifications.html"><strong>Find your exam &rarr;</strong><span>Search 18 practice tests by name or topic and open the matching study guide.</span></a>
+    <a href="/courses/csa.html#free-quiz"><strong>See your readiness score &rarr;</strong><span>Answer five CSA questions to see what you missed and where to focus next.</span></a>
+    <a href="/blog/csa-vs-cad.html#role-check"><strong>CSA or CAD first? &rarr;</strong><span>See how an admin and a developer approach the same laptop request.</span></a>
   </div>
 </section>
 <section class="exam-index" aria-label="Practice test directory">

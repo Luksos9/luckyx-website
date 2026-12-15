@@ -746,6 +746,8 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 </style>
 <!-- /lx:css -->
 <script defer src="/analytics.js"></script>
+<link rel="stylesheet" href="/study.css">
+<script defer src="/study.js"></script>
 </head>
 <body>
 
@@ -759,10 +761,11 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 
   <a href="/" class="cp-back">
     <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-    Back to all practice tests
+    All practice tests
   </a>
 
   <nav aria-label="Breadcrumb">
+    <a class="lx-hub-link" href="/certifications.html">Certification hub &rarr;</a>
     <ol style="display:flex;gap:6px;list-style:none;font-size:0.8rem;color:var(--text-faint);margin-bottom:24px;">
       <li><a href="/" style="color:var(--text-dim)">Lucky X</a> &rsaquo;</li>
       <li><a href="/#courses" style="color:var(--text-dim)">Practice Tests</a> &rsaquo;</li>
@@ -885,6 +888,7 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 <!-- /lx:buybar -->
 
     </div>
+    <section class="lx-result" aria-live="polite" hidden data-guide="/certifications.html#cis-grc-irm"></section>
     <div class="quiz-stage" id="quizStage">
       <div class="quiz-card-stack">
 <div class="quiz-card" data-question-index="0" data-tier="1" id="qcard0">
