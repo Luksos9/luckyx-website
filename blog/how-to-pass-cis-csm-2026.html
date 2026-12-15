@@ -42,7 +42,7 @@
   "description": "Complete CIS-CSM study guide for 2026. Covers Customer Service Management domains, exam format, a 5-week study plan, PDI labs, and common mistakes to avoid.",
   "image": "https://luckyx.dev/og-image.png",
   "datePublished": "2026-03-17",
-  "dateModified": "2026-10-02",
+  "dateModified": "2026-12-15",
   "author": {
     "@type": "Person",
     "name": "Lucky X",
@@ -293,6 +293,7 @@ a:hover { text-decoration: underline; }
           <span>14 min read</span>
         </div>
         <h1>How to pass CIS-CSM in 2026</h1>
+      <p style="font-size:.92rem;line-height:1.55">Prices in this guide are examples. Udemy prices vary by country and promotion. <a href="/#courses">Try a free practice test</a> before you buy.</p>
         <p class="bp-subtitle">A complete breakdown of the CIS-Customer Service Management exam: what it tests, how the domains are weighted, and a 5-week plan to pass on your first attempt.</p>
       </header>
 
@@ -421,9 +422,9 @@ a:hover { text-decoration: underline; }
 
         <!-- MID-ARTICLE CTA -->
         <div class="bp-cta-box">
-          <p>The CIS-CSM practice test on Udemy has 340 questions mapped to all six exam domains. Every question includes a detailed explanation covering why the correct answer works and why each distractor fails. The course costs $9.99 with the referral link below.</p>
+          <p>The CIS-CSM practice test on Udemy has 340 questions mapped to all six exam domains. Every question includes a detailed explanation covering why the correct answer works and why each distractor fails. Check Udemy for the current course price.</p>
           <p>The exam costs $450. A retake costs $225. Spending $9.99 on preparation is the simplest math in certification planning.</p>
-          <a href="https://www.udemy.com/course/pass-your-servicenow-cis-customer-service-management-csm/?referralCode=211B4B7795C55DA7281A" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 340-question practice test ($9.99)</a>
+          <a href="https://www.udemy.com/course/pass-your-servicenow-cis-customer-service-management-csm/?referralCode=211B4B7795C55DA7281A" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 340-question practice test</a>
         </div>
 
 
@@ -559,7 +560,7 @@ a:hover { text-decoration: underline; }
           <div class="bp-author-avatar">LS</div>
           <div class="bp-author-info">
             <div class="bp-author-name">Written by Lukasz Szumilas</div>
-            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 10,000+ students on Udemy. I passed every exam I write about.</p>
+            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 22,000+ students on Udemy. I passed every exam I write about.</p>
             <a href="/about.html">About Lucky X</a>
           </div>
         </div>
@@ -607,14 +608,15 @@ document.getElementById('themeToggle').addEventListener('click', function() {
     e.preventDefault();
     var email = form.querySelector('input[type="email"]').value;
     if (!email) return;
-    var data = new FormData();
-    data.append('email_address', email);
-    data.append('api_key', 'x1gPqIj1iFC0OPrvMFrxag');
-    fetch('https://api.convertkit.com/v3/forms/9183962/subscribe', {
+    fetch('https://app.convertkit.com/forms/9183962/subscriptions', {
       method: 'POST',
-      body: data
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ email_address: email, fields: { source: 'blog-roadmap' } })
     })
-    .then(function(r) { return r.json(); })
+    .then(function(r) {
+      if (!r.ok) throw new Error('Subscription failed');
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', {source: 'blog-roadmap'});
+    })
     .then(function() {
       form.innerHTML = '<p style="color:var(--orange);font-weight:600;">Check your inbox for the roadmap PDF.</p>';
     })

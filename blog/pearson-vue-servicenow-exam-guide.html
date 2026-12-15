@@ -42,7 +42,7 @@
   "description": "Complete step-by-step guide to registering for ServiceNow certification exams through Pearson VUE. Covers account setup, test center vs online proctored, scheduling, exam day tips, and retake policies.",
   "image": "https://luckyx.dev/og-image.png",
   "datePublished": "2026-03-17",
-  "dateModified": "2026-10-02",
+  "dateModified": "2026-12-15",
   "author": {
     "@type": "Person",
     "name": "Lucky X",
@@ -586,8 +586,8 @@ a:hover { text-decoration: underline; }
         <!-- BOTTOM CTA -->
         <div class="bp-cta-box">
           <p>If you are planning to take CIS-DF, the free first-attempt offer ended June 30, 2026. The exam now costs $450, and retakes cost $225.</p>
-          <p>The Lucky X CIS-DF practice test covers all five exam domains with 470 questions and per-option explanations sourced from official Zurich documentation. At $9.99, it costs less than 5% of a single retake fee.</p>
-          <a href="https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the CIS-DF practice test ($9.99)</a>
+          <p>The Lucky X CIS-DF practice test covers all five exam domains with 470 questions and per-option explanations sourced from official Zurich documentation. Udemy shows your local price at checkout.</p>
+          <a href="https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the CIS-DF practice test</a>
         </div>
 
 
@@ -605,7 +605,7 @@ a:hover { text-decoration: underline; }
           <div class="bp-author-avatar">LS</div>
           <div class="bp-author-info">
             <div class="bp-author-name">Written by Lukasz Szumilas</div>
-            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 10,000+ students on Udemy. I passed every exam I write about.</p>
+            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 22,000+ students on Udemy. I passed every exam I write about.</p>
             <a href="/about.html">About Lucky X</a>
           </div>
         </div>
@@ -654,14 +654,15 @@ document.getElementById('themeToggle').addEventListener('click', function() {
     e.preventDefault();
     var email = form.querySelector('input[type="email"]').value;
     if (!email) return;
-    var data = new FormData();
-    data.append('email_address', email);
-    data.append('api_key', 'x1gPqIj1iFC0OPrvMFrxag');
-    fetch('https://api.convertkit.com/v3/forms/9183962/subscribe', {
+    fetch('https://app.convertkit.com/forms/9183962/subscriptions', {
       method: 'POST',
-      body: data
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ email_address: email, fields: { source: 'blog-roadmap' } })
     })
-    .then(function(r) { return r.json(); })
+    .then(function(r) {
+      if (!r.ok) throw new Error('Subscription failed');
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', {source: 'blog-roadmap'});
+    })
     .then(function() {
       form.innerHTML = '<p style="color:var(--orange);font-weight:600;">Check your inbox for the roadmap PDF.</p>';
     })

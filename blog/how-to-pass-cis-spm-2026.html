@@ -42,7 +42,7 @@
   "description": "Everything you need to pass CIS-Strategic Portfolio Management. Covers demand management, project portfolios, resource management, agile development, test management, domain weights, and a 5-week study plan.",
   "image": "https://luckyx.dev/og-image.png",
   "datePublished": "2026-03-17",
-  "dateModified": "2026-10-02",
+  "dateModified": "2026-12-15",
   "author": {
     "@type": "Person",
     "name": "Lucky X",
@@ -469,9 +469,9 @@ a:hover { text-decoration: underline; }
 
         <!-- MID-ARTICLE CTA -->
         <div class="bp-cta-box">
-          <p>The CIS-SPM practice test on Udemy has 350 questions mapped to all five domains. Every question includes a detailed explanation that references official ServiceNow documentation. The course costs $9.99 with the referral link below.</p>
+          <p>The CIS-SPM practice test on Udemy has 350 questions mapped to all five domains. Every question includes a detailed explanation that references official ServiceNow documentation. Check Udemy for the current course price.</p>
           <p>The exam costs $450. A retake costs $225. Preparation at this price point is the most efficient investment you can make before exam day.</p>
-          <a href="https://www.udemy.com/course/pass-your-servicenow-cis-strategic-portfolio-management-spm/?referralCode=D08240CA36DE435A8CD0" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 350-question practice test ($9.99)</a>
+          <a href="https://www.udemy.com/course/pass-your-servicenow-cis-strategic-portfolio-management-spm/?referralCode=D08240CA36DE435A8CD0" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 350-question practice test</a>
         </div>
 
 
@@ -588,16 +588,16 @@ a:hover { text-decoration: underline; }
 
         <p>Set up a PDI and activate the SPM plugins. Run the labs described in this guide. Hands-on practice catches configuration details that documentation alone misses.</p>
 
-        <p>For practice questions, the <a href="https://www.udemy.com/course/pass-your-servicenow-cis-strategic-portfolio-management-spm/?referralCode=D08240CA36DE435A8CD0" target="_blank" rel="sponsored noopener">CIS-SPM practice test on Udemy</a> has 350 questions with per-option explanations and source links. At $9.99, you are spending about 4% of what a single retake costs.</p>
+        <p>For practice questions, the <a href="https://www.udemy.com/course/pass-your-servicenow-cis-strategic-portfolio-management-spm/?referralCode=D08240CA36DE435A8CD0" target="_blank" rel="sponsored noopener">CIS-SPM practice test on Udemy</a> has 350 questions with per-option explanations and source links. Udemy shows your local price at checkout.</p>
 
         <p>The <a href="/blog/servicenow-certification-path-2026.html">certification path overview</a> maps how CIS-SPM connects to other certifications. If you plan to build a full certification portfolio, knowing the path matters.</p>
 
 
         <!-- BOTTOM CTA -->
         <div class="bp-cta-box">
-          <p>The CIS-SPM exam costs $450. A retake costs $225. The entire 350-question practice test costs $9.99.</p>
+          <p>The CIS-SPM exam costs $450. A retake costs $225. Check Udemy for the current course price.</p>
           <p>That is 4.4% of one retake fee, for a course that covers all five domains with explanations sourced from official ServiceNow documentation.</p>
-          <a href="https://www.udemy.com/course/pass-your-servicenow-cis-strategic-portfolio-management-spm/?referralCode=D08240CA36DE435A8CD0" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 350-question practice test ($9.99)</a>
+          <a href="https://www.udemy.com/course/pass-your-servicenow-cis-strategic-portfolio-management-spm/?referralCode=D08240CA36DE435A8CD0" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 350-question practice test</a>
         </div>
 
 
@@ -615,7 +615,7 @@ a:hover { text-decoration: underline; }
           <div class="bp-author-avatar">LS</div>
           <div class="bp-author-info">
             <div class="bp-author-name">Written by Lukasz Szumilas</div>
-            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 10,000+ students on Udemy. I passed every exam I write about.</p>
+            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 22,000+ students on Udemy. I passed every exam I write about.</p>
             <a href="/about.html">About Lucky X</a>
           </div>
         </div>
@@ -668,14 +668,15 @@ document.getElementById('themeToggle').addEventListener('click', function() {
     e.preventDefault();
     var email = form.querySelector('input[type="email"]').value;
     if (!email) return;
-    var data = new FormData();
-    data.append('email_address', email);
-    data.append('api_key', 'x1gPqIj1iFC0OPrvMFrxag');
-    fetch('https://api.convertkit.com/v3/forms/9183962/subscribe', {
+    fetch('https://app.convertkit.com/forms/9183962/subscriptions', {
       method: 'POST',
-      body: data
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ email_address: email, fields: { source: 'blog-roadmap' } })
     })
-    .then(function(r) { return r.json(); })
+    .then(function(r) {
+      if (!r.ok) throw new Error('Subscription failed');
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', {source: 'blog-roadmap'});
+    })
     .then(function() {
       form.innerHTML = '<p style="color:var(--orange);font-weight:600;">Check your inbox for the roadmap PDF.</p>';
     })

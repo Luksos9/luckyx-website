@@ -42,7 +42,7 @@
   "description": "ServiceNow salary data by certification level: CSA $118K, CAD $126K, Security $143K, Architect $163K. Salary ranges, demand signals, and how certifications impact earning potential.",
   "image": "https://luckyx.dev/og-image.png",
   "datePublished": "2026-03-17",
-  "dateModified": "2026-10-02",
+  "dateModified": "2026-12-15",
   "author": {
     "@type": "Person",
     "name": "Lucky X",
@@ -476,8 +476,8 @@ a:hover { text-decoration: underline; }
 
         <!-- MID-ARTICLE CTA -->
         <div class="bp-cta-box">
-          <p>Preparation costs less than 2% of what failure costs. Every Lucky X practice test is $9.99 with lifetime access. 18 certifications, 4,800+ questions. Each question includes per-option explanations sourced from official ServiceNow documentation.</p>
-          <a href="https://www.udemy.com/user/lucky-x/" target="_blank" rel="noopener" class="bp-cta-btn">Browse all practice tests ($9.99 each)</a>
+          <p>Preparation costs less than 2% of what failure costs. Check Udemy for the current course price. 18 certifications, 4,865 questions. Each question includes per-option explanations sourced from official ServiceNow documentation.</p>
+          <a href="https://www.udemy.com/user/lucky-x/" target="_blank" rel="noopener" class="bp-cta-btn">View practice test on Udemy</a>
         </div>
 
 
@@ -576,9 +576,9 @@ a:hover { text-decoration: underline; }
 
         <!-- BOTTOM CTA -->
         <div class="bp-cta-box">
-          <p>Every Lucky X practice test costs $9.99. A CIS exam costs $450. A retake costs $225. Preparation is the cheapest investment you can make in your ServiceNow career.</p>
-          <p>4,800+ questions across 18 certifications. Per-option explanations. Lifetime access. One retake fee buys 22 complete practice tests.</p>
-          <a href="https://www.udemy.com/user/lucky-x/" target="_blank" rel="noopener" class="bp-cta-btn">Browse all Lucky X practice tests ($9.99 each)</a>
+          <p>Check Udemy for the current course price. A CIS exam costs $450. A retake costs $225. Preparation is the cheapest investment you can make in your ServiceNow career.</p>
+          <p>4,865 questions across 18 certifications. Per-option explanations. Lifetime access. One retake fee buys 22 complete practice tests.</p>
+          <a href="https://www.udemy.com/user/lucky-x/" target="_blank" rel="noopener" class="bp-cta-btn">View practice test on Udemy</a>
         </div>
 
 
@@ -606,7 +606,7 @@ a:hover { text-decoration: underline; }
           <div class="bp-author-avatar">LS</div>
           <div class="bp-author-info">
             <div class="bp-author-name">Written by Lukasz Szumilas</div>
-            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 10,000+ students on Udemy. I passed every exam I write about.</p>
+            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 22,000+ students on Udemy. I passed every exam I write about.</p>
             <a href="/about.html">About Lucky X</a>
           </div>
         </div>
@@ -655,14 +655,15 @@ document.getElementById('themeToggle').addEventListener('click', function() {
     e.preventDefault();
     var email = form.querySelector('input[type="email"]').value;
     if (!email) return;
-    var data = new FormData();
-    data.append('email_address', email);
-    data.append('api_key', 'x1gPqIj1iFC0OPrvMFrxag');
-    fetch('https://api.convertkit.com/v3/forms/9183962/subscribe', {
+    fetch('https://app.convertkit.com/forms/9183962/subscriptions', {
       method: 'POST',
-      body: data
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ email_address: email, fields: { source: 'blog-roadmap' } })
     })
-    .then(function(r) { return r.json(); })
+    .then(function(r) {
+      if (!r.ok) throw new Error('Subscription failed');
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', {source: 'blog-roadmap'});
+    })
     .then(function() {
       form.innerHTML = '<p style="color:var(--orange);font-weight:600;">Check your inbox for the roadmap PDF.</p>';
     })

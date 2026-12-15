@@ -11,7 +11,7 @@
   });
 
   if (Object.keys(campaign).length) {
-    sessionStorage.setItem('luckyx_campaign', JSON.stringify(campaign));
+    try { sessionStorage.setItem('luckyx_campaign', JSON.stringify(campaign)); } catch (error) { /* storage disabled */ }
   } else {
     try {
       campaign = JSON.parse(sessionStorage.getItem('luckyx_campaign') || '{}');
@@ -84,6 +84,27 @@
 
   document.addEventListener('click', function (event) {
     var link = event.target.closest && event.target.closest('a[href]');
-    if (link) sendUdemyClick(link);
+    var share = event.target.closest && event.target.closest('[data-share-test]');
+    if (share) {
+      var url = new URL(window.location.pathname, window.location.origin);
+      url.search = 'utm_source=student&utm_medium=share&utm_campaign=free_preview';
+      url.hash = 'free-quiz';
+      function fallback() { window.prompt('Copy this link to share the free test', url.href); }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return fallback();
+      navigator.clipboard.writeText(url.href).then(function () {
+        share.textContent = 'Link copied';
+        window.setTimeout(function () { share.textContent = 'Copy link to free test'; }, 2400);
+        if (typeof window.gtag === 'function') window.gtag('event', 'share', {method: 'copy', content_type: 'practice_test', item_id: url.pathname});
+      }, fallback);
+      return;
+    }
+    if (!link) return;
+    if (link.hash === '#free-quiz' && typeof window.gtag === 'function') {
+      window.gtag('event', 'preview_click', {
+        destination_path: link.pathname,
+        placement: link.closest('.quick-tests') ? 'quick-tests' : link.closest('.exam-index') ? 'directory' : placementFor(link)
+      });
+    }
+    sendUdemyClick(link);
   }, true);
 })();

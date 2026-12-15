@@ -42,7 +42,7 @@
   "description": "ServiceNow now requires CIS-Data Foundations for 7 CIS certifications. Learn which certs are affected, key dates, what happens if you miss the deadline, and how to prepare.",
   "image": "https://luckyx.dev/og-image.png",
   "datePublished": "2026-03-17",
-  "dateModified": "2026-10-02",
+  "dateModified": "2026-12-15",
   "author": {
     "@type": "Person",
     "name": "Lucky X",
@@ -469,7 +469,7 @@ a:hover { text-decoration: underline; }
 
         <!-- MID-ARTICLE CTA -->
         <div class="bp-cta-box">
-          <p>The free exam window closed June 30, 2026. The CIS-DF practice test on Udemy has 470 questions covering all five exam domains. Every question includes a detailed explanation sourced from official Zurich documentation. Preparation costs $9.99. A failed retake costs $225.</p>
+          <p>The free exam window closed June 30, 2026. The CIS-DF practice test on Udemy has 470 questions covering all five exam domains. Every question includes a detailed explanation sourced from official Zurich documentation. You can try five questions for free. A failed retake costs $225.</p>
           <a href="/courses/cis-data-foundations.html" class="bp-cta-btn">See the CIS-DF practice test</a>
         </div>
 
@@ -544,7 +544,7 @@ a:hover { text-decoration: underline; }
 
         <p>Taking timed practice tests is not optional. Knowing material and performing under time pressure are different skills. 90 minutes for 60 questions sounds comfortable until you hit multi-select questions that require careful elimination of every option.</p>
 
-        <p>The <a href="/courses/cis-data-foundations.html">CIS-DF practice test</a> on Udemy has 470 questions mapped to all five domains. Every question includes a detailed explanation that references official Zurich documentation. At $9.99, the cost is less than 5% of a single retake fee.</p>
+        <p>The <a href="/courses/cis-data-foundations.html">CIS-DF practice test</a> on Udemy has 470 questions mapped to all five domains. Every question includes a detailed explanation that references official Zurich documentation. Udemy shows your local price at checkout.</p>
 
         <h3>Official resources</h3>
 
@@ -617,7 +617,7 @@ a:hover { text-decoration: underline; }
           <div class="bp-author-avatar">LS</div>
           <div class="bp-author-info">
             <div class="bp-author-name">Written by Lukasz Szumilas</div>
-            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 10,000+ students on Udemy. I passed every exam I write about.</p>
+            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 22,000+ students on Udemy. I passed every exam I write about.</p>
             <a href="/about.html">About Lucky X</a>
           </div>
         </div>
@@ -664,14 +664,15 @@ document.getElementById('themeToggle').addEventListener('click', function() {
     e.preventDefault();
     var email = form.querySelector('input[type="email"]').value;
     if (!email) return;
-    var data = new FormData();
-    data.append('email_address', email);
-    data.append('api_key', 'x1gPqIj1iFC0OPrvMFrxag');
-    fetch('https://api.convertkit.com/v3/forms/9183962/subscribe', {
+    fetch('https://app.convertkit.com/forms/9183962/subscriptions', {
       method: 'POST',
-      body: data
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ email_address: email, fields: { source: 'blog-roadmap' } })
     })
-    .then(function(r) { return r.json(); })
+    .then(function(r) {
+      if (!r.ok) throw new Error('Subscription failed');
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', {source: 'blog-roadmap'});
+    })
     .then(function() {
       form.innerHTML = '<p style="color:var(--orange);font-weight:600;">Check your inbox for the roadmap PDF.</p>';
     })

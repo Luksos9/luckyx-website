@@ -42,7 +42,7 @@
   "description": "Complete study guide for both CIS-SIR (Security Incident Response) and CIS-VR (Vulnerability Response). Domain weights, study plans, shared concepts, and practice test links for ServiceNow's SecOps track.",
   "image": "https://luckyx.dev/og-image.png",
   "datePublished": "2026-03-17",
-  "dateModified": "2026-10-02",
+  "dateModified": "2026-12-15",
   "author": {
     "@type": "Person",
     "name": "Lucky X",
@@ -706,7 +706,7 @@ a:hover { text-decoration: underline; }
         <div class="bp-cta-box">
           <p><strong>CIS Security Incident Response</strong>: 281 practice questions, with an explanation for every answer option.</p>
           <a href="https://www.udemy.com/course/pass-servicenow-cis-security-incident-response-sir/?referralCode=FF6F1DFCBBA2F3C7188D" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the SIR practice test</a>
-          <p><strong>CIS Vulnerability Response</strong>: 213 practice questions, with an explanation for every answer option.</p>
+          <p><strong>CIS Vulnerability Response</strong>: 214 practice questions, with an explanation for every answer option.</p>
           <a href="https://www.udemy.com/course/pass-your-servicenow-cis-vulnerability-response-vr-exam/?referralCode=EE503A8EA58C23039100" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the VR practice test</a>
           <p style="margin-top:14px"><a href="/courses/cis-sir.html#free-quiz">Try 15 free questions first</a></p>
         </div>
@@ -726,7 +726,7 @@ a:hover { text-decoration: underline; }
           <div class="bp-author-avatar">LS</div>
           <div class="bp-author-info">
             <div class="bp-author-name">Written by Lukasz Szumilas</div>
-            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 10,000+ students on Udemy. I passed every exam I write about.</p>
+            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 22,000+ students on Udemy. I passed every exam I write about.</p>
             <a href="/about.html">About Lucky X</a>
           </div>
         </div>
@@ -776,14 +776,15 @@ document.getElementById('themeToggle').addEventListener('click', function() {
     e.preventDefault();
     var email = form.querySelector('input[type="email"]').value;
     if (!email) return;
-    var data = new FormData();
-    data.append('email_address', email);
-    data.append('api_key', 'x1gPqIj1iFC0OPrvMFrxag');
-    fetch('https://api.convertkit.com/v3/forms/9183962/subscribe', {
+    fetch('https://app.convertkit.com/forms/9183962/subscriptions', {
       method: 'POST',
-      body: data
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ email_address: email, fields: { source: 'blog-roadmap' } })
     })
-    .then(function(r) { return r.json(); })
+    .then(function(r) {
+      if (!r.ok) throw new Error('Subscription failed');
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', {source: 'blog-roadmap'});
+    })
     .then(function() {
       form.innerHTML = '<p style="color:var(--orange);font-weight:600;">Check your inbox for the roadmap PDF.</p>';
     })

@@ -42,7 +42,7 @@
   "description": "Everything you need to pass CIS-Data Foundations. Covers CMDB, CSDM, exam format, domain weights, study timeline, and free practice questions.",
   "image": "https://luckyx.dev/og-image.png",
   "datePublished": "2026-03-17",
-  "dateModified": "2026-10-02",
+  "dateModified": "2026-12-15",
   "author": {
     "@type": "Person",
     "name": "Lucky X",
@@ -410,9 +410,9 @@ a:hover { text-decoration: underline; }
 
         <!-- MID-ARTICLE CTA -->
         <div class="bp-cta-box">
-          <p>The CIS-DF practice test on Udemy has 470 questions mapped to these five domains. Every question includes a detailed explanation that links back to official ServiceNow Zurich documentation. The course costs $9.99 with the referral link below.</p>
+          <p>The CIS-DF practice test on Udemy has 470 questions mapped to these five domains. Every question includes a detailed explanation that links back to official ServiceNow Zurich documentation. Check Udemy for the current course price.</p>
           <p>A first attempt costs $450 and a retake costs $225. Preparation is the cheapest insurance you can buy.</p>
-          <a href="https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 470-question practice test ($9.99)</a>
+          <a href="https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 470-question practice test</a>
         </div>
 
 
@@ -464,14 +464,14 @@ a:hover { text-decoration: underline; }
 
         <p>The official ServiceNow documentation for CIS-DF is at <a href="https://docs.servicenow.com" target="_blank" rel="noopener">docs.servicenow.com</a>. Filter by Zurich release. Read the CMDB, CSDM, Discovery, and Health sections in full. These are long reads, but the exam pulls directly from them.</p>
 
-        <p>For practice questions, the <a href="https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF" target="_blank" rel="sponsored noopener">CIS-DF practice test on Udemy</a> has 470 questions with per-option explanations and source links. At $9.99, the math is simple: you are spending under 5% of what a single retake costs.</p>
+        <p>For practice questions, the <a href="https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF" target="_blank" rel="sponsored noopener">CIS-DF practice test on Udemy</a> has 470 questions with per-option explanations and source links. Udemy shows your local price at checkout.</p>
 
 
         <!-- BOTTOM CTA -->
         <div class="bp-cta-box">
-          <p>A CIS-DF retake costs $225. The entire 470-question practice test costs $9.99.</p>
+          <p>A CIS-DF retake costs $225. Check Udemy for the current course price.</p>
           <p>That is 4.4% of one retake fee, for a course that covers all five domains with explanations sourced from official Zurich documentation.</p>
-          <a href="https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 470-question practice test ($9.99)</a>
+          <a href="https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 470-question practice test</a>
         </div>
 
 
@@ -489,7 +489,7 @@ a:hover { text-decoration: underline; }
           <div class="bp-author-avatar">LS</div>
           <div class="bp-author-info">
             <div class="bp-author-name">Written by Lukasz Szumilas</div>
-            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 10,000+ students on Udemy. I passed every exam I write about.</p>
+            <p>ServiceNow certified professional (CSA, CAD, CIS-ITSM, CIS-DF, and more). Creator of Lucky X practice tests used by 22,000+ students on Udemy. I passed every exam I write about.</p>
             <a href="/about.html">About Lucky X</a>
           </div>
         </div>
@@ -537,14 +537,15 @@ document.getElementById('themeToggle').addEventListener('click', function() {
     e.preventDefault();
     var email = form.querySelector('input[type="email"]').value;
     if (!email) return;
-    var data = new FormData();
-    data.append('email_address', email);
-    data.append('api_key', 'x1gPqIj1iFC0OPrvMFrxag');
-    fetch('https://api.convertkit.com/v3/forms/9183962/subscribe', {
+    fetch('https://app.convertkit.com/forms/9183962/subscriptions', {
       method: 'POST',
-      body: data
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ email_address: email, fields: { source: 'blog-roadmap' } })
     })
-    .then(function(r) { return r.json(); })
+    .then(function(r) {
+      if (!r.ok) throw new Error('Subscription failed');
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', {source: 'blog-roadmap'});
+    })
     .then(function() {
       form.innerHTML = '<p style="color:var(--orange);font-weight:600;">Check your inbox for the roadmap PDF.</p>';
     })
