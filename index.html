@@ -2171,6 +2171,15 @@ h3.card-title,
 .quick-tests a:hover {background:#993608;text-decoration:none}
 .quick-tests a:focus-visible,.exam-grid a:focus-visible {outline:3px solid var(--text);outline-offset:3px}
 .hero .hero-link {font-size:14px;color:var(--text);background:transparent;border:0;padding:8px}
+.latest {width:min(1080px,92%);margin:0 auto 24px;position:relative}
+.latest header {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.latest h2 {font-size:clamp(23px,3vw,32px);letter-spacing:-.04em}
+.latest time {color:var(--text-dim);font-size:14px}
+.latest-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.latest-list a {padding:22px;border:1px solid var(--border);border-radius:16px;background:var(--bg-raised);color:var(--text);text-decoration:none;line-height:1.55}
+.latest-list a:hover,.latest-list a:focus-visible {border-color:var(--orange)}
+.latest-list strong {display:block;font-size:19px;letter-spacing:-.025em;margin-bottom:6px}
+.latest-list span {color:var(--text-dim);font-size:15px}
 .exam-index {width:min(1080px,92%);margin:0 auto 40px;border:1px solid var(--border);border-radius:18px;padding:clamp(18px,3vw,34px);background:var(--bg-raised);position:relative}
 .exam-index summary {font-size:clamp(18px,2.2vw,24px);font-weight:700;cursor:pointer;letter-spacing:-.03em}
 .exam-index p {max-width:76ch;line-height:1.65;margin:14px 0;color:var(--text-dim)}
@@ -2300,6 +2309,14 @@ h3.card-title,
       <div class="stat-num" data-count-to="4.6" data-count-decimals="1">4.6</div>
       <div class="stat-lbl">Udemy rating</div>
     </div>
+  </div>
+</section>
+<section class="latest" id="latest" aria-labelledby="latest-title">
+  <header><h2 id="latest-title">Latest updates</h2><time datetime="2026-12-15">December 15, 2026</time></header>
+  <div class="latest-list">
+    <a href="/blog/csa-vs-cad.html#role-check"><strong>CSA or CAD first? &rarr;</strong><span>See how an admin and a developer would approach the same laptop request.</span></a>
+    <a href="/compare.html"><strong>Compare 18 practice tests &rarr;</strong><span>Check updated question counts and ratings before choosing a course.</span></a>
+    <a href="/courses/csa.html#free-quiz"><strong>Practice with a friend &rarr;</strong><span>Try five CSA questions, then copy the preview link to compare your reasoning.</span></a>
   </div>
 </section>
 <section class="exam-index" aria-label="Practice test directory">

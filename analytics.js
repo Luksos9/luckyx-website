@@ -20,6 +20,18 @@
     }
   }
 
+  var guide = '';
+  try {
+    if (window.location.pathname.indexOf('/blog/') === 0) {
+      sessionStorage.setItem('luckyx_guide', window.location.pathname);
+    }
+    guide = sessionStorage.getItem('luckyx_guide') || '';
+    if (current.has('utm_source') && window.location.pathname.indexOf('/blog/') !== 0) {
+      sessionStorage.removeItem('luckyx_guide');
+      guide = '';
+    }
+  } catch (error) { /* storage disabled */ }
+
   function pageType() {
     var path = window.location.pathname;
     if (path.indexOf('/courses/') === 0) return 'course';
@@ -37,6 +49,7 @@
   function placementFor(link) {
     if (link.dataset.trackPlacement) return link.dataset.trackPlacement;
     if (link.dataset.buyStage) return 'course-' + link.dataset.buyStage;
+    if (link.closest('.latest-list')) return 'latest';
     if (link.closest('.course-card')) return 'card';
     if (link.closest('.cta-section')) return 'final-cta';
     if (link.closest('.site-footer, .cp-footer')) return 'footer';
@@ -61,6 +74,7 @@
 
     var parameters = {
       page_path: window.location.pathname,
+      last_guide: guide,
       page_type: pageType(),
       destination_path: destination.pathname,
       placement: placementFor(link).slice(0, 60),
@@ -99,6 +113,9 @@
       return;
     }
     if (!link) return;
+    if (link.closest('.latest-list') && typeof window.gtag === 'function') {
+      window.gtag('event', 'latest_click', {destination_path: link.pathname});
+    }
     if (link.hash === '#free-quiz' && typeof window.gtag === 'function') {
       window.gtag('event', 'preview_click', {
         destination_path: link.pathname,

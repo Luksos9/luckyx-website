@@ -45,7 +45,7 @@
 - [ServiceNow Salary Guide 2026](https://luckyx.dev/blog/servicenow-salary-guide-2026.html)
 - [CIS-DF Mandate Explained](https://luckyx.dev/blog/cis-df-mandate-explained.html)
 - [CIS-DF vs CSA Comparison](https://luckyx.dev/blog/cis-df-vs-csa.html)
-- [CSA vs CAD Comparison](https://luckyx.dev/blog/csa-vs-cad.html)
+- [CSA vs CAD Comparison](https://luckyx.dev/blog/csa-vs-cad.html#role-check) - Admin and developer roles compared using one laptop request, with official exam blueprints and free previews.
 - [How to Pass CSA 2026](https://luckyx.dev/blog/how-to-pass-csa-2026.html)
 - [How to Pass CAD 2026](https://luckyx.dev/blog/how-to-pass-cad-2026.html)
 - [How to Pass CIS-DF 2026](https://luckyx.dev/blog/how-to-pass-cis-df-2026.html)
