@@ -160,6 +160,10 @@ a:hover { text-decoration: underline; }
 .bp-breadcrumb span { margin: 0 6px; }
 
 /* Grid: article + sidebar */
+@media (max-width: 1039px) {
+  .bp-article { min-width: 0; overflow-wrap: anywhere; }
+  .bp-body table { display: block; overflow-x: auto; }
+}
 .bp-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
 @media (min-width: 1040px) {
   .bp-grid { grid-template-columns: 1fr 220px; }
@@ -558,7 +562,7 @@ a:hover { text-decoration: underline; }
 
         <p>CIS-DF changed the certification landscape more than any other single update. Seven CIS certifications now require it as a hard prerequisite. If you hold any of those seven, you must pass CIS-DF by December 31, 2026 or your certification expires. If that happens, you need to retake both CIS-DF and the original CIS exam.</p>
 
-        <p>The free first attempt ended June 30, 2026. The exam now costs $450, with retakes at $225. If you are going to need CIS-DF at any point in the next two years, take it before the 2027 enforcement date.</p>
+        <p>The general CIS-DF offer ended on June 30, 2026. Holders of at least one of the seven affected certifications can register for a free first CIS-DF attempt through December 31, 2026. See <a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0013315">ServiceNow KB0013315</a>. The standard fee is $450 for a first attempt and $225 for a retake.</p>
 
         <p>For the full breakdown of CIS-DF exam format, domain weights, and a 4-week study plan, read the <a href="/blog/how-to-pass-cis-df-2026.html">CIS-DF study guide</a>.</p>
 
@@ -667,12 +671,12 @@ a:hover { text-decoration: underline; }
 
         <p>Collecting certifications without depth. Three CIS certs at surface level is worth less on the job market than one CIS cert with deep implementation experience. Employers hire for project delivery, not badge counts. Pick one specialization and go deep before broadening.</p>
 
-        <p>Waiting too long for CIS-DF. The deadline for existing cert holders is December 31, 2026, and enforcement for new registrations starts January 1, 2027. Both of these dates are closer than they feel. If CIS-DF is anywhere in your future plan, move it to now.</p>
+        <p><strong>Confusing registration with passing.</strong> To keep each affected certification, you must earn CIS-DF by December 31, 2026. A 2027 appointment does not prevent expiry.</p>
 
 
         <h2 id="recommendation">The recommendation</h2>
 
-        <p>If you are new to ServiceNow: <strong>start with CSA</strong>. It is the foundation of everything. Once you pass CSA, pick a CIS specialization based on the module you work with or the job market you want to enter. If that CIS cert requires CIS-DF, take CIS-DF before the 2027 enforcement date.</p>
+        <p>If you are new to ServiceNow: <strong>start with CSA</strong>. It is the foundation of everything. Once you pass CSA, pick a CIS specialization based on the module you work with or the job market you want to enter. If that CIS cert requires CIS-DF, pass CIS-DF before you register for that exam.</p>
 
         <p>If you already have CSA and want to specialize: <strong>take CIS-DF now</strong>, then your target CIS certification. The "ITSM plus one" pattern is what gets you hired. CIS-ITSM is the most common next step, but GRC/IRM and SecOps have less competition and are growing faster.</p>
 

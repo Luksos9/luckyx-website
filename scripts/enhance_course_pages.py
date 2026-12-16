@@ -74,6 +74,8 @@ def exam_fee_sentence(course):
         return 'The exam costs $300 for a first attempt and $150 for a retake.'
     if course['slug'] == 'cas-pa':
         return None
+    if course['slug'] == 'cis-data-foundations':
+        return 'The standard fee is $450 for a first attempt and $225 for a retake. The general CIS-DF offer ended on June 30, 2026. Holders of at least one of the seven affected certifications can register for a free first CIS-DF attempt through December 31, 2026. To keep each affected certification, you must earn CIS-DF by December 31, 2026. A 2027 appointment does not prevent expiry. See <a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0013315">ServiceNow KB0013315</a>.'
     return 'The exam costs $450 for a first attempt and $225 for a retake.'
 
 
@@ -93,10 +95,10 @@ def faq_items(course):
         items.append(('How much does the real %s exam cost?' % code, fee + ' Fees can change, so check ServiceNow University before you register.'))
     if course['requires_df']:
         items.append(('Do I need CIS-DF before %s?' % code,
-                      'Yes. From January 1, 2027 you cannot register for this exam without CIS-DF. If you already hold this certification, you must pass CIS-DF by December 31, 2026. See the <a href="/courses/cis-data-foundations.html">CIS-DF practice test</a>.'))
+                      'Yes. Pass CIS-DF before registering for or scheduling this exam. Holders of an affected certification can register for a free first CIS-DF attempt through December 31, 2026. Earn CIS-DF by that date to keep the certification. A 2027 booking is too late. See the <a href="/blog/cis-df-mandate-explained.html">CIS-DF rules</a>.'))
     if course['slug'] == 'cis-data-foundations':
         items.append(('Which certifications require CIS-DF?',
-                      'Seven CIS certifications: ITSM, Discovery, HAM, SAM, Service Mapping, SIR, and VR. From January 1, 2027 you cannot register for them without CIS-DF. Holders of those certifications must pass CIS-DF by December 31, 2026.'))
+                      'ITSM, Discovery, HAM, SAM, Service Mapping, SIR and VR. Pass CIS-DF before you register for or schedule any of these exams.'))
     items.append(('Which certification should I take first?',
                   'Most people start with CSA. If you are unsure, take the <a href="/quiz.html">2-minute recommendation quiz</a> or read the <a href="/blog/which-servicenow-certification-first.html">certification path guide</a>.'))
     return items
@@ -142,7 +144,7 @@ def bottom_html(course):
 def path_html(course):
     lines = ['<div class="cp-path">']
     if course['requires_df']:
-        lines.append('  <p><strong>Before you start:</strong> CIS-DF is a prerequisite for this exam from Jan 1, 2027. <a href="/courses/cis-data-foundations.html">See the CIS-DF practice test</a>.</p>')
+        lines.append('  <p><strong>Before you start:</strong> Pass CIS-DF before booking this exam. <a href="/courses/cis-data-foundations.html">See the CIS-DF practice test</a>.</p>')
     lines.append('  <p><strong>Next step:</strong> %s.</p>' % link(course['next_slug']))
     lines.append('</div>')
     return '\n'.join(lines)

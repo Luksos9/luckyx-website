@@ -176,6 +176,10 @@ a:hover { text-decoration: underline; }
 .bp-breadcrumb span { margin: 0 6px; }
 
 /* Grid: article + sidebar */
+@media (max-width: 1039px) {
+  .bp-article { min-width: 0; overflow-wrap: anywhere; }
+  .bp-body table { display: block; overflow-x: auto; }
+}
 .bp-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
 @media (min-width: 1040px) {
   .bp-grid { grid-template-columns: 1fr 220px; }
@@ -296,7 +300,7 @@ a:hover { text-decoration: underline; }
 
       <div class="bp-body">
 
-        <p>ServiceNow certifications cost real money. CSA and CAD exams are $300 each, with $150 retakes. Every CIS exam is $450, with retakes at $225. <a href="/blog/how-to-pass-cis-df-2026.html">CIS-Data Foundations</a> had a free first attempt through June 30, 2026. That offer has ended, so it now costs $450 like the rest.</p>
+        <p>CSA and CAD exams are $300 each, with $150 retakes. Standard CIS fees are $450 for the first attempt and $225 for a retake. The general <a href="/blog/how-to-pass-cis-df-2026.html">CIS-DF</a> offer ended on June 30, 2026. Holders of at least one of the seven affected certifications can register for a free first CIS-DF attempt through December 31, 2026. See <a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0013315">ServiceNow KB0013315</a>.</p>
 
         <p>Those numbers make preparation the cheapest investment you can make. A $10 practice test and 40 hours of focused study can save you hundreds of dollars in retake fees. But the way you study matters more than the hours you log. Reading documentation for 80 hours without touching a keyboard will not prepare you. Taking practice tests without reviewing explanations will not prepare you either.</p>
 
@@ -571,7 +575,7 @@ a:hover { text-decoration: underline; }
 
         <h3>CIS-DF (CIS-Data Foundations)</h3>
 
-        <p>CIS-DF is the mandatory CMDB and CSDM exam. It tests data governance, CMDB health, data ingestion, and CSDM layer knowledge. The exam has about 60 questions and costs $450, with $225 retakes (the free first-attempt offer ended June 30, 2026).</p>
+        <p>CIS-DF is the mandatory CMDB and CSDM exam. It tests data governance, CMDB health, data ingestion, and CSDM layer knowledge. The exam has about 60 questions and has a standard fee of $450, with $225 retakes.</p>
 
         <p>For CIS-DF, the Govern domain alone carries 35% of the score. Phase 1 study time should be weighted heavily toward governance, health policies, and data certification. Phase 2 should include exploring the CMDB workspace, health dashboards, and CI class manager in your PDI.</p>
 
@@ -588,7 +592,7 @@ a:hover { text-decoration: underline; }
 
         <!-- BOTTOM CTA -->
         <div class="bp-cta-box">
-          <p>CIS-Data Foundations is a $450 exam, and its free first-attempt offer ended June 30, 2026. If you are planning to earn one of the seven CIS certifications that require it, CIS-DF is the prerequisite you need to clear first.</p>
+          <p>Pass CIS-DF before you register for or schedule any of the seven affected exams. Check the <a href="/blog/cis-df-mandate-explained.html">CIS-DF eligibility rules</a> before paying.</p>
           <p>The <a href="/courses/cis-data-foundations.html">CIS-DF practice test</a> has 470 questions mapped to all five exam domains, with per-option explanations sourced from official Zurich documentation.</p>
           <a href="/courses/cis-data-foundations.html" class="bp-cta-btn">Prepare for CIS-DF</a>
         </div>

@@ -160,6 +160,10 @@ a:hover { text-decoration: underline; }
 .bp-breadcrumb span { margin: 0 6px; }
 
 /* Grid: article + sidebar */
+@media (max-width: 1039px) {
+  .bp-article { min-width: 0; overflow-wrap: anywhere; }
+  .bp-body table { display: block; overflow-x: auto; }
+}
 .bp-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
 @media (min-width: 1040px) {
   .bp-grid { grid-template-columns: 1fr 220px; }
@@ -462,7 +466,7 @@ a:hover { text-decoration: underline; }
 
         <!-- BOTTOM CTA -->
         <div class="bp-cta-box">
-          <p><strong>CIS-Data Foundations is no longer free.</strong> ServiceNow's free first attempt for the CIS-DF exam ended June 30, 2026. The exam now costs $450 per attempt with retakes at $225. If you are planning to earn one of the seven CIS certifications that require it, CIS-DF is the mandatory prerequisite, so budget for it.</p>
+          <p><strong>CIS-DF exam fees.</strong> The standard fee is $450 for a first attempt and $225 for a retake. The general CIS-DF offer ended on June 30, 2026. Holders of at least one of the seven affected certifications can register for a free first CIS-DF attempt through December 31, 2026. See <a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0013315">ServiceNow KB0013315</a>.</p>
           <p>The <a href="/courses/cis-data-foundations.html">CIS-DF practice test</a> has 470 domain-aligned questions with per-option explanations sourced from official Zurich documentation.</p>
           <a href="/courses/cis-data-foundations.html" class="bp-cta-btn">See the CIS-DF course details</a>
         </div>

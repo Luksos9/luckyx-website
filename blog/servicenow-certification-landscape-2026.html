@@ -160,6 +160,10 @@ a:hover { text-decoration: underline; }
 .bp-breadcrumb span { margin: 0 6px; }
 
 /* Grid: article + sidebar */
+@media (max-width: 1039px) {
+  .bp-article { min-width: 0; overflow-wrap: anywhere; }
+  .bp-body table { display: block; overflow-x: auto; }
+}
 .bp-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
 @media (min-width: 1040px) {
   .bp-grid { grid-template-columns: 1fr 220px; }
@@ -365,7 +369,7 @@ a:hover { text-decoration: underline; }
         <!-- ========== SECTION 3: CIS-DF MANDATE ========== -->
         <h2 id="cis-df-mandate">CIS-DF mandate</h2>
 
-        <p>The free first attempt for CIS-DF ended June 30, 2026. A first attempt now costs $450, and a retake costs $225.</p>
+        <p>The general CIS-DF offer ended on June 30, 2026. Holders of at least one of the seven affected certifications can register for a free first CIS-DF attempt through December 31, 2026. See <a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0013315">ServiceNow KB0013315</a>. The standard fee is $450 for a first attempt and $225 for a retake.</p>
 
         <p>Existing holders of the 7 affected CIS certs (ITSM, Discovery, HAM, SAM, Service Mapping, SIR, VR) must pass CIS-DF by December 31, 2026. If they miss that deadline, their certifications expire. They would then need to retake both CIS-DF and the original CIS exam. This also puts higher-level credentials at risk, because CTA requires 2 active CIS certs.</p>
 
@@ -373,7 +377,7 @@ a:hover { text-decoration: underline; }
 
         <p>The CIS-DF prerequisite enforcement was temporarily suspended but that suspension ended on January 31, 2026. The prerequisite is now fully enforced for all 7 affected certifications.</p>
 
-        <p class="bp-source">Sources: <a href="https://www.servicenow.com/community/developer-blog/big-news-cis-data-foundations-exam-is-now-free-here-s-everything/ba-p/3444289" target="_blank" rel="noopener">ServiceNow Community developer blog</a>, <a href="https://nowben.com/servicenow-introduces-mandatory-cis-data-foundations-certification/" target="_blank" rel="noopener">NowBen CIS-DF mandate</a></p>
+        <p class="bp-source">Source: <a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0013315">ServiceNow KB0013315</a></p>
 
 
         <!-- MID-ARTICLE CTA -->

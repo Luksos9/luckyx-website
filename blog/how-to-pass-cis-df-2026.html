@@ -177,6 +177,10 @@ a:hover { text-decoration: underline; }
 .bp-breadcrumb span { margin: 0 6px; }
 
 /* Grid: article + sidebar */
+@media (max-width: 1039px) {
+  .bp-article { min-width: 0; overflow-wrap: anywhere; }
+  .bp-body table { display: block; overflow-x: auto; }
+}
 .bp-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
 @media (min-width: 1040px) {
   .bp-grid { grid-template-columns: 1fr 220px; }
@@ -305,16 +309,15 @@ a:hover { text-decoration: underline; }
 
         <p>CIS-DF is already a mandatory prerequisite for seven CIS certifications: ITSM, Discovery, HAM, SAM, Service Mapping, SIR, and VR. If you plan to earn any of those, you must pass CIS-DF first. If you already hold one, you need CIS-DF by December 31, 2026 or your certification expires.</p>
 
-        <p>That makes it the single most important ServiceNow certification to hold going into 2027.</p>
 
 
         <h2 id="why-it-matters">Why CIS-DF matters right now</h2>
 
-        <p>The December 31, 2026 deadline for existing cert holders creates a narrow window. Everyone who holds ITSM, Discovery, HAM, SAM, Service Mapping, SIR, or VR needs to pass CIS-DF before the end of this year. Exam slots, study resources, and retake availability will all tighten.</p>
+        <p>For existing holders, registration alone does not meet the deadline. A 2027 exam appointment will not keep those certifications active. See <a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0013315">ServiceNow KB0013315</a>.</p>
 
-        <p>The financial side is worth understanding too. ServiceNow's free first attempt for CIS-DF ended June 30, 2026, so the exam now costs $450 per attempt, with retakes at $225. Passing on your first attempt instead of paying for a retake keeps $225 in your pocket.</p>
+        <p>The general CIS-DF offer ended on June 30, 2026. Holders of at least one of the seven affected certifications can register for a free first CIS-DF attempt through December 31, 2026. See <a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0013315">ServiceNow KB0013315</a>. The standard fee is $450 for a first attempt and $225 for a retake.</p>
 
-        <p>And for career positioning: anyone who has CIS-DF on their profile before the mandate hits signals to hiring managers that they plan ahead. Demand for this cert is spiking right now. Being early puts you ahead of the wave, not caught in it.</p>
+        <p>For example, if you want to book CIS-ITSM for the first time, you must pass CIS-DF before you can register for CIS-ITSM.</p>
 
 
         <h2 id="exam-format">Exam format and logistics</h2>
@@ -411,7 +414,7 @@ a:hover { text-decoration: underline; }
         <!-- MID-ARTICLE CTA -->
         <div class="bp-cta-box">
           <p>The CIS-DF practice test on Udemy has 470 questions mapped to these five domains. Every question includes a detailed explanation that links back to official ServiceNow Zurich documentation. Check Udemy for the current course price.</p>
-          <p>A first attempt costs $450 and a retake costs $225. Preparation is the cheapest insurance you can buy.</p>
+          <p>The first-attempt offer does not cover retakes. A retake costs $225.</p>
           <a href="https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 470-question practice test</a>
         </div>
 

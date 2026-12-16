@@ -84,7 +84,7 @@ def sentence_prefix(text, limit=200):
 
 
 META_OVERRIDES = {
-    'cis-data-foundations': 'CIS-Data Foundations is a prerequisite for 7 CIS certifications from Jan 1, 2027. '
+    'cis-data-foundations': 'Pass CIS-DF before registering for any of the seven affected CIS exams. '
                             '470 practice questions cover CMDB health, CSDM, and data quality.',
 }
 
@@ -101,11 +101,10 @@ def fix_meta_description(html, slug):
 def fix_stale_claims(html, course):
     html = html.replace('First attempt is free through June 2026. ', '')
     html = html.replace('CIS-Data Foundations is now mandatory for 7 CIS certifications.',
-                        'CIS-Data Foundations is a prerequisite for 7 CIS certifications from Jan 1, 2027.')
+                        'Pass CIS-DF before registering for any of the seven affected CIS exams.')
     html = re.sub(
         r'(<div class="countdown-headline">).*?(</div>)',
-        r'\1CIS-DF becomes a prerequisite for 7 CIS certifications on Jan 1, 2027. '
-        r'Existing holders of those certifications must pass it by Dec 31, 2026.\2',
+        r'\1Pass CIS-DF before booking any of the seven affected exams.\2',
         html, flags=re.S)
     fee = course['retake_fee_usd']
     anchor = ('A failed exam attempt costs $%d to retake.' % fee) if fee else 'A failed exam attempt means paying a retake fee.'

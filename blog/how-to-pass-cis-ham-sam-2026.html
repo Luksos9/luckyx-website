@@ -88,7 +88,7 @@
   "description": "A combined 8-week study plan to pass the ServiceNow CIS-HAM and CIS-SAM exams. Take HAM first (4 weeks), then SAM (4 weeks).",
   "totalTime": "PT64H",
   "step": [
-    {"@type": "HowToStep", "name": "Pass CIS-DF first", "text": "Both CIS-HAM and CIS-SAM require CIS-Data Foundations as a prerequisite. Complete CIS-DF before starting either exam path. The free first-attempt offer ended June 30, 2026."},
+    {"@type": "HowToStep", "name": "Pass CIS-DF first", "text": "Both CIS-HAM and CIS-SAM require CIS-Data Foundations as a prerequisite. Pass CIS-DF before registering for either exam. The general CIS-DF offer ended on June 30, 2026. Holders of at least one of the seven affected certifications can register for a free first CIS-DF attempt through December 31, 2026."},
     {"@type": "HowToStep", "name": "CIS-HAM Week 1: Asset lifecycle and stockrooms", "text": "Study the hardware asset lifecycle from request through disposal. Learn stockroom types, transfer orders, and receiving shipments. Set up a PDI and configure asset states."},
     {"@type": "HowToStep", "name": "CIS-HAM Week 2: Asset tasks and management", "text": "Focus on asset tasks, refresh cycles, lease management, and hardware model normalization. Practice creating and managing hardware assets end to end in your PDI."},
     {"@type": "HowToStep", "name": "CIS-HAM Week 3: CMDB integration and reporting", "text": "Study how HAM integrates with the CMDB, Discovery, and import sets. Cover hardware asset dashboards, reports, and compliance tracking."},
@@ -182,6 +182,10 @@ a:hover { text-decoration: underline; }
 .bp-breadcrumb span { margin: 0 6px; }
 
 /* Grid: article + sidebar */
+@media (max-width: 1039px) {
+  .bp-article { min-width: 0; overflow-wrap: anywhere; }
+  .bp-body table { display: block; overflow-x: auto; }
+}
 .bp-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
 @media (min-width: 1040px) {
   .bp-grid { grid-template-columns: 1fr 220px; }
@@ -330,7 +334,7 @@ a:hover { text-decoration: underline; }
 
         <p>ServiceNow updated the HAM application significantly in recent releases. Make sure you study documentation for the correct release version. Check the release selector on docs.servicenow.com before relying on any page.</p>
 
-        <p>If you have not yet passed the prerequisite, read the <a href="/blog/cis-df-mandate-explained.html">CIS-DF mandate explainer</a> to understand why it is required and what happens if you skip it. The free first-attempt offer for CIS-DF ended June 30, 2026, so the first attempt now costs $450.</p>
+        <p>If you have not yet passed the prerequisite, read the <a href="/blog/cis-df-mandate-explained.html">CIS-DF mandate explainer</a> to understand why it is required and what happens if you skip it. The general CIS-DF offer ended on June 30, 2026. Holders of at least one of the seven affected certifications can register for a free first CIS-DF attempt through December 31, 2026. To keep each affected certification, you must earn CIS-DF by December 31, 2026. A 2027 appointment does not prevent expiry. See <a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0013315">ServiceNow KB0013315</a>.</p>
 
 
         <h2 id="cis-ham-domains">CIS-HAM domain weights and study plan</h2>
@@ -637,7 +641,7 @@ a:hover { text-decoration: underline; }
 
         <h3>Do I need CIS-DF before taking CIS-HAM or CIS-SAM?</h3>
 
-        <p>Yes. CIS-Data Foundations is a mandatory prerequisite for both CIS-HAM and CIS-SAM. You cannot register for either exam without a valid CIS-DF certification. The free first-attempt offer ended June 30, 2026, so a first attempt now costs $450. Plan your preparation accordingly.</p>
+        <p>Yes. CIS-Data Foundations is a mandatory prerequisite for both CIS-HAM and CIS-SAM. You cannot register for either exam without a valid CIS-DF certification. Check the <a href="/blog/cis-df-mandate-explained.html">CIS-DF eligibility rules</a> if you already hold either certification.</p>
 
         <h3>How much do CIS-HAM and CIS-SAM cost?</h3>
 

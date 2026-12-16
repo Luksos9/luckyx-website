@@ -47,7 +47,7 @@
 - [Is ServiceNow Certification Worth It?](https://luckyx.dev/blog/is-servicenow-certification-worth-it.html)
 - [ServiceNow Certification Cost 2026](https://luckyx.dev/blog/servicenow-certification-cost-2026.html)
 - [ServiceNow Salary Guide 2026](https://luckyx.dev/blog/servicenow-salary-guide-2026.html)
-- [CIS-DF Mandate Explained](https://luckyx.dev/blog/cis-df-mandate-explained.html)
+- [CIS-DF Mandate Explained](https://luckyx.dev/blog/cis-df-mandate-explained.html) - Pass CIS-DF before you register for or schedule any of the seven affected exams. Holders of an affected certification can register for a free first CIS-DF attempt through December 31, 2026. Earn CIS-DF by that date to keep the certification. A 2027 booking is too late. [ServiceNow KB0013315](https://learning.servicenow.com/kb?id=kb_article_view&sysparm_article=KB0013315)
 - [CIS-DF vs CSA Comparison](https://luckyx.dev/blog/cis-df-vs-csa.html)
 - [CSA vs CAD Comparison](https://luckyx.dev/blog/csa-vs-cad.html#role-check) - Admin and developer roles compared using one laptop request, with official exam blueprints and free previews.
 - [How to Pass CSA 2026](https://luckyx.dev/blog/how-to-pass-csa-2026.html)
