@@ -4,7 +4,7 @@
 
 ## Key Facts
 - Independent practice material. Lucky X does not issue ServiceNow certifications.
-- [Instructor profile](https://www.udemy.com/user/lucky-x/) checked 2026-12-15. 22,055 learners and 2,715 ratings. Learner counts do not measure exam passes.
+- [Instructor profile](https://www.udemy.com/user/lucky-x/) checked 2026-12-16. 22,124 learners and 2,715 ratings. Learner counts do not measure exam passes.
 - Add #free-quiz to any course URL for 5 questions without registration. Email is required for questions 6 to 15.
 - [Course comparison](https://luckyx.dev/compare.html) and [author](https://luckyx.dev/about.html)
 - 18 ServiceNow certification practice test courses
@@ -52,6 +52,7 @@
 - [CSA vs CAD Comparison](https://luckyx.dev/blog/csa-vs-cad.html#role-check) - Admin and developer roles compared using one laptop request, with official exam blueprints and free previews.
 - [How to Pass CSA 2026](https://luckyx.dev/blog/how-to-pass-csa-2026.html)
 - [How to Pass CAD 2026](https://luckyx.dev/blog/how-to-pass-cad-2026.html)
+- [How to test data refresh rules in ServiceNow CMDB](https://luckyx.dev/blog/servicenow-cmdb-data-refresh-rules.html) - Can a lower-priority source update a CI? Test static reconciliation with two sources, one RAM field and a 10-minute data refresh rule.
 - [How to Pass CIS-DF 2026](https://luckyx.dev/blog/how-to-pass-cis-df-2026.html)
 - [How to Pass CIS-ITSM 2026](https://luckyx.dev/blog/how-to-pass-cis-itsm-2026.html)
 - [How to Study for ServiceNow Exams](https://luckyx.dev/blog/how-to-study-for-servicenow-exams.html)
