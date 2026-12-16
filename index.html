@@ -2203,6 +2203,8 @@ h3.card-title,
 </style>
 <script defer src="/analytics.js"></script>
 <link rel="stylesheet" href="/study.css">
+<link rel="stylesheet" href="/home.css">
+<script defer src="/home.js"></script>
 <script defer src="/study.js"></script>
 </head>
 <body class="lx-shell">
@@ -2267,38 +2269,93 @@ h3.card-title,
   </div>
 </nav>
 
-<nav class="lx-nav" aria-label="Study links"><a href="/">Lucky <em>X</em></a><a href="/certifications.html">Certification hub</a><a href="#daily">Daily quiz</a><a class="lx-extra" href="/blog/">Study guides</a><a class="lx-extra" href="/compare.html">Compare</a></nav>
+<nav class="lx-nav" aria-label="Study links">
+  <a href="#hero">Lucky <em>X</em></a>
+  <a href="/certifications.html"><span>Certification </span>hub</a>
+  <a class="lx-extra" href="/blog/">Study guides</a>
+  <a class="lx-extra" href="/compare.html">Compare</a>
+  <a class="advisor" href="/quiz.html">Help me choose <span aria-hidden="true">&#8599;</span></a>
+</nav>
 <main>
-
-<!-- Hero -->
+<svg class="art-library" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="copper" x2=".7" y2="1">
+      <stop stop-color="#ffe4a8"/><stop offset=".37" stop-color="#ff9139"/><stop offset=".63" stop-color="#fc5104"/><stop offset="1" stop-color="#8f2100"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2=".6">
+      <stop stop-color="#ffb57e"/><stop offset=".34" stop-color="#ff7c25" stop-opacity=".85"/><stop offset="1" stop-color="#ff4c00" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".9" y2=".45">
+      <stop stop-color="#ffbc66"/><stop offset=".4" stop-color="#802602"/><stop offset=".66" stop-color="#ff6500"/><stop offset="1" stop-color="#ffe3a2"/>
+    </linearGradient>
+    <symbol id="dial" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="67" fill="#28150e" stroke="url(#rim)" stroke-width="9"/>
+      <circle cx="80" cy="80" r="62" fill="#181619" stroke="#fd882a" stroke-width="2"/>
+      <circle cx="80" cy="80" r="52" stroke="url(#copper)" stroke-width="8" stroke-dasharray="2 11.61" fill="none"/>
+      <path d="M25 51Q65 7 125 36L31 110Q8 80 25 51" fill="#fff" opacity=".06"/>
+    </symbol>
+    <symbol id="compass" viewBox="0 0 160 160">
+      <use href="#dial" width="160" height="160"/>
+      <path d="M113 42L92 91 47 118 68 69Z" fill="url(#copper)" stroke="#ffe0a6"/>
+      <path d="M113 42L80 80 68 69Z" fill="#ffe1a0"/><path d="M47 118L80 80 92 91Z" fill="#fff1d7"/>
+      <circle cx="80" cy="80" r="6" fill="#26160c" stroke="#ff9e4a"/>
+    </symbol>
+    <symbol id="layers" viewBox="0 0 160 160">
+      <g stroke="url(#rim)" stroke-width="2" stroke-linejoin="round">
+        <path d="M10 104L80 69 150 104V113L80 148 10 113Z" fill="url(#copper)"/>
+        <path d="M10 104L80 69 150 104 80 139Z" fill="#33160a"/>
+        <path d="M10 78L80 43 150 78V87L80 122 10 87Z" fill="url(#glass)"/>
+        <path d="M10 78L80 43 150 78 80 113Z" fill="url(#glass)"/>
+        <path d="M10 51L80 16 150 51V60L80 95 10 60Z" fill="url(#copper)"/>
+        <path d="M10 51L80 16 150 51 80 86Z" fill="url(#glass)" stroke="#ffe2aa"/>
+        <path d="M53 51L80 37 107 51 80 65Z" fill="#fff2b0"/>
+      </g>
+    </symbol>
+    <symbol id="calendar" viewBox="0 0 160 160">
+      <rect x="14" y="33" width="126" height="111" rx="18" fill="#601f08" stroke="url(#rim)" stroke-width="3"/>
+      <rect x="21" y="26" width="126" height="111" rx="18" fill="#211814" stroke="url(#rim)" stroke-width="3"/>
+      <path d="M22 64V44Q22 26 40 26H128Q146 26 146 44V64Z" fill="url(#copper)"/>
+      <path d="M52 15V41M115 15V41" stroke="#ffe4b2" stroke-width="9" stroke-linecap="round"/>
+      <path d="M45 85H126M45 111H98" stroke="#ffb55d" stroke-width="12" stroke-dasharray="13 19"/>
+      <circle cx="116" cy="111" r="12" fill="url(#copper)"/>
+    </symbol>
+    <symbol id="bars" viewBox="0 0 160 160">
+      <path d="M20 128V96L42 85V117ZM62 129V67L84 56V118ZM104 129V35L126 24V118Z" fill="url(#copper)" stroke="#ffb26d" stroke-width="2"/>
+      <path d="M42 85L56 92V124L42 117ZM84 56L98 63V125L84 118ZM126 24L140 31V125L126 118Z" fill="#842706" stroke="#ff7724"/>
+      <path d="M20 128L42 117 56 124 34 135ZM62 129L84 118 98 125 76 136ZM104 129L126 118 140 125 118 136Z" fill="#ffb55e"/>
+    </symbol>
+  </defs>
+</svg>
 <section class="hero" id="hero">
-  <div class="hero-bg">
-    <div class="hero-grid"></div>
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
-    <div class="hero-orb hero-orb-3"></div>
-    <div class="hero-scan"></div>
-  </div>
+  <div class="hero-bg" aria-hidden="true"><div class="hero-grid"></div></div>
   <div class="lx-split">
-    <div>
-      <span class="lx-tag">Independent exam prep &middot; 18 certifications</span>
-      <h1 class="hero-title">ServiceNow practice tests with answers explained</h1>
-      <p class="hero-sub">Pick your exam. Try five questions and see why each answer is right or wrong.</p>
-  <nav class="quick-tests" aria-label="Start a free practice test"><a href="/courses/csa.html#free-quiz" data-preview="CSA">CSA <span aria-hidden="true">&rarr;</span></a><a href="/courses/cad.html#free-quiz" data-preview="CAD">CAD <span aria-hidden="true">&rarr;</span></a><a href="/courses/cis-data-foundations.html#free-quiz" data-preview="DF">CIS-DF <span aria-hidden="true">&rarr;</span></a><a href="/courses/cis-itsm.html#free-quiz" data-preview="ITSM">CIS-ITSM <span aria-hidden="true">&rarr;</span></a></nav>
-  <div class="hero-links">
-    <a href="#courses" class="hero-link">All 18 courses &rarr;</a>
-    <a href="/quiz.html" class="hero-link">Help me choose &rarr;</a>
-    <a href="/certifications.html" class="hero-link">Certification hub &rarr;</a>
-  </div>
-  <p class="hero-note">No account needed for the first 5 questions. Enter your email for 10 more.</p>
-
+    <div class="intro">
+      <span class="lx-tag">Independent exam prep</span>
+      <h1 class="hero-title">ServiceNow<br><span>practice tests</span></h1>
+      <p class="hero-sub">Try five questions for free. See why each answer is right or wrong. No sign-up needed.</p>
+      <div class="hero-links">
+        <a href="#courses" class="hero-link hero-link-primary">All 18 exams <span aria-hidden="true">&rarr;</span></a>
+        <a href="#daily" class="hero-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>Daily quiz</a>
+      </div>
+      <nav class="quick-tests" aria-label="Start a free practice test">
+        <span>Try free</span>
+        <a href="/courses/csa.html#free-quiz" data-preview="CSA">CSA</a>
+        <a href="/courses/cad.html#free-quiz" data-preview="CAD">CAD</a>
+        <a href="/courses/cis-data-foundations.html#free-quiz" data-preview="DF">CIS-DF</a>
+        <a href="/courses/cis-itsm.html#free-quiz" data-preview="ITSM">CIS-ITSM</a>
+      </nav>
     </div>
-    <section class="lx-daily" id="daily" aria-labelledby="lx-question">
-  <header><span class="lx-cert">Practice</span><h2 id="lx-question">Question of the day</h2><span class="lx-date"></span></header>
-  <div class="lx-daily-main"><p>Try one question from a free preview. The selection changes each day.</p></div>
-  <footer><span>Changes at local midnight</span><a class="lx-next" href="/courses/csa.html#free-quiz">Open CSA preview &rarr;</a></footer>
-</section>
-<script id="lx-exams" type="application/json">[["csa", "CSA"], ["cad", "CAD"], ["cis-data-foundations", "CIS-DF"], ["cis-itsm", "CIS-ITSM"], ["cis-spm", "CIS-SPM"], ["cis-csm", "CIS-CSM"], ["cis-grc-irm", "CIS-GRC"], ["cis-sir", "CIS-SIR"], ["cis-service-mapping", "CIS-SM"], ["cis-fsm", "CIS-FSM"], ["cis-ham", "CIS-HAM"], ["cis-sam", "CIS-SAM"], ["cis-hrsd", "CIS-HRSD"], ["cas-pa", "CAS-PA"], ["cis-vr", "CIS-VR"], ["cis-event-management", "CIS-EM"], ["cis-tprm", "CIS-TPRM"], ["cis-discovery", "CIS-Discovery"]]</script>
+    <div class="scene">
+      <div class="art" aria-hidden="true">
+        <div class="orbit rear"></div>
+        <div class="prism"><img src="/luckyx-prism.svg" width="500" height="500" alt="" fetchpriority="high"></div>
+        <div class="orbit front"></div>
+        <canvas></canvas>
+      </div>
+      <button type="button" class="motion" aria-label="Pause animation" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+      </button>
+    </div>
   </div>
   <div class="stats-row">
     <div class="stat-item">
@@ -2323,15 +2380,29 @@ h3.card-title,
     </div>
   </div>
 </section>
-<section class="latest" id="latest" aria-labelledby="latest-title">
+<section class="lx-daily reveal" id="daily" aria-labelledby="lx-question">
+  <header><span class="lx-cert">Practice</span><h2 id="lx-question">Question of the day</h2><span class="lx-date"></span></header>
+  <div class="clock-art" aria-hidden="true">
+    <svg viewBox="0 0 160 160"><use href="#dial" width="160" height="160"/>
+      <path d="M80 80L55 65" stroke="#ffc37d" stroke-width="7" stroke-linecap="round"/>
+      <path class="hand" d="M80 80L104 45" stroke="#ff7825" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="80" cy="80" r="6" fill="#fff3cd"/>
+    </svg>
+  </div>
+  <div class="lx-daily-main"><p>Try one question from a free preview. The selection changes each day.</p></div>
+  <footer><span>Changes at local midnight</span><a class="lx-next" href="/courses/csa.html#free-quiz">Open CSA preview &rarr;</a></footer>
+</section>
+<script id="lx-exams" type="application/json">[["csa", "CSA"], ["cad", "CAD"], ["cis-data-foundations", "CIS-DF"], ["cis-itsm", "CIS-ITSM"], ["cis-spm", "CIS-SPM"], ["cis-csm", "CIS-CSM"], ["cis-grc-irm", "CIS-GRC"], ["cis-sir", "CIS-SIR"], ["cis-service-mapping", "CIS-SM"], ["cis-fsm", "CIS-FSM"], ["cis-ham", "CIS-HAM"], ["cis-sam", "CIS-SAM"], ["cis-hrsd", "CIS-HRSD"], ["cas-pa", "CAS-PA"], ["cis-vr", "CIS-VR"], ["cis-event-management", "CIS-EM"], ["cis-tprm", "CIS-TPRM"], ["cis-discovery", "CIS-Discovery"]]</script>
+
+<section class="latest reveal" id="latest" aria-labelledby="latest-title">
   <header><h2 id="latest-title">Latest updates</h2><time datetime="2026-12-16">December 16, 2026</time></header>
   <div class="latest-list">
-    <a href="/blog/cis-df-mandate-explained.html#timeline"><strong>CIS-DF deadline &rarr;</strong><span>Who can register at no cost and why a 2027 booking is too late.</span></a>
-    <a href="/blog/servicenow-cmdb-data-refresh-rules.html"><strong>Which source wins? &rarr;</strong><span>Test a CMDB data refresh rule with two feeds and one server.</span></a>
-    <a href="/certifications.html"><strong>Find your exam &rarr;</strong><span>Search 18 practice tests by name or topic and open the matching study guide.</span></a>
+    <a href="/blog/cis-df-mandate-explained.html#timeline"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#calendar" width="160" height="160"/></svg><strong>CIS-DF deadline &rarr;</strong><span>Who can register at no cost and why a 2027 booking is too late.</span></a>
+    <a href="/blog/servicenow-cmdb-data-refresh-rules.html"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#layers" width="160" height="160"/></svg><strong>Which source wins? &rarr;</strong><span>Test a CMDB data refresh rule with two feeds and one server.</span></a>
+    <a href="/certifications.html"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#compass" width="160" height="160"/></svg><strong>Find your exam &rarr;</strong><span>Search 18 practice tests by name or topic and open the matching study guide.</span></a>
   </div>
 </section>
-<section class="exam-index" aria-label="Practice test directory">
+<section class="exam-index reveal" aria-label="Practice test directory">
   <details>
     <summary>Find a free practice test for any of the 18 exams</summary>
     <p><a href="/about.html">Lukasz Szumilas (Lucky X)</a> created these independent practice tests. The counts below cover the full Udemy courses. Each link opens a free preview. The questions are practice material, not official exam questions.</p>
@@ -2362,11 +2433,13 @@ h3.card-title,
 
 <!-- CIS-DF mandate -->
 <div class="countdown-banner reveal" id="dfCountdown">
+  <svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#calendar" width="160" height="160"/></svg>
   <div class="countdown-label">CIS-Data Foundations Mandate</div>
   <div class="countdown-headline">Pass CIS-DF before booking any of the seven affected exams.</div>
   <div class="countdown-sub">Holders of an affected certification can register for a free first CIS-DF attempt through December 31, 2026. Earn CIS-DF by that date to keep the certification. A 2027 booking is too late. <a href="/blog/cis-df-mandate-explained.html">Check eligibility &rarr;</a></div>
 </div>
 
+<div class="preview-compare">
 <div class="num-strip reveal">
   <h2 class="num-headline">What can I try for free?</h2>
   <p class="num-sub">Pick a certification and answer five questions. Read the explanations, then enter your email for ten more questions or open the full course on Udemy.</p>
@@ -2381,6 +2454,8 @@ h3.card-title,
       <tr><td>Price</td><td>Free</td><td>See Udemy</td></tr>
     </tbody>
   </table>
+</div>
+
 </div>
 
 <!-- Courses -->
@@ -2454,7 +2529,11 @@ h3.card-title,
 </div>
 
 <!-- Testimonials -->
-<div class="testimonials">
+<section class="testimonials reveal" aria-labelledby="student-title">
+  <header><h2 id="student-title">What students say</h2>
+    <button aria-label="Previous reviews" aria-controls="tqTrack" type="button">&larr;</button>
+    <button aria-label="Next reviews" aria-controls="tqTrack" type="button">&rarr;</button>
+  </header>
   <div class="testimonials-grid" id="tqTrack">
     <figure class="tq">
       <p class="tq-text">Passed my CAD exam on first attempt. There was like 90% of questions there that I learned here!</p>
@@ -2521,17 +2600,21 @@ h3.card-title,
       </figcaption>
     </figure>
   </div>
-</div>
+</section>
 
 <!-- Lead magnet -->
 <div class="lead-section" id="roadmap">
   <div class="lead-box reveal">
     <div class="lead-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></div>
+    <div class="atlas" aria-hidden="true"><div class="book">
+      <b>Lucky <em>X</em></b><span>ServiceNow<br>Certification<br>Roadmap</span>
+      <svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#compass" width="160" height="160"/></svg><small>2026</small>
+    </div></div>
     <div class="lead-tag">Free download</div>
     <h2>2026 ServiceNow Certification Roadmap</h2>
     <p class="lead-desc">Which cert to take first and which ones build on each other. Study time estimates per track. Salary data by certification. One PDF, no filler.</p>
     <form class="lead-form" id="leadForm" action="#" method="POST">
-      <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+      <input aria-label="Email for the roadmap" type="email" name="email" placeholder="your@email.com" required autocomplete="email">
       <button type="submit">Get the roadmap</button>
     </form>
     <p class="lead-note">No spam. One email when a new cert course launches. Unsubscribe anytime.</p>
@@ -2544,6 +2627,7 @@ h3.card-title,
   <div class="sec-head reveal">
     <div class="sec-label">FAQ</div>
     <h2 class="sec-title">Common questions</h2>
+    <div class="faq-art" aria-hidden="true">?</div>
   </div>
   <div class="faq-list reveal" role="list">
     <div class="faq-item" role="listitem">
@@ -2605,24 +2689,28 @@ h3.card-title,
   </div>
   <div class="guides-grid reveal-stagger">
     <a href="/blog/how-to-pass-cis-df-2026.html" class="guide-card reveal" style="--i:0">
+      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#layers" width="160" height="160"/></svg></div>
       <span class="guide-tag">Most popular</span>
       <h3>How to pass CIS-Data Foundations</h3>
       <p>CMDB, CSDM, domain weights, 4-week study plan. The prerequisite that unlocks 7 other CIS certs.</p>
       <span class="guide-read">14 min read &rarr;</span>
     </a>
     <a href="/blog/servicenow-certification-path-2026.html" class="guide-card reveal" style="--i:1">
+      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#compass" width="160" height="160"/></svg></div>
       <span class="guide-tag">Career path</span>
       <h3>The complete certification path for 2026</h3>
       <p>CSA to CTA. Which certs build on each other, which tracks pay the most, and the order that saves time.</p>
       <span class="guide-read">14 min read &rarr;</span>
     </a>
     <a href="/blog/cis-df-mandate-explained.html" class="guide-card reveal" style="--i:2">
+      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#calendar" width="160" height="160"/></svg></div>
       <span class="guide-tag">Must read</span>
       <h3>The CIS-DF mandate explained</h3>
       <p>Seven affected certifications, the first-attempt offer and the deadline for keeping your credentials.</p>
       <span class="guide-read">10 min read &rarr;</span>
     </a>
     <a href="/blog/servicenow-salary-guide-2026.html" class="guide-card reveal" style="--i:3">
+      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#bars" width="160" height="160"/></svg></div>
       <span class="guide-tag">Career guide</span>
       <h3>ServiceNow salary guide 2026</h3>
       <p>CSA $118K, CAD $126K, Security $143K, Architect $163K+. Which tracks pay the most and why.</p>
@@ -2630,7 +2718,7 @@ h3.card-title,
     </a>
   </div>
   <div class="guides-more">
-    <div class="guides-more-hint">+ 22 more study guides covering CSA, CAD, ITSM, Discovery, and more</div>
+    <div class="guides-more-hint">Browse guides for CSA, CAD, ITSM, Discovery, and more.</div>
     <a href="/blog/" class="cta-btn">
       View all 30 study guides
       <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -2654,7 +2742,8 @@ h3.card-title,
         <div class="cta-price-sub">per attempt</div>
       </div>
     </div>
-    <p class="cta-headline">Try five questions. Read the explanations. Decide if the course fits your study plan.</p>
+    <h2 class="cta-headline">Try five questions for free.</h2>
+    <p class="cta-copy">Read the explanations and decide if the course fits your study plan.</p>
     <a href="#courses" class="cta-btn" data-track="cta-browse-all">
       Choose your practice test
       <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -2684,10 +2773,10 @@ h3.card-title,
 </main>
 
 <footer class="site-footer" role="contentinfo">
-  <div class="ft-inner">
+  <div class="ft-inner reveal">
     <div class="ft-top">
       <div class="ft-brand-col">
-        <div class="ft-brand">LUCKY X</div>
+        <a class="ft-brand" href="#hero">Lucky <em>X</em></a>
         <p class="ft-tagline">ServiceNow certification practice tests with realistic questions, rich explanations, and lifetime access.</p>
       </div>
       <nav class="ft-col" aria-label="Explore">
@@ -2870,6 +2959,7 @@ imgObs = new IntersectionObserver(entries => {
     if (e.isIntersecting) {
       const bg = e.target.dataset.bg;
       if (bg) e.target.style.backgroundImage = `url('${bg}')`;
+      e.target.closest('.course-card').classList.add('in-view');
       imgObs.unobserve(e.target);
     }
   });
@@ -2879,10 +2969,17 @@ document.querySelectorAll('.card-top-bg[data-bg]').forEach(el => imgObs.observe(
 
 /* ======== TESTIMONIALS CAROUSEL ======== */
 const tqTrack = document.getElementById('tqTrack');
-if (tqTrack) {
-  const items = Array.from(tqTrack.children);
-  items.forEach(item => tqTrack.appendChild(item.cloneNode(true)));
+const reviewButtons = document.querySelectorAll('.testimonials button');
+function syncReviews() {
+  reviewButtons[0].disabled = tqTrack.scrollLeft <= 1;
+  reviewButtons[1].disabled = tqTrack.scrollLeft + tqTrack.clientWidth >= tqTrack.scrollWidth - 1;
 }
+reviewButtons.forEach((button, i) => button.addEventListener('click', () => {
+  const step = tqTrack.children[1].offsetLeft - tqTrack.children[0].offsetLeft;
+  tqTrack.scrollBy({left: i ? step : -step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+}));
+tqTrack.addEventListener('scroll', syncReviews, {passive:true});
+new ResizeObserver(syncReviews).observe(tqTrack);
 
 /* ======== NAV ======== */
 const btns = document.querySelectorAll('.nav-btn');
@@ -2898,6 +2995,11 @@ function setNav(btnIdx) {
 let scrollId = 0;
 function smoothScrollTo(targetY, duration, onDone) {
   const id = ++scrollId;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.scrollTo(0, targetY);
+    onDone?.();
+    return;
+  }
   const startY = window.scrollY;
   const diff = targetY - startY;
   let startTime = null;
@@ -2909,7 +3011,7 @@ function smoothScrollTo(targetY, duration, onDone) {
     if (!startTime) startTime = ts;
     const elapsed = ts - startTime;
     const progress = Math.min(elapsed / duration, 1);
-    window.scrollTo(0, startY + diff * ease(progress));
+    window.scrollTo({top:startY + diff * ease(progress), behavior:'instant'});
     if (progress < 1) requestAnimationFrame(step);
     else if (onDone) onDone();
   }
@@ -2924,8 +3026,8 @@ btns.forEach((b, i) => {
     setNav(i);
     const el = document.getElementById(b.dataset.s);
     if (el) {
-      const targetY = el.getBoundingClientRect().top + window.scrollY;
-      smoothScrollTo(targetY, 1400, () => { navLocked = false; });
+      const targetY = b.dataset.s === 'hero' ? 0 : el.getBoundingClientRect().top + window.scrollY;
+      smoothScrollTo(targetY, 650, () => { navLocked = false; });
     } else {
       navLocked = false;
     }
@@ -2941,7 +3043,14 @@ btns.forEach((b, i) => { if (b.dataset.s) secToBtnIdx[b.dataset.s] = i; });
    to the viewport top (with a small offset). Much more stable than
    IntersectionObserver when sections vary in height. */
 let scrollTick = false;
+let lastNavY = 0;
+const dock = document.querySelector('.nav-outer');
 function updateNavOnScroll() {
+  const y = window.scrollY;
+  if (y < 150 || Math.abs(y - lastNavY) > 8) {
+    dock.classList.toggle('scrolled', y >= 150 && y < lastNavY);
+    lastNavY = y;
+  }
   if (navLocked) return;
   const offset = window.innerHeight * 0.3;
   let bestIdx = 0;
@@ -3085,7 +3194,7 @@ const revealObs = new IntersectionObserver(entries => {
       revealObs.unobserve(e.target);
     }
   });
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+}, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
