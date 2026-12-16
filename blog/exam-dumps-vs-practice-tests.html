@@ -244,9 +244,12 @@ a:hover { text-decoration: underline; }
 .bp-footer a { color: var(--text-dim); }
 </style>
 <script defer src="/analytics.js"></script>
+<link rel="stylesheet" media="screen" href="/inside.css">
+<script defer src="/inside.js"></script>
 </head>
 
-<body>
+<body data-view="article">
+<nav class="sx-nav" aria-label="Lucky X"><a href="/">Lucky <em>X</em></a><button type="button" aria-expanded="false" aria-controls="sx-links">Menu</button><div id="sx-links"><a href="/certifications.html">Certification hub</a><a href="/blog/">Study guides</a><a href="/compare.html">Compare</a><a href="/quiz.html">Help me choose &#8599;</a></div></nav>
 
 <!-- Theme toggle -->
 <div class="theme-toggle-wrap">
@@ -273,7 +276,7 @@ a:hover { text-decoration: underline; }
   <div class="bp-grid">
     <!-- Main article -->
     <article class="bp-article">
-      <header class="bp-header">
+      <header class="bp-header"><div class="sx-book" aria-hidden="true"></div>
         <span class="bp-tag">Career guide</span>
         <div class="bp-meta">
           <span>14 min read</span>
@@ -607,5 +610,5 @@ document.getElementById('themeToggle').addEventListener('click', function() {
 })();
 </script>
 
-</body>
+<div class="sx-meter" aria-hidden="true"></div></body>
 </html>

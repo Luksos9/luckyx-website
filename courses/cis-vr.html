@@ -760,8 +760,11 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 <script defer src="/analytics.js"></script>
 <link rel="stylesheet" href="/study.css">
 <script defer src="/study.js"></script>
+<link rel="stylesheet" media="screen" href="/inside.css">
+<script defer src="/inside.js"></script>
 </head>
-<body>
+<body data-view="course">
+<nav class="sx-nav" aria-label="Lucky X"><a href="/">Lucky <em>X</em></a><button type="button" aria-expanded="false" aria-controls="sx-links">Menu</button><div id="sx-links"><a href="/certifications.html">Certification hub</a><a href="/blog/">Study guides</a><a href="/compare.html">Compare</a><a href="/quiz.html">Help me choose &#8599;</a></div></nav>
 
 <div class="theme-toggle-wrap">
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
@@ -785,7 +788,7 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
     </ol>
   </nav>
 
-  <div class="cp-hero">
+  <div class="sx-course"><div class="cp-hero">
     <img class="cp-hero-img" src="../Course Hero Image/vr.webp" alt="CIS Vulnerability Response - ServiceNow VR Certification Practice Test" width="640" height="360" loading="eager">
     
   </div>
@@ -824,6 +827,7 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
     View full course on Udemy
     <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
   </a>
+</div>
 <!-- lx:path -->
 <div class="cp-path">
   <p><strong>Before you start:</strong> Pass CIS-DF before booking this exam. <a href="/courses/cis-data-foundations.html">See the CIS-DF practice test</a>.</p>
