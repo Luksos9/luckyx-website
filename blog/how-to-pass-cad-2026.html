@@ -308,6 +308,18 @@ a:hover { text-decoration: underline; }
 
       <div class="bp-body">
 
+        <section class="lx-check" id="quick-check" aria-labelledby="check-title">
+          <span>CAD &nbsp; / &nbsp; 30-second check</span>
+          <h2 id="check-title">One save or two?</h2>
+          <p>A request can arrive through a form or an API. You need to trim a text field on the current record before the database saves it. Which Business Rule timing would you choose?</p>
+          <details>
+            <summary>Check your answer</summary>
+            <p>Use a before Business Rule. Set the field on current and let the original save finish. Calling current.update() here could trigger the same rule again. A client script alone would miss the API request.</p>
+            <a href="https://www.servicenow.com/docs/r/application-development/business-rules-and-script-includes.html">ServiceNow docs · Business Rules</a>
+          </details>
+          <a class="lx-next" data-track-placement="guide-check-cad" href="/courses/cad.html#free-quiz">Try the free CAD quiz &rarr;</a>
+        </section>
+
         <h2 id="what-is-cad">What is CAD?</h2>
 
         <p>CAD stands for Certified Application Developer. It is ServiceNow's certification for people who build custom applications on the platform: writing business rules, client scripts, script includes, building scoped apps, managing security through ACLs, and working with the application lifecycle.</p>

@@ -362,6 +362,26 @@ a:hover { text-decoration: underline; }
 
         <p><strong>Who can register at no cost?</strong> The general CIS-DF offer ended on June 30, 2026. Holders of at least one of the seven affected certifications can register for a free first CIS-DF attempt through December 31, 2026. See <a href="https://learning.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB0013315">ServiceNow KB0013315</a>.</p>
 
+        <section class="lx-check" id="quick-check" aria-labelledby="check-title">
+          <span>CIS-DF &nbsp; / &nbsp; 30-second check</span>
+          <h2 id="check-title">One server, two feeds</h2>
+          <p>Discovery finds a server. An import reports the same server with a different owner. Which rule decides whether the import can change the owner?</p>
+          <details>
+            <summary>Check your answer</summary>
+            <p>Identification finds the matching CI. Reconciliation checks whether the incoming source can update that attribute. If you see two records, check the match first. If you see one record with the wrong owner, check the source rules and the update history.</p>
+            <a href="https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_ReconciliationRulesPrinciples.html">ServiceNow docs · Reconciliation rules</a>
+          </details>
+          <details>
+            <summary>Before you book CIS-DF</summary>
+            <ol>
+              <li>Compare your credentials with the <a href="#which-certs-affected">seven affected exams</a>.</li>
+              <li>Check your eligibility and available dates in ServiceNow University. If you already hold an affected credential, allow time to pass by December 31, 2026.</li>
+              <li>For a new dependent exam, earn CIS-DF first. Then check the booking options for your next exam.</li>
+            </ol>
+          </details>
+          <a class="lx-next" data-track-placement="guide-check-cis-data-foundations" href="/courses/cis-data-foundations.html#free-quiz">Try the free CIS-DF quiz &rarr;</a>
+        </section>
+
         <h2 id="what-is-cis-df">What is CIS-Data Foundations?</h2>
 
         <p>CIS-Data Foundations (CIS-DF) is a ServiceNow certification that validates your knowledge of the Configuration Management Database (CMDB) and the Common Service Data Model (CSDM). These two systems form the data layer underneath every ServiceNow product. Incident Management pulls CI data from the CMDB. Discovery writes to it. Service Mapping reads from it. ITSM, HAM, SAM, and every other module depend on it.</p>
