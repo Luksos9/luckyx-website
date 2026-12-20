@@ -4,12 +4,12 @@
 
 ## Key Facts
 - Independent practice material. Lucky X does not issue ServiceNow certifications.
-- [Instructor profile](https://www.udemy.com/user/lucky-x/) checked 2026-12-16. 22,124 learners and 2,715 ratings. Learner counts do not measure exam passes.
+- [Instructor profile](https://www.udemy.com/user/lucky-x/) checked 2026-12-16. 22,124 learners and 2,715 ratings. Udemy performance data on 2026-12-19: over 30,000 enrollments (one learner can enroll in several courses). Learner counts do not measure exam passes.
 - Add #free-quiz to any course URL for 5 questions without registration. Email is required for questions 6 to 15.
 - [Course comparison](https://luckyx.dev/compare.html) and [author](https://luckyx.dev/about.html)
 - 18 ServiceNow certification practice test courses
 - 4,865 practice questions with sourced explanations
-- 22,000+ students enrolled
+- 30,000+ enrollments
 - 4.6 average rating across all courses
 - Author: Lukasz Szumilas — passed all 18 ServiceNow certification exams on the first attempt
 - Udemy sets the checkout price. Prices vary by market and promotion.
