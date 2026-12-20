@@ -24,6 +24,8 @@ link, coupon, prerequisite, next course and matching study guide.
 Ratings and review counts still live in `index.html` and `compare.html` as well. Change them in all
 three places (`data/courses.json`, `index.html`, `compare.html`) and `check_site.py` will tell you if one is missed.
 
+After editing a preview, run `python3 scripts/render_daily.py` to refresh the daily quiz from the five public samples per course.
+
 ## Before every commit
 
     python3 check_site.py

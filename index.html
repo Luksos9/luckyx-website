@@ -3,17 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ServiceNow Practice Tests for CSA, CAD and CIS | Lucky X</title>
-<meta name="description" content="Try 5 questions free without signing up. Compare 18 ServiceNow practice tests with 4,865 questions and explanations by Lukasz Szumilas, known as Lucky X.">
-<meta name="keywords" content="ServiceNow certification, ServiceNow practice test, ServiceNow exam prep 2026, CSA practice test, CAD practice questions, CIS-ITSM exam prep, CIS-Discovery practice test, CIS-Data Foundations CMDB CSDM, CIS-Service Mapping, CIS-SAM software asset, CIS-HAM hardware asset, CIS-CSM customer service, CIS-FSM field service, CIS-HRSD HR service delivery, CIS-SPM strategic portfolio, CIS-SIR security incident, CIS-VR vulnerability response, CIS-EM event management, CAS-PA performance analytics, CIS-GRC IRM risk compliance, CIS-TPRM third party risk, ServiceNow certification questions with answers, Lucky X">
+<link rel="preload" href="/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home.css" as="style">
+<link rel="preload" href="/study.css" as="style">
+<link rel="preload" href="/luckyx-prism.svg" as="image">
+<title>ServiceNow Practice Tests | Free CSA, CAD &amp; CIS Questions</title>
+<meta name="description" content="Try 5 free questions for each of 18 ServiceNow exams, including CSA, CAD, CIS-DF and CIS-ITSM. See why each option is right or wrong. No sign-up needed.">
 <meta name="author" content="Lucky X">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://luckyx.dev/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="ServiceNow Practice Tests for CSA, CAD and CIS | Lucky X">
-<meta property="og:description" content="Try 5 questions free without signing up. Compare 18 ServiceNow practice tests with 4,865 questions and explanations by Lukasz Szumilas, known as Lucky X.">
+<meta property="og:title" content="ServiceNow Practice Tests | Free CSA, CAD &amp; CIS Questions">
+<meta property="og:description" content="Try 5 free questions for each of 18 ServiceNow exams, including CSA, CAD, CIS-DF and CIS-ITSM. See why each option is right or wrong. No sign-up needed.">
 <meta property="og:url" content="https://luckyx.dev/">
 <meta property="og:site_name" content="Lucky X">
 <meta property="og:image" content="https://luckyx.dev/og-image.png">
@@ -24,8 +27,8 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ServiceNow Practice Tests for CSA, CAD and CIS | Lucky X">
-<meta name="twitter:description" content="Try 5 questions free without signing up. Compare 18 ServiceNow practice tests with 4,865 questions and explanations by Lukasz Szumilas, known as Lucky X.">
+<meta name="twitter:title" content="ServiceNow Practice Tests | Free CSA, CAD &amp; CIS Questions">
+<meta name="twitter:description" content="Try 5 free questions for each of 18 ServiceNow exams, including CSA, CAD, CIS-DF and CIS-ITSM. See why each option is right or wrong. No sign-up needed.">
 <meta name="twitter:image" content="https://luckyx.dev/og-image.png">
 <meta name="twitter:image:alt" content="Lucky X - ServiceNow Certification Practice Tests with 4,865 questions">
 <meta name="twitter:creator" content="@luckyxdev">
@@ -35,6 +38,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://luckyx.dev/#site",
+  "publisher": {"@id": "https://luckyx.dev/#organization"},
+  "inLanguage": "en",
   "name": "Lucky X",
   "url": "https://luckyx.dev/",
   "description": "ServiceNow certification practice tests with 4,865 realistic questions and sourced explanations."
@@ -45,6 +51,7 @@
 {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
+  "@id": "https://luckyx.dev/#organization",
   "name": "Lucky X",
   "description": "ServiceNow certification practice tests with realistic questions, rich explanations, and lifetime access.",
   "url": "https://luckyx.dev/",
@@ -171,6 +178,7 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
+  "@id": "https://luckyx.dev/#courses",
   "name": "ServiceNow Certification Practice Tests",
   "description": "18 ServiceNow certification practice tests with 4,865 questions and sourced explanations",
   "numberOfItems": 18,
@@ -214,25 +222,10 @@
     else document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" as="style">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Hold the decorative wordmark until the font loads so it does not jump. The headline is never hidden. */
-  .hero-brand { opacity: 0; }
-  .fonts-loaded .hero-brand { opacity: 1; }
-
+@font-face {font-family:Outfit;src:url('/outfit-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
 </style>
-<script>
-  (function () {
-    var root = document.documentElement;
-    function ready() { root.classList.add('fonts-loaded'); }
-    if (document.fonts) document.fonts.ready.then(ready); else ready();
-    setTimeout(ready, 1500);
-  })();
-</script>
-<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<noscript><style>.lx-shell .reveal {opacity:1;transform:none}</style></noscript>
 <link rel="dns-prefetch" href="https://app.convertkit.com">
 
 <!-- lx:consent -->
@@ -243,9 +236,8 @@
   gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
   try { if (localStorage.getItem('luckyx-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
 </script>
-<script defer src="/consent.js"></script>
+<script defer src="/consent.js?v=2"></script>
 <!-- /lx:consent -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BLYHHC76GG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -507,86 +499,6 @@ body::after {
 }
 
 /* Floating gradient orbs */
-.hero-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(45px);
-  will-change: transform;
-}
-
-.hero-orb-1 {
-  width: 600px;
-  height: 600px;
-  top: -15%;
-  left: -10%;
-  background: radial-gradient(circle, rgba(221,92,12,0.3) 0%, transparent 70%);
-  animation: orb-drift-1 20s ease-in-out infinite;
-}
-
-.hero-orb-2 {
-  width: 500px;
-  height: 500px;
-  bottom: -10%;
-  right: -10%;
-  background: radial-gradient(circle, rgba(26,58,56,0.35) 0%, transparent 70%);
-  animation: orb-drift-2 25s ease-in-out infinite;
-}
-
-.hero-orb-3 {
-  width: 350px;
-  height: 350px;
-  top: 40%;
-  right: 20%;
-  background: radial-gradient(circle, rgba(221,92,12,0.22) 0%, transparent 70%);
-  animation: orb-drift-3 18s ease-in-out infinite;
-}
-
-[data-theme="light"] .hero-orb-1 {
-  background: radial-gradient(circle, rgba(221,92,12,0.20) 0%, transparent 70%);
-}
-
-[data-theme="light"] .hero-orb-2 {
-  background: radial-gradient(circle, rgba(26,58,56,0.22) 0%, transparent 70%);
-}
-
-[data-theme="light"] .hero-orb-3 {
-  background: radial-gradient(circle, rgba(221,92,12,0.16) 0%, transparent 70%);
-}
-
-@keyframes orb-drift-1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(60px, 30px) scale(1.05); }
-  66% { transform: translate(-30px, 50px) scale(0.95); }
-}
-
-@keyframes orb-drift-2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(-50px, -30px) scale(1.08); }
-  66% { transform: translate(40px, -20px) scale(0.97); }
-}
-
-@keyframes orb-drift-3 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-40px, 25px) scale(1.1); }
-}
-
-/* Faint horizontal scan line effect */
-.hero-scan {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 3px,
-    rgba(221,92,12,0.02) 3px,
-    rgba(221,92,12,0.02) 4px
-  );
-  opacity: 1;
-}
-
-[data-theme="light"] .hero-scan { opacity: 0.5; }
-
-/* Ensure all hero content sits above the background */
 .hero > *:not(.hero-bg) {
   position: relative;
   z-index: 1;
@@ -628,15 +540,6 @@ body::after {
 @keyframes pulse-dot { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
 @keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
 
-.hero-brand {
-  font-size: clamp(52px, 9vw, 110px);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -3px;
-  margin-bottom: 18px;
-  animation: fadeUp 0.7s ease 0.08s both;
-}
-
 .hero-title {
   font-size: clamp(22px, 3.4vw, 34px);
   font-weight: 700;
@@ -646,22 +549,6 @@ body::after {
   margin: 0 auto 14px;
   color: var(--text);
   animation: fadeUp 0.7s ease 0.12s both;
-}
-
-.hero-brand .x {
-  position: relative;
-  color: var(--orange);
-}
-
-.hero-brand .x::after {
-  content: 'X';
-  position: absolute;
-  top: 0; left: 0;
-  background: linear-gradient(90deg, var(--orange), var(--orange-bright), #fff, var(--orange-bright), var(--orange));
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: liq-shimmer 4s ease infinite;
 }
 
 @keyframes liq-shimmer { 0%{background-position:100% 0;} 100%{background-position:-100% 0;} }
@@ -2330,11 +2217,11 @@ h3.card-title,
   <div class="hero-bg" aria-hidden="true"><div class="hero-grid"></div></div>
   <div class="lx-split">
     <div class="intro">
-      <span class="lx-tag">Independent exam prep</span>
+      <span class="lx-tag">18 certification exams</span>
       <h1 class="hero-title">ServiceNow<br><span>practice tests</span></h1>
-      <p class="hero-sub">Try five questions for free. See why each answer is right or wrong. No sign-up needed.</p>
+      <p class="hero-sub">Try 5 free questions. Get a score and see why each answer is right or wrong. No sign-up needed.</p>
       <div class="hero-links">
-        <a href="#courses" class="hero-link hero-link-primary">All 18 exams <span aria-hidden="true">&rarr;</span></a>
+        <a href="#courses" class="hero-link hero-link-primary" data-picker aria-haspopup="dialog">Choose exam <span aria-hidden="true">&rarr;</span></a>
         <a href="#daily" class="hero-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>Daily quiz</a>
       </div>
       <nav class="quick-tests" aria-label="Start a free practice test">
@@ -2380,6 +2267,13 @@ h3.card-title,
     </div>
   </div>
 </section>
+<dialog id="exam-picker" aria-labelledby="picker-heading">
+  <header><h2 id="picker-heading">Choose your exam</h2><button type="button" aria-label="Close">&times;</button></header>
+  <p>Try 5 questions free or check the full test price on Udemy.</p>
+  <input type="search" aria-label="Search exams" placeholder="Search CSA, developer, CMDB..." autofocus>
+  <div class="picker-list"></div>
+  <p class="picker-empty" hidden>No matches. Try an exam code or <a href="/quiz.html">take the 2-minute quiz</a>.</p>
+</dialog>
 <section class="lx-daily reveal" id="daily" aria-labelledby="lx-question">
   <header><span class="lx-cert">Practice</span><h2 id="lx-question">Question of the day</h2><span class="lx-date"></span></header>
   <div class="clock-art" aria-hidden="true">
@@ -2462,7 +2356,7 @@ h3.card-title,
 <section class="section" id="courses">
   <div class="sec-head reveal">
     <div class="sec-label">Practice Tests</div>
-    <h2 class="sec-title">Pick the exam you're preparing for.</h2>
+    <h2 class="sec-title">Find your ServiceNow practice test</h2>
   </div>
 
   <div class="filter-row reveal" id="filters"></div>
@@ -2480,8 +2374,8 @@ h3.card-title,
         <li><a href="/courses/cis-spm.html"><strong>CIS Strategic Portfolio Mgmt (SPM)</strong> - 350 practice questions. Demand, project, portfolio, resource. The SPM stack in plain English.</a></li>
         <li><a href="/courses/cis-vr.html"><strong>CIS Vulnerability Response (VR)</strong> - 214 practice questions. Findings, prioritization, exceptions, and how VR actually flows.</a></li>
         <li><a href="/courses/cis-csm.html"><strong>CIS Customer Service Mgmt (CSM)</strong> - 340 practice questions. Case work, portals, entitlements, communities, and tricky channel questions.</a></li>
-        <li><a href="/courses/cis-data-foundations.html"><strong>CIS Data Foundations / CSDM</strong> - 470 practice questions. CMDB health, CSDM, and the prerequisite that unlocks seven more certs.</a></li>
-        <li><a href="/courses/csa.html"><strong>CSA System Administrator</strong> - 392 practice questions. The broadest ServiceNow exam needs the broadest question bank.</a></li>
+        <li><a href="/courses/cis-data-foundations.html"><strong>CIS Data Foundations / CSDM</strong> - 470 practice questions. Practice CMDB health, CI relationships and CSDM.</a></li>
+        <li><a href="/courses/csa.html"><strong>CSA System Administrator</strong> - 392 practice questions. Practice imports, access rules, forms and reports.</a></li>
         <li><a href="/courses/cis-service-mapping.html"><strong>CIS Service Mapping (SM)</strong> - 270 practice questions. Entry points, tags, patterns, traffic, and map troubleshooting.</a></li>
         <li><a href="/courses/cis-sam.html"><strong>CIS Software Asset Mgmt (SAM)</strong> - 220 practice questions. Normalization, licensing, reclamation, and reconciliation without the guesswork.</a></li>
         <li><a href="/courses/cas-pa.html"><strong>CAS Performance Analytics (PA)</strong> - 216 practice questions. Indicators, breakdowns, widgets, dashboards, and forecasting logic.</a></li>
@@ -2497,28 +2391,28 @@ h3.card-title,
 <section class="section" id="why">
   <div class="sec-head reveal">
     <div class="sec-label">Why Lucky X</div>
-    <h2 class="sec-title">Don't waste time on unconfirmed sources.</h2>
+    <h2 class="sec-title">What happens when you get one wrong?</h2>
   </div>
   <div class="why-grid reveal-stagger">
     <div class="why-card reveal" style="--i:0">
       <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
-      <div class="why-title">Click any source link. Verify it yourself.</div>
-      <div class="why-desc">Each answer includes a direct link to the official ServiceNow documentation page or other official source. This way you can verify yourself and learn from the official source by checking. It makes a huge difference in learning and understanding.</div>
+      <div class="why-title">Check the source</div>
+      <div class="why-desc">Follow the links in the explanations to check the rule in ServiceNow documentation.</div>
     </div>
     <div class="why-card reveal" style="--i:1">
       <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 7 7 7 7"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 17 7 17 7"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
-      <div class="why-title">18 exams. 18 first-try passes. One rule.</div>
-      <div class="why-desc">A course only exists for a certification the author has personally passed on the first attempt. That rule has never changed. That keeps the questions close to what you'll see on exam day.</div>
+      <div class="why-title">Learn from someone who sat the exam</div>
+      <div class="why-desc">I’m Lukasz Szumilas. I passed all 18 exams on my first attempt. I write questions about the decisions I found tricky.</div>
     </div>
     <div class="why-card reveal" style="--i:2">
       <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
-      <div class="why-title">Every wrong answer explained too</div>
-      <div class="why-desc">You learn why A fails and why D sounds right but breaks under a specific condition. Every option gets explained, not just the winner. That is how you make sure you understand.</div>
+      <div class="why-title">See why the other options fail</div>
+      <div class="why-desc">Two answers can sound right. Read the explanation for each option to see which detail changes the answer.</div>
     </div>
     <div class="why-card reveal" style="--i:3">
       <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></div>
-      <div class="why-title">Check the exam topics</div>
-      <div class="why-desc">Compare the course outline on Udemy with your exam blueprint on ServiceNow University. Use the free preview to check how the explanations work.</div>
+      <div class="why-title">Know what to review next</div>
+      <div class="why-desc">After five questions, review the ones you missed. Open the study guide or keep practicing with the full test on Udemy.</div>
     </div>
   </div>
 
@@ -2744,7 +2638,7 @@ h3.card-title,
     </div>
     <h2 class="cta-headline">Try five questions for free.</h2>
     <p class="cta-copy">Read the explanations and decide if the course fits your study plan.</p>
-    <a href="#courses" class="cta-btn" data-track="cta-browse-all">
+    <a href="#courses" class="cta-btn" data-picker aria-haspopup="dialog" data-track="cta-browse-all">
       Choose your practice test
       <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
@@ -2807,8 +2701,8 @@ h3.card-title,
 <script>
 /* ======== COURSE DATA WITH REFERRAL LINKS + CROSS-SELL ======== */
 const courses = [
-  { title:"CIS Data Foundations / CSDM", code:"DF", slug:"cis-data-foundations", desc:"CMDB health, CSDM, and the prerequisite that unlocks seven more certs.", rating:4.5, ratings:847, q:470, badge:"pop", track:"data", ref:"https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF", next:"SM" },
-  { title:"CSA System Administrator", code:"CSA", slug:"csa", desc:"The broadest ServiceNow exam needs the broadest question bank.", rating:4.7, ratings:90, q:392, badge:"begin", track:"core", ref:"https://www.udemy.com/course/pass-your-servicenow-csa-certified-system-administrator/?referralCode=2AE0DFA7BE468BCA8888", next:"CAD" },
+  { title:"CIS Data Foundations / CSDM", code:"DF", slug:"cis-data-foundations", desc:"Practice CMDB health, CI relationships and CSDM.", rating:4.5, ratings:847, q:470, badge:"pop", track:"data", ref:"https://www.udemy.com/course/pass-servicenow-cis-data-foundations-cmdbcsdm/?referralCode=442CA6D450663B1D42AF", next:"SM" },
+  { title:"CSA System Administrator", code:"CSA", slug:"csa", desc:"Practice imports, access rules, forms and reports.", rating:4.7, ratings:90, q:392, badge:"begin", track:"core", ref:"https://www.udemy.com/course/pass-your-servicenow-csa-certified-system-administrator/?referralCode=2AE0DFA7BE468BCA8888", next:"CAD" },
   { title:"CIS Strategic Portfolio Mgmt", code:"SPM", slug:"cis-spm", desc:"Demand, project, portfolio, resource. The SPM stack in plain English.", rating:4.2, ratings:71, q:350, badge:"high", track:"service", ref:"https://www.udemy.com/course/pass-your-servicenow-cis-strategic-portfolio-management-spm/?referralCode=D08240CA36DE435A8CD0", next:"PA" },
   { title:"CIS Customer Service Mgmt", code:"CSM", slug:"cis-csm", desc:"Case work, portals, entitlements, communities, and tricky channel questions.", rating:4.4, ratings:102, q:340, badge:"high", track:"service", ref:"https://www.udemy.com/course/pass-your-servicenow-cis-customer-service-management-csm/?referralCode=211B4B7795C55DA7281A", next:"FSM" },
   { title:"Certified Application Developer", code:"CAD", slug:"cad", desc:"Scripting, Flow Designer, scoping. The domains that trip up developers.", rating:4.6, ratings:513, q:320, badge:null, track:"dev", ref:"https://www.udemy.com/course/pass-your-servicenow-cad-exam/?referralCode=CF61F2B36C7F02F40EFB", next:"ITSM" },
@@ -2893,24 +2787,14 @@ function stars(r) {
   return s;
 }
 
-function getNextCourse(code) {
-  return courses.find(c => c.code === code);
-}
-
 function renderGrid(trackFilter) {
   grid.innerHTML = '';
   const filtered = trackFilter ? courses.filter(c => c.track === trackFilter) : courses;
 
   filtered.forEach(c => {
-    const nextCourse = c.next ? getNextCourse(c.next) : null;
 
     const a = document.createElement('article');
     a.className = 'course-card';
-
-    let nextHtml = '';
-    if (nextCourse) {
-      nextHtml = `<a href="${nextCourse.ref}" target="_blank" rel="sponsored noopener" class="card-next" data-track-placement="card-next"><span class="arrow-icon">&rarr;</span> Next cert: <strong>${nextCourse.code}</strong></a>`;
-    }
 
     const imgPath = heroImg[c.code];
     a.innerHTML = `
@@ -2933,14 +2817,13 @@ function renderGrid(trackFilter) {
         </div>
         <div class="card-tags">
           <span class="t">${c.q} questions</span>
-          <span class="t">All Levels</span>
+          <span class="t">Explanations included</span>
         </div>
         <a href="${c.ref}" target="_blank" rel="sponsored noopener" class="card-buy" data-track="click-course-${c.code}" data-track-placement="card" aria-label="Buy ${c.title} on Udemy">See price on Udemy &rarr;</a>
         <div class="card-secondary">
           <a href="/courses/${c.slug}.html" class="card-details" aria-label="${c.title} details">Details</a>
-          <a href="/courses/${c.slug}.html#free-quiz" class="card-free-quiz" aria-label="Try a free ${c.code} practice test">Free test</a>
+          <a href="/courses/${c.slug}.html#free-quiz" class="card-free-quiz" aria-label="Try a free ${c.code} practice test">Try 5 free</a>
         </div>
-        ${nextHtml}
       </div>`;
     grid.appendChild(a);
   });
@@ -2951,7 +2834,6 @@ function renderGrid(trackFilter) {
 }
 
 let imgObs = null;
-renderGrid(null);
 
 /* ======== LAZY LOAD HERO IMAGES ======== */
 imgObs = new IntersectionObserver(entries => {
@@ -2965,7 +2847,17 @@ imgObs = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '200px 0px' });
 
-document.querySelectorAll('.card-top-bg[data-bg]').forEach(el => imgObs.observe(el));
+const gridObserver = new IntersectionObserver(entries => {
+  if (!entries[0].isIntersecting) return;
+  ensureGrid();
+}, {rootMargin:'700px'});
+function ensureGrid() {
+  gridObserver.disconnect();
+  if (!grid.querySelector('.course-card')) renderGrid(null);
+}
+if (location.hash && !['#hero','#daily'].includes(location.hash)) ensureGrid();
+else gridObserver.observe(document.getElementById('courses'));
+document.querySelector('.nav-outer')?.addEventListener('click', ensureGrid, {capture:true,once:true});
 
 /* ======== TESTIMONIALS CAROUSEL ======== */
 const tqTrack = document.getElementById('tqTrack');

@@ -5,7 +5,8 @@
   if (!ctx) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const button = scene.querySelector('.motion');
-  const stars = Array.from({length: 110}, () => ({
+  const compact = matchMedia('(max-width: 640px)').matches;
+  const stars = Array.from({length: compact ? 48 : 110}, () => ({
     angle: Math.random() * Math.PI * 2,
     distance: .24 + Math.random() * .23,
     size: .4 + Math.random() * 1.15,
@@ -57,7 +58,7 @@
   }
 
   function tick(now) {
-    if (now - last >= 32) {
+    if (now - last >= (compact ? 48 : 32)) {
       time += Math.min(now - last, 60) / 1000;
       last = now;
       draw();
@@ -94,7 +95,7 @@
     scene.style.removeProperty('--ry');
   });
   new ResizeObserver(() => {
-    const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
+    const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, compact ? 1.5 : 2));
     canvas.width = canvas.height = size;
     ctx.setTransform(size/700, 0, 0, size/700, size/2, size/2);
     draw();
@@ -105,4 +106,73 @@
   }).observe(scene);
   document.addEventListener('visibilitychange', sync);
   motion.addEventListener('change', sync);
+})();
+
+(() => {
+  const picker = document.getElementById('exam-picker');
+  const input = picker.querySelector('input');
+  const list = picker.querySelector('.picker-list');
+  const normal = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const labels = new Map(JSON.parse(document.getElementById('lx-exams').textContent));
+  function filter() {
+    const term = normal(input.value);
+    let count = 0;
+    for (const row of list.children) {
+      row.hidden = !row.dataset.search.includes(term);
+      if (!row.hidden) count++;
+    }
+    picker.querySelector('.picker-empty').hidden = count > 0;
+    list.scrollTop = 0;
+  }
+  function populate() {
+    for (const [slug, code] of labels) {
+      const course = courses.find(c => c.slug === slug);
+      const row = document.createElement('div');
+      row.dataset.search = normal([code,course.title,slug,course.desc,course.code].join(' '));
+      const info = document.createElement('strong');
+      info.textContent = course.title;
+      const note = document.createElement('small');
+      note.textContent = code + ' · ' + course.q + ' questions';
+      info.append(note);
+      const trial = document.createElement('a');
+      trial.textContent = 'Try 5 free';
+      trial.href = '/courses/' + slug + '.html#free-quiz';
+      trial.setAttribute('aria-label','Try 5 free ' + code + ' questions');
+      trial.dataset.trackPlacement = 'exam-picker';
+      const price = document.createElement('a');
+      price.textContent = 'Udemy ↗';
+      price.href = course.ref;
+      price.target = '_blank';
+      price.rel = 'sponsored noopener';
+      price.dataset.trackPlacement = 'exam-picker';
+      price.setAttribute('aria-label','See ' + code + ' price on Udemy');
+      row.append(info,trial,price);
+      list.append(row);
+    }
+  }
+  for (const trigger of document.querySelectorAll('[data-picker]')) {
+    trigger.addEventListener('click', event => {
+      if (!picker.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!list.childElementCount) populate();
+      event.preventDefault();
+      input.value = '';
+      picker.showModal();
+      filter();
+      window.gtag?.('event','exam_picker_open',{placement:trigger.closest('.hero')?'hero':'footer'});
+    });
+  }
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      picker.close();
+    }
+    if (event.key === 'Enter') list.querySelector('div:not([hidden]) a')?.click();
+  });
+  picker.querySelector('button').onclick = () => picker.close();
+  picker.addEventListener('click', e => {
+    if (e.target !== picker) return;
+    const box = picker.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) picker.close();
+  });
 })();

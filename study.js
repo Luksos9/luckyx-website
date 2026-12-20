@@ -68,12 +68,12 @@
       follow.append(guide);
       const full = one('a[data-buy-stage="hero"]');
       if (full) {
-        const link = make('a', 'View full practice test on Udemy →');
+        const link = make('a', 'See full test price on Udemy →');
         link.href = full.href;
         link.target = '_blank';
         link.rel = 'sponsored noopener';
         link.dataset.buyStage = 'readiness';
-        follow.append(link);
+        follow.prepend(link);
       }
       score.append(follow);
     }
@@ -145,27 +145,22 @@
     const path = '/courses/' + slug + '.html';
     const fallback = one('.lx-daily-main', daily);
     const next = one('.lx-next', daily);
+    one('.lx-full', daily)?.remove();
     next.href = path + '#free-quiz';
     next.textContent = 'Open ' + code + ' preview →';
     one('.lx-date', daily).textContent = new Date().toLocaleDateString('en-US', {month:'short',day:'numeric'});
     one('.lx-cert', daily).textContent = code;
     fallback.textContent = 'Loading today’s question…';
     try {
-      const response = await fetch(path);
+      const response = await fetch('/data/daily/' + slug + '-' + index + '.json');
       if (!response.ok) throw Error();
-      const template = document.createElement('template');
-      template.innerHTML = await response.text();
+      const {question, options, correct} = await response.json();
       if (day !== activeDay) return;
-      const card = one('#qcard' + index + '[data-tier="1"]', template.content);
-      const options = all('.quiz-opt', card);
-      const keyScript = all('script:not([src])', template.content).find(script => /const answers\s*=/.test(script.textContent));
-      const answer = JSON.parse(keyScript.textContent.match(/const answers\s*=\s*(\[.*?\]);/)[1])[index];
-      const correct = Array.isArray(answer) ? answer : [answer];
       if (!correct.length || !correct.every(i => Number.isInteger(i) && options[i])) throw Error();
       const key = 'lx-daily-v1';
       const saved = get(key);
       const group = make('fieldset', '');
-      group.append(make('legend', questionText(card)));
+      group.append(make('legend', question));
       const hint = make('p', correct.length === 1 ? 'Choose one answer' : 'Choose ' + correct.length + ' answers', 'lx-hint');
       group.append(hint);
       const submit = make('button', 'Check answer', 'lx-action');
@@ -179,7 +174,7 @@
         input.type = correct.length === 1 ? 'radio' : 'checkbox';
         input.name = 'lx-answer';
         input.onchange = () => { submit.disabled = selected().length !== correct.length; };
-        label.append(input, make('b', String.fromCharCode(65+i)), make('span', opt.lastElementChild.textContent));
+        label.append(input, make('b', String.fromCharCode(65+i)), make('span', opt[0]));
         group.append(label);
         return input;
       });
@@ -195,8 +190,17 @@
         const letters = correct.map(i => String.fromCharCode(65+i)).join(', ');
         feedback.append(make('strong', (right ? 'Correct' : 'Correct answer') + ' · ' + letters));
         options.forEach((opt,i) => {
-          if (correct.includes(i) || picks.includes(i)) feedback.append(make('p', String.fromCharCode(65+i) + '. ' + opt.dataset.exp.replace(/^(in)?correct\s*[:.-]?\s*/i,'')));
+          if (correct.includes(i) || picks.includes(i)) feedback.append(make('p', String.fromCharCode(65+i) + '. ' + opt[1].replace(/^(in)?correct\s*[:.-]?\s*/i,'')));
         });
+        const offer = typeof courses !== 'undefined' && courses.find(c => c.slug === slug);
+        if (offer) {
+          const buy = make('a', 'Full test on Udemy · ' + offer.q + ' questions →', 'lx-full');
+          buy.href = offer.ref;
+          buy.rel = 'sponsored noopener';
+          buy.target = '_blank';
+          buy.dataset.trackPlacement = 'daily-result';
+          next.after(buy);
+        }
         if (!restored) {
           set(key, {day,slug,index,picks});
           emit('daily_answer', {cert:code, result:right ? 'correct' : 'incorrect'});
@@ -210,7 +214,14 @@
       activeDay = undefined;
     }
   }
-  loadDaily();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadDaily(); });
+  let started = false;
+  const near = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    near.disconnect();
+    started = true;
+    loadDaily();
+  }, {rootMargin:'320px'});
+  near.observe(daily);
+  document.addEventListener('visibilitychange', () => { if (started && !document.hidden) loadDaily(); });
   setInterval(() => { if (!document.hidden && activeDay !== undefined) loadDaily(); }, 60000);
 })();

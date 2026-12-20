@@ -96,7 +96,7 @@
 .scene {position:relative;aspect-ratio:1.12}
 .art {position:absolute;width:118%;aspect-ratio:1;left:-9%;top:50%;transform:translateY(-50%);pointer-events:none}
 .art::before {
-  content:"";position:absolute;inset:24%;background:#ff520033;border-radius:50%;filter:blur(55px);
+  content:"";position:absolute;inset:3%;background:radial-gradient(closest-side,#ff520038,transparent);border-radius:50%;
 }
 .art::after {
   content:"";position:absolute;inset:79% 14% 12%;
@@ -565,4 +565,30 @@
   .preview-compare tbody tr:nth-child(2) {animation-delay:.08s}
   .preview-compare tbody tr:nth-child(3) {animation-delay:.16s}
   .preview-compare tbody tr:nth-child(4) {animation-delay:.24s}
+}
+
+body:has(#exam-picker[open]) {overflow:hidden}
+#exam-picker {margin:auto;width:min(620px,94vw);max-width:96vw;padding:clamp(16px,4vw,30px);color:var(--lx-ink);background:radial-gradient(ellipse at 75% 0%,var(--wash),transparent 40%),var(--lx-panel);border:1px solid var(--hairline);border-radius:24px;box-shadow:0 25px 90px #0005}
+#exam-picker::backdrop {background:#080708b8}
+#exam-picker[open] {display:flex;flex-direction:column;max-height:88dvh}
+#exam-picker header,.picker-list>div:not([hidden]) {display:flex;align-items:center;gap:12px;justify-content:space-between}
+#exam-picker h2 {font-size:clamp(22px,4vw,32px);letter-spacing:-.04em}
+#exam-picker :is(input,button) {color:inherit;font:inherit;background:var(--bg);border:1px solid var(--hairline);border-radius:12px}
+#exam-picker button {cursor:pointer;font-size:26px;width:40px;height:40px}
+#exam-picker input {flex:none;font-size:16px;width:100%;padding:14px;margin:14px 0 6px}
+#exam-picker p,.picker-list small {display:block;color:var(--lx-muted);margin-top:5px;font-weight:400}
+#exam-picker p[hidden] {display:none}
+.picker-list {overflow:auto;overscroll-behavior:contain;min-height:0}
+.picker-list>div {padding:15px 6px 15px 0;border-bottom:1px solid var(--hairline)}
+.picker-list strong {flex:1;line-height:1.25}
+.picker-list a,.lx-daily .lx-full {font-size:15px;line-height:1.3;font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:12px;background:linear-gradient(115deg,#ffa357,#ff761e);color:#241408;text-decoration:none}
+.picker-list a:last-child {color:var(--lx-ink);background:var(--bg);border:1px solid var(--hairline)}
+.picker-list a:hover,.lx-full:hover {text-decoration:underline}
+@media(max-width:540px) {
+  .picker-list>div:not([hidden]) {flex-wrap:wrap;gap:9px}
+  .picker-list strong {flex-basis:100%}
+  .picker-list a {flex:1}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #exam-picker[open] {animation:arrive .26s var(--ease-out)}
 }
