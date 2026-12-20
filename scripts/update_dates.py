@@ -20,6 +20,9 @@ def last_change(rel):
     out = subprocess.run(['git', 'log', '--format=%cs%x09%s', '--', rel], cwd=ROOT, capture_output=True, text=True).stdout
     rows = [line.split('\t', 1) for line in out.splitlines() if line]
     for date, subject in rows:
+        # This edit only changed the shared author bio on blog pages.
+        if rel.startswith('blog/') and subject == 'Show 30,000+ enrollments instead of 22,000+ students':
+            continue
         if not subject.startswith(SKIP_SUBJECTS):
             return date
     return rows[0][0] if rows else None

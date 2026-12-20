@@ -4,4 +4,4 @@ exclude:
   - check_site.py
   - scripts
   - serve.js
-  - data
+  - data/courses.json
