@@ -21,7 +21,7 @@ SNIPPET = """<!-- lx:consent -->
   gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
   try { if (localStorage.getItem('luckyx-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
 </script>
-<script defer src="/consent.js"></script>
+<script defer src="/consent.js?v=2"></script>
 <!-- /lx:consent -->
 """
 
@@ -38,14 +38,18 @@ def main():
     pending = 0
     for path in pages():
         text = path.read_text(encoding='utf-8')
-        if GA not in text:
-            continue
-        if MARK in text:
+        if GA not in text and SNIPPET.strip() in text:
             continue
         pending += 1
         print(('missing consent snippet: ' if check else 'updated ') + str(path.relative_to(ROOT)))
         if not check:
-            path.write_text(text.replace(GA, SNIPPET + GA, 1), encoding='utf-8')
+            if MARK in text:
+                text = text.split(MARK, 1)[0] + text.split('<!-- /lx:consent -->', 1)[1].lstrip()
+            if GA in text:
+                text = text.replace(GA, SNIPPET, 1)
+            else:
+                text = text.replace('</head>', SNIPPET + '</head>', 1)
+            path.write_text(text, encoding='utf-8')
     print('%d file(s) %s' % (pending, 'need changes' if check else 'updated'))
     return 1 if (check and pending) else 0
 

@@ -3,6 +3,13 @@
 (function () {
   'use strict';
   var KEY = 'luckyx-consent';
+  function loadAnalytics() {
+    if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-BLYHHC76GG';
+    document.head.appendChild(tag);
+  }
 
   function read() {
     try { return localStorage.getItem(KEY); } catch (error) { return null; }
@@ -12,6 +19,7 @@
     try { localStorage.setItem(KEY, value); } catch (error) { /* private mode: the choice lasts for this page only */ }
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', { analytics_storage: value === 'granted' ? 'granted' : 'denied' });
+      if (value === 'granted') loadAnalytics();
     }
   }
 
@@ -55,6 +63,7 @@
   window.luckyxConsent = { open: show };
 
   var stored = read();
+  if (stored === 'granted') loadAnalytics();
   if (stored !== 'granted' && stored !== 'denied') {
     if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
   }

@@ -1,3 +1,4 @@
+@font-face {font-family:Outfit;src:url('/outfit-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
 body[data-view] {
   --bg:#0e0e11;--bg-raised:#18181c;--bg-card:#1c1c21;--text:#faf8f6;--text-dim:#c1bdbe;--text-faint:#aaa6a4;
   --line:#ffffff1a;--amber:#ff924c;--haze:#ff650024;--soft:#ffffff09;--panel:#18181c;
@@ -268,3 +269,6 @@ body[data-view=roadmap] {padding:0 0 40px;background:#100f11;color:var(--ink)}
   body[data-view] :is(.lead-form,form[data-sv-form]) :is(input,button) {width:100%;min-width:0;box-sizing:border-box;flex:auto}
   .bp-body .sx-table table {min-width:420px}
 }
+
+.lx-result .lx-follow {align-items:center}
+.lx-result .lx-follow a[data-buy-stage] {display:inline-flex;align-items:center;min-height:46px;padding:12px 18px;font-weight:700;background:linear-gradient(115deg,#ffa357,#ff761e);color:#241408;border-radius:12px}
