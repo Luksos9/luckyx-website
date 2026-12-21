@@ -59,18 +59,18 @@
 [data-theme=light] .hero-title span {background-image:linear-gradient(100deg,#c74400,#ee5b00 70%,#de4500)}
 .lx-shell .hero .hero-sub {font-size:clamp(17px,1.43vw,20px);line-height:1.55;max-width:43ch;margin:0 0 30px}
 .lx-shell .hero .hero-links {margin:0 0 26px;gap:14px}
-.lx-shell .hero .hero-link {
+.lx-shell .hero .hero-link,.lx-shell .lx-promo .hero-link {
   display:flex;align-items:center;justify-content:center;gap:10px;padding:0 26px;
   min-height:54px;border-radius:14px;border:1px solid var(--lx-line);color:var(--lx-ink);
   font-size:16px;background:var(--hairline);transition:transform .28s var(--ease-out),box-shadow .3s,border-color .3s;
 }
 .hero-link svg {width:17px;height:17px;stroke:var(--lx-accent);stroke-width:2;fill:none;stroke-linejoin:round}
-.lx-shell .hero .hero-link-primary {
+.lx-shell .hero .hero-link-primary,.lx-shell .lx-promo .hero-link-primary {
   background:linear-gradient(110deg,#ff9949,#ff721f);color:#211207;border-color:#ffaa6444;
   box-shadow:inset 0 1px #ffffff57,0 6px 30px #ff5c001f;font-weight:700;
 }
 .hero-link-primary span {font:22px/1 Arial;transition:transform .3s var(--ease-out)}
-.lx-shell .hero .hero-link:hover {transform:translateY(-3px);border-color:#ff8b40;box-shadow:0 8px 26px var(--glow)}
+.lx-shell .hero .hero-link:hover,.lx-shell .lx-promo .hero-link:hover {transform:translateY(-3px);border-color:#ff8b40;box-shadow:0 8px 26px var(--glow)}
 .hero-link-primary:hover span {transform:translateX(4px)}
 .lx-shell .hero .quick-tests {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--lx-muted)}
 .quick-tests>span {margin-right:5px}
@@ -592,3 +592,9 @@ body:has(#exam-picker[open]) {overflow:hidden}
 @media(prefers-reduced-motion:no-preference) {
   #exam-picker[open] {animation:arrive .26s var(--ease-out)}
 }
+
+/* Promo video */
+.lx-shell .lx-promo {width:min(1180px,90%);margin:18px auto 74px;display:flex;flex-direction:column;align-items:center;gap:24px;scroll-margin-top:40px}
+.lx-shell .lx-promo h2 {font-size:clamp(28px,3.4vw,46px);line-height:1.08;letter-spacing:-.04em;text-align:center}
+.lx-shell .lx-promo .hero-link {text-decoration:none}
+.lx-promo video {display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--hairline);border-radius:18px;background:#0e0e11;box-shadow:0 30px 80px var(--glow)}
