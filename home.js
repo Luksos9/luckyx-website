@@ -274,10 +274,85 @@
   const diagram = lesson.querySelector('.diagram');
   const lastClue = lesson.querySelector('.clue:last-child');
   const end = document.querySelector('.cta-inner');
-  const spark = document.querySelector('.story-line i');
+  const line = document.querySelector('.story-line');
+  const spark = line.querySelector('i');
+  const path = line.querySelector('path');
+  const fade = line.querySelector('linearGradient');
+  const stats = document.querySelector('.hero .stats-row');
+  const target = end.querySelector('.cta-btn');
   const markers = document.querySelectorAll('main .sec-label');
   const clamp = n => Math.min(1, Math.max(0,n));
   let pending = false;
+  const launch = performance.now() + 580;
+  let length, arc, railY, bend, tail, landing;
+  let refreshRoute = true;
+
+  // Measure the resting layout, independent of the entrance animations.
+  function centerY(el) {
+    let y = el.offsetHeight / 2;
+    for (; el && el.offsetParent && el !== line.parentElement; el = el.offsetParent) y += el.offsetTop + el.offsetParent.clientTop;
+    return y;
+  }
+
+  function route(hero, top, small) {
+    const radius = hero.width * 1.18;
+    const cx = hero.left + hero.width / 2;
+    const cy = hero.top + hero.height / 2 - top;
+    const rail = Math.max(innerWidth * .024, innerWidth / 2 - 680);
+    const button = target.getBoundingClientRect();
+    const y = centerY(target);
+    const turn = Math.min(115, button.left - rail);
+    const gap = small ? cy + radius * .32 : centerY(stats) - stats.offsetHeight / 2 - 24;
+    railY = gap + (small ? 48 : 65);
+    const bendY = y - turn;
+    tail = small ? 138 : 228;
+    // Leave the lower half of the same tilted ellipse as the orbiting lights.
+    const orbit = angle => {
+      const x = .48 * radius * Math.cos(angle), y = .15 * radius * Math.sin(angle);
+      return [cx + x * .9455 + y * .3256, cy - x * .3256 + y * .9455];
+    };
+    const [x0,y0] = orbit(-.64);
+    const [x1,y1] = orbit(2.26);
+    const sweep = small
+      ? ['C',x1-radius*.15,y1+radius*.03,rail,gap-26,rail,railY]
+      : ['C',x1-radius*.18,y1+radius*.027,cx*.64,gap,cx*.39,gap,'S',rail,gap-12,rail,railY];
+    const start = ['M',x0,y0,'A',.48*radius,.15*radius,-19,0,1,x1,y1,...sweep];
+    path.setAttribute('d',start.join(' '));
+    arc = path.getTotalLength();
+    bend = arc + bendY - railY;
+    path.setAttribute('d',[...start,'V',bendY,'C',rail,y-turn*.35,rail+turn*.35,y,button.left,y].join(' '));
+    length = path.getTotalLength();
+    path.setAttribute('stroke-dasharray', tail + ' ' + (length+tail));
+    refreshRoute = false;
+  }
+
+  function fly(hero, top, small, h) {
+    if (refreshRoute) route(hero,top,small);
+    const now = performance.now();
+    const t = clamp(Math.max((now-launch)/1750, scrollY / (h*.42)));
+    const lead = Math.max(0, railY + top - h*.48 + scrollY);
+    const travel = Math.max(0, h*.48 - top + lead * clamp(1-scrollY/(lead+h*.6)) - railY);
+    let distance = arc * t*t*(3-2*t) + travel*t;
+    if (distance >= bend) {
+      landing ??= now;
+      const u = clamp((now-landing)/580);
+      distance = length - (length - bend) * (1-u)*(1-u);
+      if (u < 1) schedule();
+    } else landing = undefined;
+    if (t < 1) schedule();
+    const arrived = distance >= length;
+    const head = path.getPointAtLength(distance);
+    const back = path.getPointAtLength(Math.max(0,distance-tail));
+    line.classList.toggle('landed',arrived);
+    line.style.opacity = arrived ? '' : clamp(t*5);
+    path.setAttribute('stroke-dashoffset',tail-distance);
+    fade.setAttribute('x1',back.x);
+    fade.setAttribute('y1',back.y);
+    fade.setAttribute('x2',head.x);
+    fade.setAttribute('y2',head.y);
+    spark.style.transform = 'translate('+head.x+'px,'+head.y+'px)';
+  }
+
   function paint() {
     pending = false;
     const h = innerHeight;
@@ -286,7 +361,7 @@
     const map = diagram.getBoundingClientRect();
     const last = lastClue.getBoundingClientRect();
     const footer = end.getBoundingClientRect();
-    const top = spark.parentElement.getBoundingClientRect().top;
+    const top = line.getBoundingClientRect().top;
     const points = Array.from(markers, m => m.getBoundingClientRect().top);
     const stop = still();
     const p = stop ? 0 : clamp(-hero.top/hero.height + .14);
@@ -304,8 +379,7 @@
     diagram.style.setProperty('--flow',flow);
     end.style.setProperty('--return',r*80+'%');
     end.style.setProperty('--turn',r*50+'deg');
-    spark.style.transform = 'translateY('+Math.min(footer.top + footer.height*.5 - top, h*.48-top)+'px)';
-    spark.style.opacity = stop ? 0 : clamp(1 - points[0]/h);
+    if (!stop) fly(hero,top,small,h);
     markers.forEach((m,i) => m.classList.toggle('lit',points[i] < h*.75));
   }
   function schedule() {
@@ -317,9 +391,14 @@
     visibility();
     schedule();
   });
-  motion.addEventListener('change',() => {visibility();schedule();});
+  function layout() {
+    refreshRoute = true;
+    schedule();
+  }
+  motion.addEventListener('change',() => {visibility();layout();});
   window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule);
-  new ResizeObserver(schedule).observe(document.querySelector('main'));
+  window.addEventListener('resize',layout);
+  const sizes = new ResizeObserver(layout);
+  for (const el of [document.querySelector('main'),scene,end,target]) sizes.observe(el);
   paint();
 })();
