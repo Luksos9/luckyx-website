@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" href="/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>ServiceNow CIS-Discovery Practice Test | 172 Questions | Lucky X</title>
@@ -457,14 +458,13 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#eeebe5">
+<meta name="theme-color" content="#0e0e11">
 
 <script>
   (function() {
+    if (location.hash === '#free-quiz') document.documentElement.classList.add('lx-quiz-entry');
     var t = localStorage.getItem('luckyx-theme');
-    if (t) document.documentElement.setAttribute('data-theme', t);
-    else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
-    else document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-theme', t || 'dark');
   })();
 </script>
 
@@ -731,8 +731,8 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 </style>
 <!-- /lx:css -->
 <script defer src="/analytics.js"></script>
-<link rel="stylesheet" href="/study.css?v=20261222">
-<script defer src="/study.js?v=20261222"></script>
+<link rel="stylesheet" href="/study.css?v=20261222c">
+<script defer src="/study.js?v=20261222c"></script>
 <link rel="stylesheet" media="screen" href="/inside.css">
 <script defer src="/inside.js"></script>
 </head>
@@ -763,6 +763,7 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 
   <div class="sx-course"><div class="cp-hero">
     <img class="cp-hero-img" src="../Course Hero Image/disco.webp" alt="CIS-Discovery / RISCO - ServiceNow DISCO Certification Practice Test" width="640" height="360" loading="eager" fetchpriority="high">
+    <span class="lx-medal long" aria-hidden="true"><span>DISCO</span></span>
     <span class="cp-badge">Bestseller</span>
   </div>
 
@@ -845,7 +846,7 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 
   <section class="quiz-section" id="free-quiz" data-preview-style="guided-15">
     <div class="preview-shell">
-      <div class="preview-kicker">CIS-Discovery &middot; Free practice test</div>
+      <div class="preview-kicker"><span class="lx-medal long" aria-hidden="true"><span>DISCO</span></span>CIS-Discovery &middot; Free practice test</div>
       <h2>Try 5 questions before you sign up</h2>
       <p class="quiz-intro">Answer 5 questions free. Enter your email to continue through question 15. The full course has 172 questions on Udemy.</p>
       <button type="button" data-share-test style="margin:14px 0 16px;border:1px solid var(--border);background:transparent;color:inherit;padding:9px 14px;border-radius:8px;cursor:pointer" aria-live="polite">Copy link to free test</button>

@@ -38,9 +38,47 @@
     modal.showModal();
   });
 
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still');
   const score = one('.lx-result');
   if (score) {
+    if (location.hash === '#free-quiz') {
+      window.addEventListener('pagereveal',event => {
+        if (event.viewTransition && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+          one('#free-quiz').scrollIntoView({behavior:'instant'});
+        }
+      },{once:true});
+    }
     const dots = one('#quizProgress');
+
+    function celebrate() {
+      if (still()) return;
+      const badge = one('.lx-ring',score);
+      if (!badge) return;
+      const value = parseInt(badge.textContent,10);
+      score.classList.add('lx-counting');
+      if (value >= 80) {
+        const burst = make('span','','lx-burst');
+        burst.setAttribute('aria-hidden','true');
+        for (let i=0;i<20;i++) {
+          const ray = make('i','');
+          ray.style.setProperty('--a',i*18+'deg');
+          ray.style.setProperty('--reach',i%2 ? '-68px' : '-59px');
+          burst.append(ray);
+        }
+        badge.append(burst);
+        burst.addEventListener('animationend',() => burst.remove(),{once:true});
+      }
+      const start = performance.now();
+      function count(now) {
+        if (!badge.isConnected) return;
+        const t = still() ? 1 : Math.max(0,Math.min(1,(now-start-125)/740));
+        const n = Math.round(value*(1-(1-t)**3)) + '%';
+        badge.style.setProperty('--score',n);
+        badge.firstChild.data = n;
+        if (t<1) requestAnimationFrame(count);
+      }
+      count(start);
+    }
     let last = '';
     function report() {
       const completed = all('.is-correct, .is-wrong', dots);
@@ -53,7 +91,10 @@
       const missed = completed.filter(d => d.classList.contains('is-wrong'));
       const right = n - missed.length;
       const pct = Math.round(100 * right / n);
+      score.classList.remove('lx-counting');
+      score.classList.toggle('lx-win',pct>=80 && (n===5 || n===15));
       const badge = make('strong', pct + '%', 'lx-ring');
+      badge.setAttribute('aria-hidden','true');
       badge.style.setProperty('--score', pct + '%');
       const body = make('div', '');
       body.append(make('h3', 'Exam readiness check'), make('strong', right + ' of ' + n + ' correct'));
@@ -102,7 +143,11 @@
       if (!event.target.closest('.quiz-submit-btn')) return;
       const n = all('.is-correct, .is-wrong', dots).length;
       if (n === 5 || n === 15) {
-        requestAnimationFrame(() => { if (!score.hidden) score.scrollIntoView({block:'start'}); });
+        requestAnimationFrame(() => {
+          if (score.hidden) return;
+          score.scrollIntoView({block:'start',behavior:still() ? 'instant' : 'smooth'});
+          celebrate();
+        });
       }
     });
     new MutationObserver(report).observe(dots, {subtree:true, attributes:true, attributeFilter:['class']});
@@ -259,11 +304,18 @@
         lesson.append(copy,proof,notes);
         daily.append(lesson);
         if (!restored) {
-          requestAnimationFrame(() => {
+          const animate = !still();
+          const startY = scrollY;
+          if (animate) {
+            lesson.classList.add('fresh');
+            document.dispatchEvent(new CustomEvent('lx-answer',{detail:inputs[correct[0]].parentElement}));
+          }
+          setTimeout(() => {
+            if (Math.abs(scrollY-startY)>12 || !lesson.isConnected) return;
             if (lesson.getBoundingClientRect().top > innerHeight*.57) {
-              feedback.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still') ? 'instant' : 'smooth'});
+              feedback.scrollIntoView({block:'start',behavior:still() ? 'instant' : 'smooth'});
             }
-          });
+          },animate ? 640 : 0);
         }
         const offer = typeof courses !== 'undefined' && courses.find(c => c.slug === slug);
         if (offer) {

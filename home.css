@@ -343,13 +343,16 @@
 .lx-shell .card-secondary a {padding:10px;font-size:14px;border:1px solid var(--lx-line);border-radius:10px;color:var(--lx-ink)}
 .lx-shell .card-secondary a:hover {color:var(--lx-accent);border-color:currentColor}
 .lx-shell .card-next {font-size:13px}
-.lx-shell .card-ring {position:absolute;bottom:15px;right:15px;width:51px;height:51px;transition:transform .55s var(--ease-out)}
-.lx-shell .card-ring .r-spin {animation-play-state:paused}
-.lx-shell .course-card:is(:hover,:focus-within) .r-spin {animation-play-state:running}
-.lx-shell .course-card:is(:hover,:focus-within) .card-ring {transform:scale(1.1) rotate(-6deg)}
-.lx-shell .card-ring .r-inner {background:#1b1614}
-.lx-shell .card-ring .r-code {font-size:11px;color:#fff}
-
+.card-top:focus-visible {outline:3px solid var(--lx-accent);outline-offset:-3px}
+.card-top {text-decoration:none}
+.card-top .lx-medal {transition:transform .4s var(--ease-out),box-shadow .45s}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .course-card:is(:hover,:focus-within) .lx-medal {
+    transform:perspective(360px) translate(-4px,-4px) rotateX(var(--pitch,10deg)) rotateY(var(--yaw,-16deg)) scale(1.09);
+    box-shadow:1px 2px #f99231,2px 4px #a13b03,3px 6px #542004,0 6px 22px #ff6d0070;
+  }
+  .course-card:is(:hover,:focus-within) .lx-medal span {transform:translateZ(6px)}
+}
 
 /* Teaching and reviews */
 .why-grid,.guides-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -372,7 +375,7 @@
 .testimonials button:disabled {opacity:.35;cursor:default}
 .testimonials button:enabled:hover {background:#ff842c;color:#271306}
 .lx-shell .testimonials-grid {animation:none;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 0;scrollbar-width:thin;scrollbar-color:var(--lx-accent) transparent}
-.lx-shell .tq {width:calc((100% - 40px)/3);scroll-snap-align:start;padding:28px;gap:20px;box-shadow:none}
+.lx-shell .tq {width:100%;height:100%;padding:28px;gap:20px;box-shadow:none}
 .tq .tq-text {color:var(--lx-ink);font-size:17px}
 .tq-cite {font-size:14px}
 .tq-name {color:var(--lx-ink)}
@@ -469,7 +472,6 @@
   .lx-shell .guide-card {padding:26px 35% 26px 22px}
   .lx-shell .cta-inner {padding-right:40%}
   .faq-art {font-size:175px;width:150px}
-  .lx-shell .tq {width:calc((100% - 20px)/2)}
   .latest-list {grid-template-columns:repeat(3,minmax(0,1fr))}
   .lx-shell .latest-list a {padding:20px}
   .latest-list strong {font-size:19px}
@@ -511,7 +513,6 @@
   .lx-shell .guide-card {padding:24px 36% 24px 22px;min-height:0}
   .guide-cover {position:absolute;inset:50% 6% auto auto;transform:translateY(-50%) rotate(9deg);width:25%;margin:0}
   .guide-card:is(:hover,:focus-visible) .guide-cover {transform:translateY(-50%) rotate(3deg)}
-  .lx-shell .tq {width:92%}
   .testimonials header {gap:8px}
   .testimonials button {width:40px;height:40px}
   .lx-shell .num-sub {font-size:16px}
@@ -811,8 +812,8 @@ html.still {scroll-behavior:auto}
 .lx-more {grid-column:1/-1;margin-top:26px;border-top:1px solid var(--hairline);padding-top:28px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 32px}
 .lx-shell #daily:has(.lx-review) footer a {display:none}
 @media(prefers-reduced-motion:no-preference) {
-  .lx-review {animation:arrive .52s var(--ease-out)}
-  .lx-proof {animation:arrive .65s .13s var(--ease-out) backwards}
+  .lx-review.fresh {animation:arrive .46s .46s var(--ease-out) backwards}
+  .fresh .lx-proof {animation:arrive .58s .62s var(--ease-out) backwards}
   .lx-image-dialog[open] {animation:arrive .27s var(--ease-out)}
 }
 @media(max-width:800px) {
@@ -824,3 +825,28 @@ html.still {scroll-behavior:auto}
   .lx-more {margin-top:0;padding-top:20px;text-align:center}
   .lx-shell #daily:has(.lx-review) footer {display:none}
 }
+
+.lx-shell .review-slot {flex:none;width:calc((100% - 40px)/3);scroll-snap-align:start}
+.review-play svg {width:18px;height:18px;fill:currentColor;vertical-align:middle}
+@media(max-width:1020px) {.lx-shell .review-slot {width:calc((100% - 20px)/2)}}
+@media(max-width:700px) {.lx-shell .review-slot {width:92%}}
+@media(max-width:425px) {
+  .testimonials header {gap:5px}
+  .testimonials header button {width:34px;height:34px}
+  .testimonials header h2 {font-size:clamp(23px,6.6vw,28px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.still) .review-slot .tq {
+    transform:perspective(950px) rotateY(var(--angle,0deg)) scale(calc(1 - var(--depth,0)*.055));
+    opacity:calc(1 - var(--depth,0)*.18);
+    transition:transform .14s linear,opacity .2s,border-color .3s;
+    border-color:color-mix(in srgb,var(--lx-accent) calc(42% - var(--depth,0)*32%),var(--hairline));
+    box-shadow:0 12px 26px #0e06081c;
+  }
+  html:not(.still) .review-slot:hover .tq {opacity:1;transform:none}
+  .lx-daily:has(.fresh) .lx-good {animation:answer-light .8s .44s ease-out}
+  .lx-daily:has(.fresh) .lx-good b {animation:answer-pop .55s .45s ease-out}
+}
+.answer-trace {stroke:#ff9b3b;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:40 140;fill:none}
+@keyframes answer-light {25% {border-color:#ffae52;box-shadow:0 0 22px #ff842642,inset 0 0 18px #ffa75122}}
+@keyframes answer-pop {40% {scale:1.18;background:#ff912f;color:#291406}}

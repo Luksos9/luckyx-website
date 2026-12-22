@@ -353,6 +353,35 @@
     spark.style.transform = 'translate('+head.x+'px,'+head.y+'px)';
   }
 
+  document.addEventListener('lx-answer',event => {
+    if (still()) return;
+    const rect = event.detail.getBoundingClientRect();
+    const start = spark.getBoundingClientRect();
+    const top = line.getBoundingClientRect().top;
+    const y = rect.top + rect.height/2;
+    if (y < 0 || y > innerHeight || !spark.animate) return;
+    const width = rect.left - start.left;
+    const clock = document.querySelector('.clock-art').getBoundingClientRect();
+    const via = clock.bottom - top - 8;
+    const curve = clock.width
+      ? ['C',start.left+45,start.top-top,clock.left-18,via,clock.left+clock.width*.4,via,
+         'S',rect.left-width*.27,y-top,rect.left,y-top]
+      : ['C',start.left+width*.32,start.top-top,rect.left-width*.34,y-top,rect.left,y-top];
+    const d = ['M',start.left,start.top-top,...curve].join(' ');
+    const trace = document.createElementNS('http://www.w3.org/2000/svg','path');
+    trace.setAttribute('d',d);
+    trace.setAttribute('pathLength','100');
+    trace.setAttribute('class','answer-trace');
+    path.after(trace);
+    const dot = document.createElement('i');
+    dot.style.offsetPath = 'path("' + d + '")';
+    line.append(dot);
+    const timing = {duration:510,easing:'cubic-bezier(.36,.03,.35,1)',fill:'both'};
+    trace.animate([{strokeDashoffset:40},{strokeDashoffset:-60}],timing).onfinish = () => trace.remove();
+    dot.animate([{offsetDistance:'0%'},{offsetDistance:'100%'}],timing).onfinish = () => dot.remove();
+    spark.animate([{opacity:1},{opacity:0,offset:.12},{opacity:0,offset:.72},{opacity:1}],{duration:880});
+  });
+
   function paint() {
     pending = false;
     const h = innerHeight;
@@ -401,4 +430,99 @@
   const sizes = new ResizeObserver(layout);
   for (const el of [document.querySelector('main'),scene,end,target]) sizes.observe(el);
   paint();
+})();
+
+(() => {
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = () => reduced.matches || root.classList.contains('still');
+  const grid = document.getElementById('grid');
+  grid.addEventListener('pointermove', event => {
+    const card = event.target.closest('.course-card');
+    if (!card || event.pointerType !== 'mouse' || still()) return;
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    const medal = card.querySelector('.lx-medal');
+    medal.style.setProperty('--pitch',(0.5-y)*38+'deg');
+    medal.style.setProperty('--yaw',(x-0.5)*50+'deg');
+    medal.style.setProperty('--shine',x*100+'%');
+  });
+
+  // Let the browser carry the selected cover or badge to the next page.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || link.target || link.origin !== location.origin || !link.pathname.startsWith('/courses/')) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || still()) return;
+    const card = link.closest('.course-card');
+    const quiz = link.hash === '#free-quiz';
+    let source = card?.querySelector(quiz ? '.lx-medal' : '.card-top') || link;
+    if (source.getBoundingClientRect().bottom < 0) source = link;
+    source.style.viewTransitionName = quiz ? 'exam-medal' : 'exam-cover';
+    const reset = () => {
+      source.style.removeProperty('view-transition-name');
+      window.removeEventListener('pageshow',reset);
+    };
+    window.addEventListener('pageshow',reset,{once:true});
+    setTimeout(reset,3500);
+  });
+
+  const track = document.getElementById('tqTrack');
+  const [toggle,prev,next] = document.querySelectorAll('.testimonials button');
+  const cards = Array.from(track.children);
+  for (const card of cards) {
+    const slot = document.createElement('div');
+    slot.className = 'review-slot';
+    card.replaceWith(slot);
+    slot.append(card);
+  }
+  let timer, visible = false, paused = false, direction = 1, hovering = false;
+  function sync() {
+    const left = track.scrollLeft;
+    const width = track.clientWidth;
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const cardWidth = track.firstElementChild.offsetWidth;
+    prev.disabled = left <= 1;
+    next.disabled = left + width >= track.scrollWidth - 1;
+    cards.forEach((card,i) => {
+      const offset = (i*step + cardWidth/2 - left - width/2) / step;
+      const side = Math.max(-1,Math.min(1,offset));
+      card.style.setProperty('--angle',-side*8+'deg');
+      card.style.setProperty('--depth',Math.abs(side));
+    });
+  }
+  function advance(dir) {
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    track.scrollBy({left:step*dir,behavior:still() ? 'instant' : 'smooth'});
+  }
+  function queue() {
+    clearTimeout(timer);
+    toggle.hidden = still();
+    if (still() || !visible || document.hidden || paused || hovering) return;
+    timer = setTimeout(() => {
+      if (next.disabled) direction = -1;
+      if (prev.disabled) direction = 1;
+      advance(direction);
+      queue();
+    },7200);
+  }
+  function pause(value) {
+    paused = value;
+    toggle.setAttribute('aria-label',paused ? 'Play reviews' : 'Pause reviews');
+    toggle.querySelector('path').setAttribute('d',paused ? 'M6 4v16l13-8Z' : 'M6 4h4v16H6zm8 0h4v16h-4z');
+    queue();
+  }
+  toggle.onclick = () => pause(!paused);
+  prev.onclick = () => { pause(true); advance(-1); };
+  next.onclick = () => { pause(true); advance(1); };
+  track.addEventListener('pointerenter',e => {hovering = e.pointerType === 'mouse'; queue();});
+  track.addEventListener('pointerleave',() => {hovering = false; queue();});
+  track.addEventListener('pointerdown',() => pause(true));
+  track.addEventListener('focusin',() => pause(true));
+  track.addEventListener('scroll',sync,{passive:true});
+  new ResizeObserver(sync).observe(track);
+  new IntersectionObserver(([entry]) => {visible = entry.intersectionRatio >= .45; queue();},{threshold:.45}).observe(track);
+  document.addEventListener('visibilitychange',queue);
+  reduced.addEventListener('change',queue);
+  new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
 })();

@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" href="/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/home.css?v=20261222b" as="style">
-<link rel="preload" href="/study.css?v=20261222" as="style">
+<link rel="preload" href="/home.css?v=20261222c" as="style">
+<link rel="preload" href="/study.css?v=20261222c" as="style">
 <link rel="preload" href="/luckyx-prism.svg" as="image">
 <title>ServiceNow Practice Tests | Free CSA, CAD &amp; CIS Questions</title>
 <meta name="description" content="Try 5 free questions for each of 18 ServiceNow exams, including CSA, CAD, CIS-DF and CIS-ITSM. See why each option is right or wrong. No sign-up needed.">
@@ -954,52 +955,6 @@ body::after {
   z-index: 2;
 }
 
-.card-ring {
-  position: relative;
-  width: 48px; height: 48px;
-  z-index: 2;
-}
-
-.card-ring .r-clip {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  overflow: hidden;
-}
-
-.card-ring .r-spin {
-  position: absolute;
-  width: 200%; height: 200%;
-  top: -50%; left: -50%;
-  animation: orange-spin 7s linear infinite;
-  background: conic-gradient(
-    from 0deg,
-    #5c2506, #dd5c0c 30%, #ff8c42 38%, #ffffff 40%, #dd5c0c 44%,
-    #5c2506 50%,
-    #5c2506, #dd5c0c 80%, #ff8c42 88%, #ffffff 90%, #dd5c0c 94%,
-    #5c2506 100%
-  );
-}
-
-.card-ring .r-inner {
-  position: absolute;
-  inset: 2px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-deep) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card-ring .r-code {
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: rgba(255,255,255,0.7);
-  text-align: center;
-  line-height: 1.1;
-}
-
 .card-badge {
   position: absolute;
   top: 10px; left: 10px;
@@ -1085,7 +1040,7 @@ body::after {
   transition: background 0.2s, transform 0.15s;
 }
 .card-buy:hover { background: var(--orange-bright); transform: translateY(-1px); text-decoration: none; }
-/* One real link stretches over the whole card. The links below sit above it. */
+/* Only the card body links to Udemy. */
 .card-buy::after { content: ""; position: absolute; inset: 0; }
 .card-secondary { display: flex; gap: 8px; margin-top: 8px; margin-bottom: 6px; position: relative; z-index: 2; }
 .card-details,
@@ -1107,6 +1062,7 @@ body::after {
 .card-free-quiz:hover { background: rgba(221,92,12,0.08); border-color: var(--orange); text-decoration: none; }
 
 .card-body {
+  position: relative;
   padding: 16px 18px 18px;
   display: flex;
   flex-direction: column;
@@ -1825,9 +1781,6 @@ h3.card-title,
   color: #5c5856;
 }
 
-[data-theme="light"] .card-ring .r-inner {
-  background: linear-gradient(135deg, #1a3a38 0%, #0d2624 100%);
-}
 
 [data-theme="light"] .p-now { color: var(--text); }
 
@@ -2087,10 +2040,10 @@ h3.card-title,
 @media(max-width:620px){.hero .stats-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.hero .hero-links {display:grid;grid-template-columns:1fr 1fr;width:100%;margin-bottom:10px}.hero .hero-links a:nth-child(2){grid-column:1/-1;grid-row:2}.hero .hero-link {font-size:13px;padding:8px 0}.quick-tests a {padding:12px 14px}.hero .hero-brand {font-size:36px}.hero .hero-pill {font-size:11px}}
 </style>
 <script defer src="/analytics.js"></script>
-<link rel="stylesheet" href="/study.css?v=20261222">
-<link rel="stylesheet" href="/home.css?v=20261222b">
-<script defer src="/home.js?v=20261222b"></script>
-<script defer src="/study.js?v=20261222"></script>
+<link rel="stylesheet" href="/study.css?v=20261222c">
+<link rel="stylesheet" href="/home.css?v=20261222c">
+<script defer src="/home.js?v=20261222c"></script>
+<script defer src="/study.js?v=20261222c"></script>
 </head>
 <body class="lx-shell">
 
@@ -2397,6 +2350,7 @@ h3.card-title,
 <!-- Testimonials -->
 <section class="testimonials reveal" aria-labelledby="student-title">
   <header><h2 id="student-title">What students say</h2>
+    <button class="review-play" aria-label="Pause reviews" aria-controls="tqTrack" hidden type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
     <button aria-label="Previous reviews" aria-controls="tqTrack" type="button">&larr;</button>
     <button aria-label="Next reviews" aria-controls="tqTrack" type="button">&rarr;</button>
   </header>
@@ -2874,14 +2828,11 @@ function renderGrid(trackFilter) {
 
     const imgPath = heroImg[c.code];
     a.innerHTML = `
-      <div class="card-top">
+      <a class="card-top" href="/courses/${c.slug}.html" aria-label="View ${c.title}">
         <div class="card-top-bg${imgPath ? ' has-img' : ''}"${imgPath ? ` data-bg="${imgPath}" role="img" aria-label="${c.title} course hero image"` : ''}></div>
         ${c.badge ? `<span class="card-badge ${bc[c.badge]}">${bl[c.badge]}</span>` : ''}
-        <div class="card-ring" aria-hidden="true">
-          <div class="r-clip"><div class="r-spin"></div></div>
-          <div class="r-inner"><span class="r-code">${c.code}</span></div>
-        </div>
-      </div>
+        <span class="lx-medal${c.code.length > 4 ? ' long' : ''}" aria-hidden="true"><span>${c.code}</span></span>
+      </a>
       <div class="card-body">
         <h3 class="card-title">${c.title}</h3>
         <div class="card-desc">${c.desc}</div>
@@ -2934,20 +2885,6 @@ function ensureGrid() {
 if (location.hash && !['#hero','#daily'].includes(location.hash)) ensureGrid();
 else gridObserver.observe(document.getElementById('courses'));
 document.querySelector('.nav-outer')?.addEventListener('click', ensureGrid, {capture:true,once:true});
-
-/* ======== TESTIMONIALS CAROUSEL ======== */
-const tqTrack = document.getElementById('tqTrack');
-const reviewButtons = document.querySelectorAll('.testimonials button');
-function syncReviews() {
-  reviewButtons[0].disabled = tqTrack.scrollLeft <= 1;
-  reviewButtons[1].disabled = tqTrack.scrollLeft + tqTrack.clientWidth >= tqTrack.scrollWidth - 1;
-}
-reviewButtons.forEach((button, i) => button.addEventListener('click', () => {
-  const step = tqTrack.children[1].offsetLeft - tqTrack.children[0].offsetLeft;
-  tqTrack.scrollBy({left: i ? step : -step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-}));
-tqTrack.addEventListener('scroll', syncReviews, {passive:true});
-new ResizeObserver(syncReviews).observe(tqTrack);
 
 /* ======== NAV ======== */
 const btns = document.querySelectorAll('.nav-btn');
@@ -3175,4 +3112,3 @@ document.querySelectorAll('.faq-q').forEach(btn => {
 </script>
 </body>
 </html>
-
