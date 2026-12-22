@@ -17,6 +17,27 @@
   const set = (key, value) => {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* optional progress */ }
   };
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a.lx-zoom');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || !window.HTMLDialogElement) return;
+    event.preventDefault();
+    const modal = make('dialog','','lx-image-dialog');
+    const original = link.querySelector('img');
+    modal.setAttribute('aria-label',original.alt);
+    const close = make('button','Close ×');
+    const image = original.cloneNode();
+    image.loading = 'eager';
+    const view = make('div','');
+    view.append(image);
+    modal.append(close,view);
+    close.onclick = () => modal.close();
+    modal.onclick = e => { if (e.target === modal) modal.close(); };
+    image.onclick = () => image.classList.toggle('original-size');
+    modal.addEventListener('close',() => modal.remove(),{once:true});
+    document.body.append(modal);
+    modal.showModal();
+  });
+
   const score = one('.lx-result');
   if (score) {
     const dots = one('#quizProgress');
@@ -146,15 +167,16 @@
     const fallback = one('.lx-daily-main', daily);
     const next = one('.lx-next', daily);
     one('.lx-full', daily)?.remove();
+    one('.lx-review', daily)?.remove();
     next.href = path + '#free-quiz';
     next.textContent = 'Open ' + code + ' preview →';
     one('.lx-date', daily).textContent = new Date().toLocaleDateString('en-US', {month:'short',day:'numeric'});
     one('.lx-cert', daily).textContent = code;
     fallback.textContent = 'Loading today’s question…';
     try {
-      const response = await fetch('/data/daily/' + slug + '-' + index + '.json');
+      const response = await fetch('/data/daily/' + slug + '-' + index + '.json?v=20261222');
       if (!response.ok) throw Error();
-      const {question, options, correct} = await response.json();
+      const {question, options, correct, source, image, explanation, tip, exam, example} = await response.json();
       if (day !== activeDay) return;
       if (!correct.length || !correct.every(i => Number.isInteger(i) && options[i])) throw Error();
       const key = 'lx-daily-v1';
@@ -188,10 +210,61 @@
         });
         submit.hidden = true;
         const letters = correct.map(i => String.fromCharCode(65+i)).join(', ');
-        feedback.append(make('strong', (right ? 'Correct' : 'Correct answer') + ' · ' + letters));
+        const reason = i => options[i][1].replace(/^(in)?correct\s*[:.-]?\s*/i,'');
+        feedback.append(make('strong', (right ? 'Correct' : 'Correct answer') + ' · ' + letters, 'lx-verdict'));
+        const lesson = make('div','','lx-review');
+        const copy = make('div','','lx-reason');
+        copy.append(make('h3','Why ' + letters + (correct.length === 1 ? ' works' : ' work')));
+        for (const i of picks.filter(i => !correct.includes(i))) {
+          copy.append(make('p',String.fromCharCode(65+i) + '. ' + reason(i),'lx-missed'));
+        }
+        copy.append(make('p',explanation || correct.map(reason).join(' ')));
+        const proof = make('div','','lx-proof');
+        if (source && image) {
+          const ref = make('a',source.label + '\u00a0↗','lx-doc');
+          ref.href = source.url;
+          ref.target = '_blank';
+          ref.rel = 'noopener noreferrer';
+          const zoom = make('a','','lx-zoom');
+          zoom.href = image.src;
+          zoom.target = '_blank';
+          zoom.rel = 'noopener';
+          const img = make('img','');
+          Object.assign(img,{...image,alt:source.label + ' · course visual',decoding:'async'});
+          zoom.append(img,make('span','Enlarge image'));
+          proof.append(make('h4','Source · ServiceNow Docs'),ref,zoom);
+        }
+        const alternatives = make('details','','lx-others');
+        alternatives.append(make('summary','Compare all answers'));
         options.forEach((opt,i) => {
-          if (correct.includes(i) || picks.includes(i)) feedback.append(make('p', String.fromCharCode(65+i) + '. ' + opt[1].replace(/^(in)?correct\s*[:.-]?\s*/i,'')));
+          const row = make('p','');
+          const line = make('strong',String.fromCharCode(65+i) + '. ' + opt[0]);
+          if (correct.includes(i)) line.className = 'lx-right';
+          row.append(line,document.createTextNode(reason(i)));
+          alternatives.append(row);
         });
+        const notes = make('div','','lx-notes');
+        if (tip) {
+          const memory = make('aside','','lx-memory');
+          memory.append(make('h4','Memory tip'),make('p',tip));
+          notes.append(memory);
+        }
+        notes.append(alternatives);
+        for (const [label,body] of [['Real-world example',example],['Exam tip',exam]]) {
+          if (!body) continue;
+          const detail = make('details','');
+          detail.append(make('summary',label),make('p',body));
+          notes.append(detail);
+        }
+        lesson.append(copy,proof,notes);
+        daily.append(lesson);
+        if (!restored) {
+          requestAnimationFrame(() => {
+            if (lesson.getBoundingClientRect().top > innerHeight*.57) {
+              feedback.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still') ? 'instant' : 'smooth'});
+            }
+          });
+        }
         const offer = typeof courses !== 'undefined' && courses.find(c => c.slug === slug);
         if (offer) {
           const buy = make('a', 'Full test on Udemy · ' + offer.q + ' questions →', 'lx-full');
@@ -199,16 +272,20 @@
           buy.rel = 'sponsored noopener';
           buy.target = '_blank';
           buy.dataset.trackPlacement = 'daily-result';
-          next.after(buy);
+          const actions = make('div','','lx-more');
+          const preview = next.cloneNode(true);
+          preview.textContent = 'Try 5 free ' + code + ' questions →';
+          actions.append(preview,buy);
+          lesson.append(actions);
         }
         if (!restored) {
-          set(key, {day,slug,index,picks});
+          set(key, {day,slug,index,picks,question});
           emit('daily_answer', {cert:code, result:right ? 'correct' : 'incorrect'});
         }
       }
       submit.onclick = () => finish(selected(), false);
       fallback.replaceChildren(group,submit,feedback);
-      if (saved?.day === day && saved.slug === slug && saved.index === index && Array.isArray(saved.picks)) finish(saved.picks,true);
+      if (saved?.day === day && saved.question === question && saved.slug === slug && saved.index === index && Array.isArray(saved.picks) && saved.picks.every(i => inputs[i])) finish(saved.picks,true);
     } catch {
       fallback.textContent = 'The question could not load. Try the free preview below.';
       activeDay = undefined;

@@ -22,7 +22,18 @@ def samples(page):
         key = answers[i] if isinstance(answers[i], list) else [answers[i]]
         if not question or len(options) != card.count('class="quiz-opt"') or not key or not all(0 <= n < len(options) for n in key):
             raise ValueError(f'Invalid public sample {i}')
-        yield dict(question=question, options=options, correct=key)
+        detail = re.search(fr'id="qexp{i}">(.*?)</details>', page, re.S)[1]
+        sections = {name: plain(text) for name, text in re.findall(
+            r'<h5>(.*?)</h5><p>(.*?)</p>', detail, re.S)}
+        source = re.search(r'<h5>Source</h5><p><a href="(https://www\.servicenow\.com/[^"]+)"', detail)
+        image = re.search(r'<img src="(/media/samples/[\w.-]+)"[^>]*width="(\d+)" height="(\d+)"', detail)
+        if not source or not image or not (ROOT / image[1][1:]).is_file():
+            raise ValueError(f'Missing source or image for public sample {i}')
+        yield dict(question=question, options=options, correct=key,
+                   source=dict(label=sections['Source'], url=html.unescape(source[1])),
+                   image=dict(src=image[1], width=int(image[2]), height=int(image[3])),
+                   explanation=sections['Expert Explanation'], tip=sections['Memory Tip'],
+                   exam=sections.get('Exam Tip', ''), example=sections.get('Real-World Example', ''))
 
 
 if __name__ == '__main__':

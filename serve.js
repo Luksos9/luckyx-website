@@ -31,6 +31,20 @@ http.createServer((req, res) => {
     res.end('Forbidden');
     return;
   }
+  if (path.extname(fp) === '.mp4') {
+    return fs.stat(fp, (err, stat) => {
+      if (err || !stat.isFile()) return res.writeHead(404).end();
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+      const start = range ? Number(range[1]) : 0;
+      const end = range && range[2] ? Math.min(Number(range[2]), stat.size - 1) : stat.size - 1;
+      if (start > end) return res.writeHead(416, {'Content-Range': 'bytes */' + stat.size}).end();
+      const headers = {'Content-Type':'video/mp4', 'Accept-Ranges':'bytes', 'Content-Length':end - start + 1};
+      if (range) headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + stat.size;
+      res.writeHead(range ? 206 : 200, headers);
+      if (req.method === 'HEAD') return res.end();
+      fs.createReadStream(fp, {start, end}).on('error', () => res.destroy()).pipe(res);
+    });
+  }
   fs.readFile(fp, (err, data) => {
     if (err) {
       res.writeHead(404, { 'Content-Type': 'text/plain' });

@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" href="/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/home.css" as="style">
-<link rel="preload" href="/study.css" as="style">
+<link rel="preload" href="/home.css?v=20261222" as="style">
+<link rel="preload" href="/study.css?v=20261222" as="style">
 <link rel="preload" href="/luckyx-prism.svg" as="image">
 <title>ServiceNow Practice Tests | Free CSA, CAD &amp; CIS Questions</title>
 <meta name="description" content="Try 5 free questions for each of 18 ServiceNow exams, including CSA, CAD, CIS-DF and CIS-ITSM. See why each option is right or wrong. No sign-up needed.">
@@ -213,13 +213,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
 <link rel="icon" type="image/svg+xml" href="/luckyx-icon.svg">
-<meta name="theme-color" content="#e4e2de">
+<meta name="theme-color" content="#0e0e11">
 <script>
   (function() {
     var t = localStorage.getItem('luckyx-theme');
-    if (t) document.documentElement.setAttribute('data-theme', t);
-    else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
-    else document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-theme', t || 'dark');
   })();
 </script>
 <style>
@@ -2089,10 +2087,10 @@ h3.card-title,
 @media(max-width:620px){.hero .stats-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.hero .hero-links {display:grid;grid-template-columns:1fr 1fr;width:100%;margin-bottom:10px}.hero .hero-links a:nth-child(2){grid-column:1/-1;grid-row:2}.hero .hero-link {font-size:13px;padding:8px 0}.quick-tests a {padding:12px 14px}.hero .hero-brand {font-size:36px}.hero .hero-pill {font-size:11px}}
 </style>
 <script defer src="/analytics.js"></script>
-<link rel="stylesheet" href="/study.css">
-<link rel="stylesheet" href="/home.css">
-<script defer src="/home.js"></script>
-<script defer src="/study.js"></script>
+<link rel="stylesheet" href="/study.css?v=20261222">
+<link rel="stylesheet" href="/home.css?v=20261222">
+<script defer src="/home.js?v=20261222"></script>
+<script defer src="/study.js?v=20261222"></script>
 </head>
 <body class="lx-shell">
 
@@ -2164,6 +2162,7 @@ h3.card-title,
   <a class="advisor" href="/quiz.html">Help me choose <span aria-hidden="true">&#8599;</span></a>
 </nav>
 <main>
+<div class="story-line" aria-hidden="true"><i></i></div>
 <svg class="art-library" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="copper" x2=".7" y2="1">
@@ -2219,10 +2218,10 @@ h3.card-title,
     <div class="intro">
       <span class="lx-tag">18 certification exams</span>
       <h1 class="hero-title">ServiceNow<br><span>practice tests</span></h1>
-      <p class="hero-sub">Try 5 free questions. Get a score and see why each answer is right or wrong. No sign-up needed.</p>
+      <p class="hero-sub">Try 5 free questions. See why each answer is right or wrong, with visuals and links to ServiceNow Docs.</p>
       <div class="hero-links">
-        <a href="#courses" class="hero-link hero-link-primary" data-picker aria-haspopup="dialog">Choose exam <span aria-hidden="true">&rarr;</span></a>
-        <a href="#daily" class="hero-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>Daily quiz</a>
+        <a href="#courses" class="hero-link hero-link-primary" data-picker aria-haspopup="dialog">Choose your exam <span aria-hidden="true">&rarr;</span></a>
+        <a href="#daily" class="hero-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>Daily quiz</a>
       </div>
       <nav class="quick-tests" aria-label="Start a free practice test">
         <span>Try free</span>
@@ -2239,6 +2238,7 @@ h3.card-title,
         <div class="orbit front"></div>
         <canvas></canvas>
       </div>
+      <a class="watch" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>Watch how it works <span>1:06</span></a>
       <button type="button" class="motion" aria-label="Pause animation" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
       </button>
@@ -2267,12 +2267,40 @@ h3.card-title,
     </div>
   </div>
 </section>
-<section class="lx-promo reveal" id="video" aria-labelledby="promo-title">
-  <h2 id="promo-title">Lucky X in one minute</h2>
-  <video controls playsinline preload="none" width="1920" height="1080" poster="/media/luckyx-promo-poster.jpg">
-    <source src="/media/luckyx-promo.mp4" type="video/mp4">
-  </video>
-  <a class="hero-link hero-link-primary" href="https://www.udemy.com/user/lucky-x/" target="_blank" rel="sponsored noopener">Choose your exam on Udemy <span aria-hidden="true">&rarr;</span></a>
+<section class="lx-promo" id="video" aria-labelledby="promo-title">
+  <div class="screening">
+    <div class="film-copy reveal">
+      <div class="sec-label">01 / The walkthrough</div>
+      <h2 id="promo-title">Two answers look right.<br><em>Now what?</em></h2>
+      <div class="chapters" role="group" aria-label="Video chapters" hidden>
+        <button data-start="0"><span>0:00</span>Lucky X</button>
+        <button data-start="20"><span>0:20</span>Sample question</button>
+        <button data-start="25"><span>0:25</span>Answer explained</button>
+        <button data-start="34"><span>0:34</span>Student stories</button>
+        <button data-start="54"><span>0:54</span>All 18 exams</button>
+      </div>
+    </div>
+    <div class="cinema">
+      <div class="film-frame">
+        <video controls playsinline preload="none" width="1920" height="1080" poster="/media/luckyx-promo-poster.jpg" aria-label="Lucky X practice tests and a CIS-DF example">
+          <source src="/media/luckyx-promo.mp4" type="video/mp4">
+        </video>
+        <button class="play-center" aria-label="Play video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg></button>
+      </div>
+      <div class="film-controls" hidden>
+        <button class="play" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg></button>
+        <span class="time">0:00</span>
+        <input type="range" min="0" max="66" step="0.1" value="0" aria-label="Seek video">
+        <span>1:06</span>
+        <button class="sound" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m-6 0 6-6"/></svg></button>
+        <button class="full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+      </div>
+    </div>
+    <div class="after-film">
+      <a href="#daily">Try a question <span aria-hidden="true">&darr;</span></a>
+      <a href="https://www.udemy.com/user/lucky-x/" target="_blank" rel="sponsored noopener">See courses on Udemy &#8599;</a>
+    </div>
+  </div>
 </section>
 <dialog id="exam-picker" aria-labelledby="picker-heading">
   <header><h2 id="picker-heading">Choose your exam</h2><button type="button" aria-label="Close">&times;</button></header>
@@ -2281,6 +2309,10 @@ h3.card-title,
   <div class="picker-list"></div>
   <p class="picker-empty" hidden>No matches. Try an exam code or <a href="/quiz.html">take the 2-minute quiz</a>.</p>
 </dialog>
+<div class="practice-title reveal">
+  <div class="sec-label">02 / Your turn</div>
+  <h2 class="sec-title">Which answer would you pick?</h2>
+</div>
 <section class="lx-daily reveal" id="daily" aria-labelledby="lx-question">
   <header><span class="lx-cert">Practice</span><h2 id="lx-question">Question of the day</h2><span class="lx-date"></span></header>
   <div class="clock-art" aria-hidden="true">
@@ -2295,139 +2327,64 @@ h3.card-title,
 </section>
 <script id="lx-exams" type="application/json">[["csa", "CSA"], ["cad", "CAD"], ["cis-data-foundations", "CIS-DF"], ["cis-itsm", "CIS-ITSM"], ["cis-spm", "CIS-SPM"], ["cis-csm", "CIS-CSM"], ["cis-grc-irm", "CIS-GRC"], ["cis-sir", "CIS-SIR"], ["cis-service-mapping", "CIS-SM"], ["cis-fsm", "CIS-FSM"], ["cis-ham", "CIS-HAM"], ["cis-sam", "CIS-SAM"], ["cis-hrsd", "CIS-HRSD"], ["cas-pa", "CAS-PA"], ["cis-vr", "CIS-VR"], ["cis-event-management", "CIS-EM"], ["cis-tprm", "CIS-TPRM"], ["cis-discovery", "CIS-Discovery"]]</script>
 
-<section class="latest reveal" id="latest" aria-labelledby="latest-title">
-  <header><h2 id="latest-title">Latest updates</h2><time datetime="2026-12-18">December 18, 2026</time></header>
-  <div class="latest-list">
-    <a href="/blog/cis-df-mandate-explained.html#quick-check"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#calendar" width="160" height="160"/></svg><strong>CIS-DF &rarr;</strong><span>Check the December deadline and solve a CMDB case.</span></a>
-    <a href="/blog/how-to-pass-cad-2026.html#quick-check"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#layers" width="160" height="160"/></svg><strong>CAD &rarr;</strong><span>Pick the right rule for a form and an API.</span></a>
-    <a href="/blog/how-to-pass-cis-itsm-2026.html#quick-check"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#compass" width="160" height="160"/></svg><strong>CIS-ITSM &rarr;</strong><span>Decide what to do after a VPN restart.</span></a>
-  </div>
-</section>
-<section class="exam-index reveal" aria-label="Practice test directory">
-  <details>
-    <summary>Find a free practice test for any of the 18 exams</summary>
-    <p><a href="/about.html">Lukasz Szumilas (Lucky X)</a> created these independent practice tests. The counts below cover the full Udemy courses. Each link opens a free preview. The questions are practice material, not official exam questions.</p>
-    <div class="exam-grid">
-      <a href="/courses/cad.html#free-quiz" data-preview="CAD">Certified Application Developer<small>320 questions &middot; 4.6/5 from 513 ratings</small></a>
-      <a href="/courses/csa.html#free-quiz" data-preview="CSA">CSA System Administrator<small>392 questions &middot; 4.7/5 from 90 ratings</small></a>
-      <a href="/courses/cis-csm.html#free-quiz" data-preview="CSM">CIS Customer Service Management<small>340 questions &middot; 4.4/5 from 102 ratings</small></a>
-      <a href="/courses/cis-data-foundations.html#free-quiz" data-preview="DF">CIS Data Foundations / CSDM<small>470 questions &middot; 4.5/5 from 847 ratings</small></a>
-      <a href="/courses/cis-discovery.html#free-quiz" data-preview="DISCO">CIS-Discovery / RISCO<small>172 questions &middot; 4.7/5 from 353 ratings</small></a>
-      <a href="/courses/cis-event-management.html#free-quiz" data-preview="EM">CIS Event Management<small>200 questions &middot; 4.4/5 from 31 ratings</small></a>
-      <a href="/courses/cis-fsm.html#free-quiz" data-preview="FSM">CIS Field Service Management<small>264 questions &middot; 4.5/5 from 44 ratings</small></a>
-      <a href="/courses/cis-grc-irm.html#free-quiz" data-preview="GRC">CIS Risk &amp; Compliance GRC/IRM<small>297 questions &middot; 4.7/5 from 46 ratings</small></a>
-      <a href="/courses/cis-ham.html#free-quiz" data-preview="HAM">CIS Hardware Asset Management<small>240 questions &middot; 4.3/5 from 16 ratings</small></a>
-      <a href="/courses/cis-hrsd.html#free-quiz" data-preview="HRSD">CIS HR Service Delivery<small>220 questions &middot; 4.5/5 from 171 ratings</small></a>
-      <a href="/courses/cis-itsm.html#free-quiz" data-preview="ITSM">CIS IT Service Management<small>220 questions &middot; 4.5/5 from 234 ratings</small></a>
-      <a href="/courses/cas-pa.html#free-quiz" data-preview="PA">CAS Performance Analytics<small>216 questions &middot; 3.8/5 from 13 ratings</small></a>
-      <a href="/courses/cis-sam.html#free-quiz" data-preview="SAM">CIS Software Asset Management<small>220 questions &middot; 4.6/5 from 42 ratings</small></a>
-      <a href="/courses/cis-sir.html#free-quiz" data-preview="SIR">CIS Security Incident Response<small>281 questions &middot; 4.6/5 from 30 ratings</small></a>
-      <a href="/courses/cis-service-mapping.html#free-quiz" data-preview="SM">CIS Service Mapping<small>270 questions &middot; 4.3/5 from 64 ratings</small></a>
-      <a href="/courses/cis-spm.html#free-quiz" data-preview="SPM">CIS Strategic Portfolio Management<small>350 questions &middot; 4.2/5 from 71 ratings</small></a>
-      <a href="/courses/cis-tprm.html#free-quiz" data-preview="TPRM">CIS Third-Party Risk Management<small>179 questions &middot; 4.2/5 from 17 ratings</small></a>
-      <a href="/courses/cis-vr.html#free-quiz" data-preview="VR">CIS Vulnerability Response<small>214 questions &middot; 3.9/5 from 41 ratings</small></a>
-    </div>
-    <p>Question counts and ratings checked against <a href="https://www.udemy.com/user/lucky-x/" rel="sponsored noopener">Udemy</a> on December 16, 2026. For exam requirements, check <a href="https://learning.servicenow.com/">ServiceNow University</a>.</p>
-  </details>
-</section>
-
-
-<!-- CIS-DF mandate -->
-<div class="countdown-banner reveal" id="dfCountdown">
-  <svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#calendar" width="160" height="160"/></svg>
-  <div class="countdown-label">CIS-Data Foundations Mandate</div>
-  <div class="countdown-headline">Pass CIS-DF before booking any of the seven affected exams.</div>
-  <div class="countdown-sub">Holders of an affected certification can register for a free first CIS-DF attempt through December 31, 2026. Earn CIS-DF by that date to keep the certification. A 2027 booking is too late. <a href="/blog/cis-df-mandate-explained.html">Check eligibility &rarr;</a></div>
-</div>
-
-<div class="preview-compare">
-<div class="num-strip reveal">
-  <h2 class="num-headline">What can I try for free?</h2>
-  <p class="num-sub">Pick a certification and answer five questions. Read the explanations, then enter your email for ten more questions or open the full course on Udemy.</p>
-</div>
-<div class="compare-section reveal">
-  <table class="compare-table">
-    <thead><tr><th>Feature</th><th>Free preview</th><th>Full course</th></tr></thead>
-    <tbody>
-      <tr><td>Questions</td><td>5 + 10 with email</td><td>172 to 470</td></tr>
-      <tr><td>Explanations</td><td>Included</td><td>Included</td></tr>
-      <tr><td>Where to practice</td><td>Lucky X</td><td>Udemy</td></tr>
-      <tr><td>Price</td><td>Free</td><td>See Udemy</td></tr>
-    </tbody>
-  </table>
-</div>
-
-</div>
-
-<!-- Courses -->
-<section class="section" id="courses">
-  <div class="sec-head reveal">
-    <div class="sec-label">Practice Tests</div>
-    <h2 class="sec-title">Find your ServiceNow practice test</h2>
-  </div>
-
-  <div class="filter-row reveal" id="filters"></div>
-  <div class="course-grid" id="grid">
-    <!-- Static course links for SEO (visible without JS, replaced by JS-rendered cards) -->
-    <noscript>
-      <ul style="list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;">
-        <li><a href="/courses/cis-discovery.html"><strong>CIS-Discovery / RISCO</strong> - 172 practice questions. Discovery, RISCO, MID Servers, and the troubleshooting questions admins miss.</a></li>
-        <li><a href="/courses/cad.html"><strong>Certified Application Developer (CAD)</strong> - 320 practice questions. Scripting, Flow Designer, scoping. The domains that trip up developers.</a></li>
-        <li><a href="/courses/cis-ham.html"><strong>CIS Hardware Asset Mgmt (HAM)</strong> - 240 practice questions. Receiving to disposal. The full hardware lifecycle in ServiceNow.</a></li>
-        <li><a href="/courses/cis-grc-irm.html"><strong>CIS Risk &amp; Compliance GRC/IRM</strong> - 297 practice questions. Policy, risk, compliance, entities, and one very wide exam blueprint.</a></li>
-        <li><a href="/courses/cis-event-management.html"><strong>CIS Event Management (EM)</strong> - 200 practice questions. Event rules, alert noise, connectors, and correlation logic.</a></li>
-        <li><a href="/courses/cis-fsm.html"><strong>CIS Field Service Mgmt (FSM)</strong> - 264 practice questions. Dispatch, work orders, parts, travel, and mobile execution in one bank.</a></li>
-        <li><a href="/courses/cis-sir.html"><strong>CIS Security Incident Response (SIR)</strong> - 281 practice questions. Security incident workflows, tasks, response logic, and the common traps.</a></li>
-        <li><a href="/courses/cis-spm.html"><strong>CIS Strategic Portfolio Mgmt (SPM)</strong> - 350 practice questions. Demand, project, portfolio, resource. The SPM stack in plain English.</a></li>
-        <li><a href="/courses/cis-vr.html"><strong>CIS Vulnerability Response (VR)</strong> - 214 practice questions. Findings, prioritization, exceptions, and how VR actually flows.</a></li>
-        <li><a href="/courses/cis-csm.html"><strong>CIS Customer Service Mgmt (CSM)</strong> - 340 practice questions. Case work, portals, entitlements, communities, and tricky channel questions.</a></li>
-        <li><a href="/courses/cis-data-foundations.html"><strong>CIS Data Foundations / CSDM</strong> - 470 practice questions. Practice CMDB health, CI relationships and CSDM.</a></li>
-        <li><a href="/courses/csa.html"><strong>CSA System Administrator</strong> - 392 practice questions. Practice imports, access rules, forms and reports.</a></li>
-        <li><a href="/courses/cis-service-mapping.html"><strong>CIS Service Mapping (SM)</strong> - 270 practice questions. Entry points, tags, patterns, traffic, and map troubleshooting.</a></li>
-        <li><a href="/courses/cis-sam.html"><strong>CIS Software Asset Mgmt (SAM)</strong> - 220 practice questions. Normalization, licensing, reclamation, and reconciliation without the guesswork.</a></li>
-        <li><a href="/courses/cas-pa.html"><strong>CAS Performance Analytics (PA)</strong> - 216 practice questions. Indicators, breakdowns, widgets, dashboards, and forecasting logic.</a></li>
-        <li><a href="/courses/cis-hrsd.html"><strong>CIS HR Service Delivery (HRSD)</strong> - 220 practice questions. COEs, lifecycle events, employee service center, and case templates.</a></li>
-        <li><a href="/courses/cis-itsm.html"><strong>CIS IT Service Management (ITSM)</strong> - 220 practice questions. Incident, problem, change, request, and the core platform flow.</a></li>
-        <li><a href="/courses/cis-tprm.html"><strong>CIS Third-Party Risk Mgmt (TPRM)</strong> - 179 practice questions. Assessments, engagements, vendor risk, and a brand new cert.</a></li>
-      </ul>
-    </noscript>
-  </div>
-</section>
-
-<!-- Why -->
 <section class="section" id="why">
-  <div class="sec-head reveal">
-    <div class="sec-label">Why Lucky X</div>
-    <h2 class="sec-title">What happens when you get one wrong?</h2>
+  <div class="lesson">
+    <div class="lesson-copy">
+      <div class="sec-head reveal">
+        <div class="sec-label">03 / A closer look</div>
+        <h2 class="sec-title">One detail changes <em>the answer.</em></h2>
+      </div>
+      <p class="lesson-intro">Take this CSA example. You need to see how a server connects to an application. Which map would you open?</p>
+      <div class="clue">
+        <h3>Schema Map</h3>
+        <p>It shows how tables relate. You could see how the Incident table links to the User table through the Caller field.</p>
+      </div>
+      <div class="clue">
+        <h3>Dependency View</h3>
+        <p>You need two actual configuration items. Dependency View shows the application and the server it runs on. That’s the clue.</p>
+        <a href="/courses/csa.html#free-quiz">Try 5 CSA questions &rarr;</a>
+      </div>
+    </div>
+    <div class="diagram" aria-hidden="true">
+      <div class="orbit rear"></div><div class="orbit front"></div>
+      <svg viewBox="0 0 520 380">
+        <defs>
+          <g id="deck">
+            <path d="M-89 0 0-44 89 0V12L0 56-89 12Z" fill="url(#copper)" stroke="url(#rim)" stroke-width="2"/>
+            <path d="M-89 0 0-44 89 0 0 44Z" fill="#351809" stroke="url(#rim)" stroke-width="2"/>
+            <path d="M-76 0 0-37 76 0 0 37Z" fill="url(#glass)"/>
+          </g>
+          <g id="table-icon" stroke="#ffe0a6" stroke-width="2">
+            <rect x="-45" y="-75" width="90" height="74" rx="8" fill="#281813"/>
+            <path d="M-44-55H44M-44-37H44M-44-19H44M-15-55V-1M15-55V-1" opacity=".8"/>
+            <path d="M-42-66H42" stroke="#ff883e" stroke-width="13"/>
+          </g>
+        </defs>
+        <use href="#deck" x="116" y="215"/><use href="#deck" x="404" y="215"/>
+        <path class="wire" d="M116 132 C116 37 404 37 404 132" fill="none" stroke="url(#copper)" stroke-width="3" pathLength="1"/>
+        <g class="schema">
+          <use href="#table-icon" x="116" y="215"/><use href="#table-icon" x="404" y="215"/>
+          <text x="116" y="310">Incident table</text><text x="404" y="310">User table</text><text x="260" y="44">Caller</text>
+        </g>
+        <g class="dependency">
+          <g stroke="#ffbd79" stroke-width="2" fill="#241713">
+            <rect x="61" y="134" width="110" height="80" rx="9"/>
+            <path d="M61 152H171M72 143H79M84 143H91"/>
+            <path d="m105 170-13 12 13 12m21-24 13 12-13 12m-7-27-7 30" stroke-width="4" fill="none"/>
+            <rect x="359" y="135" width="90" height="24" rx="5"/>
+            <rect x="359" y="163" width="90" height="24" rx="5"/>
+            <rect x="359" y="191" width="90" height="24" rx="5"/>
+            <path d="M370 147h8m-8 28h8m-8 28h8" stroke="#ff8035" stroke-width="6"/>
+          </g>
+          <text x="116" y="310">Payroll app</text><text x="404" y="310">Server 01</text><text x="260" y="44">Runs on</text>
+        </g>
+      </svg>
+    </div>
   </div>
-  <div class="why-grid reveal-stagger">
-    <div class="why-card reveal" style="--i:0">
-      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
-      <div class="why-title">Check the source</div>
-      <div class="why-desc">Follow the links in the explanations to check the rule in ServiceNow documentation.</div>
-    </div>
-    <div class="why-card reveal" style="--i:1">
-      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 7 7 7 7"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 17 7 17 7"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
-      <div class="why-title">Learn from someone who sat the exam</div>
-      <div class="why-desc">I’m Lukasz Szumilas. I passed all 18 exams on my first attempt. I write questions about the decisions I found tricky.</div>
-    </div>
-    <div class="why-card reveal" style="--i:2">
-      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
-      <div class="why-title">See why the other options fail</div>
-      <div class="why-desc">Two answers can sound right. Read the explanation for each option to see which detail changes the answer.</div>
-    </div>
-    <div class="why-card reveal" style="--i:3">
-      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></div>
-      <div class="why-title">Know what to review next</div>
-      <div class="why-desc">After five questions, review the ones you missed. Open the study guide or keep practicing with the full test on Udemy.</div>
-    </div>
+  <div class="num-strip reveal">
+    <p class="num-headline">I sat all <span class="acc">18 exams.</span> I wrote the questions I wish I’d had.</p>
+    <p class="num-sub">I’m <a href="/about.html">Lukasz Szumilas</a>. I passed each exam on my first attempt. My practice tests explain the options and link to ServiceNow documentation so you can check the reasoning yourself.</p>
   </div>
-
-<!-- The teaching angle -->
-<div class="num-strip reveal">
-  <p class="num-headline">Every question explains the reasoning and links to <span class="acc">official documentation</span></p>
-  <p class="num-sub">On <a href="https://www.udemy.com/user/lucky-x/" rel="sponsored noopener">Udemy</a>, my courses passed 30,000 enrollments on December 19, 2026. On December 16, 2026, my profile showed 22,124 learners and 2,715 ratings with an average of 4.6 out of 5.</p>
-</div>
 
 <!-- Testimonials -->
 <section class="testimonials reveal" aria-labelledby="student-title">
@@ -2503,6 +2460,137 @@ h3.card-title,
   </div>
 </section>
 
+</section>
+
+<!-- Courses -->
+<section class="section" id="courses">
+  <div class="sec-head reveal">
+    <div class="sec-label">04 / Practice tests</div>
+    <h2 class="sec-title">Which exam are you taking?</h2>
+  </div>
+
+  <div class="filter-row reveal" id="filters"></div>
+  <div class="course-grid" id="grid">
+    <!-- Static course links for SEO (visible without JS, replaced by JS-rendered cards) -->
+    <noscript>
+      <ul style="list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;">
+        <li><a href="/courses/cis-discovery.html"><strong>CIS-Discovery / RISCO</strong> - 172 practice questions. Discovery, RISCO, MID Servers, and the troubleshooting questions admins miss.</a></li>
+        <li><a href="/courses/cad.html"><strong>Certified Application Developer (CAD)</strong> - 320 practice questions. Scripting, Flow Designer, scoping. The domains that trip up developers.</a></li>
+        <li><a href="/courses/cis-ham.html"><strong>CIS Hardware Asset Mgmt (HAM)</strong> - 240 practice questions. Receiving to disposal. The full hardware lifecycle in ServiceNow.</a></li>
+        <li><a href="/courses/cis-grc-irm.html"><strong>CIS Risk &amp; Compliance GRC/IRM</strong> - 297 practice questions. Policy, risk, compliance, entities, and one very wide exam blueprint.</a></li>
+        <li><a href="/courses/cis-event-management.html"><strong>CIS Event Management (EM)</strong> - 200 practice questions. Event rules, alert noise, connectors, and correlation logic.</a></li>
+        <li><a href="/courses/cis-fsm.html"><strong>CIS Field Service Mgmt (FSM)</strong> - 264 practice questions. Dispatch, work orders, parts, travel, and mobile execution in one bank.</a></li>
+        <li><a href="/courses/cis-sir.html"><strong>CIS Security Incident Response (SIR)</strong> - 281 practice questions. Security incident workflows, tasks, response logic, and the common traps.</a></li>
+        <li><a href="/courses/cis-spm.html"><strong>CIS Strategic Portfolio Mgmt (SPM)</strong> - 350 practice questions. Demand, project, portfolio, resource. The SPM stack in plain English.</a></li>
+        <li><a href="/courses/cis-vr.html"><strong>CIS Vulnerability Response (VR)</strong> - 214 practice questions. Findings, prioritization, exceptions, and how VR actually flows.</a></li>
+        <li><a href="/courses/cis-csm.html"><strong>CIS Customer Service Mgmt (CSM)</strong> - 340 practice questions. Case work, portals, entitlements, communities, and tricky channel questions.</a></li>
+        <li><a href="/courses/cis-data-foundations.html"><strong>CIS Data Foundations / CSDM</strong> - 470 practice questions. Practice CMDB health, CI relationships and CSDM.</a></li>
+        <li><a href="/courses/csa.html"><strong>CSA System Administrator</strong> - 392 practice questions. Practice imports, access rules, forms and reports.</a></li>
+        <li><a href="/courses/cis-service-mapping.html"><strong>CIS Service Mapping (SM)</strong> - 270 practice questions. Entry points, tags, patterns, traffic, and map troubleshooting.</a></li>
+        <li><a href="/courses/cis-sam.html"><strong>CIS Software Asset Mgmt (SAM)</strong> - 220 practice questions. Normalization, licensing, reclamation, and reconciliation without the guesswork.</a></li>
+        <li><a href="/courses/cas-pa.html"><strong>CAS Performance Analytics (PA)</strong> - 216 practice questions. Indicators, breakdowns, widgets, dashboards, and forecasting logic.</a></li>
+        <li><a href="/courses/cis-hrsd.html"><strong>CIS HR Service Delivery (HRSD)</strong> - 220 practice questions. COEs, lifecycle events, employee service center, and case templates.</a></li>
+        <li><a href="/courses/cis-itsm.html"><strong>CIS IT Service Management (ITSM)</strong> - 220 practice questions. Incident, problem, change, request, and the core platform flow.</a></li>
+        <li><a href="/courses/cis-tprm.html"><strong>CIS Third-Party Risk Mgmt (TPRM)</strong> - 179 practice questions. Assessments, engagements, vendor risk, and a brand new cert.</a></li>
+      </ul>
+    </noscript>
+  </div>
+  <button type="button" class="show-exams" aria-expanded="false" aria-controls="grid" hidden>Show all 18 exams</button>
+</section>
+
+<section class="exam-index reveal" aria-label="Practice test directory">
+  <details>
+    <summary>Find a free practice test for any of the 18 exams</summary>
+    <p><a href="/about.html">Lukasz Szumilas (Lucky X)</a> created these independent practice tests. The counts below cover the full Udemy courses. Each link opens a free preview. The questions are practice material, not official exam questions.</p>
+    <div class="exam-grid">
+      <a href="/courses/cad.html#free-quiz" data-preview="CAD">Certified Application Developer<small>320 questions &middot; 4.6/5 from 513 ratings</small></a>
+      <a href="/courses/csa.html#free-quiz" data-preview="CSA">CSA System Administrator<small>392 questions &middot; 4.7/5 from 90 ratings</small></a>
+      <a href="/courses/cis-csm.html#free-quiz" data-preview="CSM">CIS Customer Service Management<small>340 questions &middot; 4.4/5 from 102 ratings</small></a>
+      <a href="/courses/cis-data-foundations.html#free-quiz" data-preview="DF">CIS Data Foundations / CSDM<small>470 questions &middot; 4.5/5 from 847 ratings</small></a>
+      <a href="/courses/cis-discovery.html#free-quiz" data-preview="DISCO">CIS-Discovery / RISCO<small>172 questions &middot; 4.7/5 from 353 ratings</small></a>
+      <a href="/courses/cis-event-management.html#free-quiz" data-preview="EM">CIS Event Management<small>200 questions &middot; 4.4/5 from 31 ratings</small></a>
+      <a href="/courses/cis-fsm.html#free-quiz" data-preview="FSM">CIS Field Service Management<small>264 questions &middot; 4.5/5 from 44 ratings</small></a>
+      <a href="/courses/cis-grc-irm.html#free-quiz" data-preview="GRC">CIS Risk &amp; Compliance GRC/IRM<small>297 questions &middot; 4.7/5 from 46 ratings</small></a>
+      <a href="/courses/cis-ham.html#free-quiz" data-preview="HAM">CIS Hardware Asset Management<small>240 questions &middot; 4.3/5 from 16 ratings</small></a>
+      <a href="/courses/cis-hrsd.html#free-quiz" data-preview="HRSD">CIS HR Service Delivery<small>220 questions &middot; 4.5/5 from 171 ratings</small></a>
+      <a href="/courses/cis-itsm.html#free-quiz" data-preview="ITSM">CIS IT Service Management<small>220 questions &middot; 4.5/5 from 234 ratings</small></a>
+      <a href="/courses/cas-pa.html#free-quiz" data-preview="PA">CAS Performance Analytics<small>216 questions &middot; 3.8/5 from 13 ratings</small></a>
+      <a href="/courses/cis-sam.html#free-quiz" data-preview="SAM">CIS Software Asset Management<small>220 questions &middot; 4.6/5 from 42 ratings</small></a>
+      <a href="/courses/cis-sir.html#free-quiz" data-preview="SIR">CIS Security Incident Response<small>281 questions &middot; 4.6/5 from 30 ratings</small></a>
+      <a href="/courses/cis-service-mapping.html#free-quiz" data-preview="SM">CIS Service Mapping<small>270 questions &middot; 4.3/5 from 64 ratings</small></a>
+      <a href="/courses/cis-spm.html#free-quiz" data-preview="SPM">CIS Strategic Portfolio Management<small>350 questions &middot; 4.2/5 from 71 ratings</small></a>
+      <a href="/courses/cis-tprm.html#free-quiz" data-preview="TPRM">CIS Third-Party Risk Management<small>179 questions &middot; 4.2/5 from 17 ratings</small></a>
+      <a href="/courses/cis-vr.html#free-quiz" data-preview="VR">CIS Vulnerability Response<small>214 questions &middot; 3.9/5 from 41 ratings</small></a>
+    </div>
+    <p>Question counts and ratings checked against <a href="https://www.udemy.com/user/lucky-x/" rel="sponsored noopener">Udemy</a> on December 16, 2026. For exam requirements, check <a href="https://learning.servicenow.com/">ServiceNow University</a>.</p>
+  </details>
+</section>
+
+
+<div class="preview-compare">
+<div class="num-strip reveal">
+  <h2 class="num-headline">What can I try for free?</h2>
+  <p class="num-sub">Pick a certification and answer five questions. Read the explanations, then enter your email for ten more questions or open the full course on Udemy.</p>
+</div>
+<div class="compare-section reveal">
+  <table class="compare-table">
+    <thead><tr><th>Feature</th><th>Free preview</th><th>Full course</th></tr></thead>
+    <tbody>
+      <tr><td>Questions</td><td>5 + 10 with email</td><td>172 to 470</td></tr>
+      <tr><td>Explanations</td><td>Included</td><td>Included</td></tr>
+      <tr><td>Where to practice</td><td>Lucky X</td><td>Udemy</td></tr>
+      <tr><td>Price</td><td>Free</td><td>See Udemy</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+
+<!-- Study Guides -->
+<section class="section" id="guides">
+  <div class="sec-head reveal">
+    <div class="sec-label">05 / Study guides</div>
+    <h2 class="sec-title">Know what to review next.</h2>
+  </div>
+  <div class="guides-grid reveal-stagger">
+    <a href="/blog/how-to-pass-cis-df-2026.html" class="guide-card reveal" style="--i:0">
+      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#layers" width="160" height="160"/></svg></div>
+      <span class="guide-tag">Most popular</span>
+      <h3>How to pass CIS-Data Foundations</h3>
+      <p>CMDB, CSDM, domain weights, 4-week study plan. The prerequisite that unlocks 7 other CIS certs.</p>
+      <span class="guide-read">14 min read &rarr;</span>
+    </a>
+    <a href="/blog/servicenow-certification-path-2026.html" class="guide-card reveal" style="--i:1">
+      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#compass" width="160" height="160"/></svg></div>
+      <span class="guide-tag">Career path</span>
+      <h3>The complete certification path for 2026</h3>
+      <p>CSA to CTA. Which certs build on each other, which tracks pay the most, and the order that saves time.</p>
+      <span class="guide-read">14 min read &rarr;</span>
+    </a>
+    <a href="/blog/cis-df-mandate-explained.html" class="guide-card reveal" style="--i:2">
+      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#calendar" width="160" height="160"/></svg></div>
+      <span class="guide-tag">Must read</span>
+      <h3>The CIS-DF mandate explained</h3>
+      <p>Seven affected certifications, the first-attempt offer and the deadline for keeping your credentials.</p>
+      <span class="guide-read">10 min read &rarr;</span>
+    </a>
+    <a href="/blog/servicenow-salary-guide-2026.html" class="guide-card reveal" style="--i:3">
+      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#bars" width="160" height="160"/></svg></div>
+      <span class="guide-tag">Career guide</span>
+      <h3>ServiceNow salary guide 2026</h3>
+      <p>CSA $118K, CAD $126K, Security $143K, Architect $163K+. Which tracks pay the most and why.</p>
+      <span class="guide-read">14 min read &rarr;</span>
+    </a>
+  </div>
+  <div class="guides-more">
+    <div class="guides-more-hint">Browse guides for CSA, CAD, ITSM, Discovery, and more.</div>
+    <a href="/blog/" class="cta-btn">
+      View all 30 study guides
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
 <!-- Lead magnet -->
 <div class="lead-section" id="roadmap">
   <div class="lead-box reveal">
@@ -2521,12 +2609,28 @@ h3.card-title,
     <p class="lead-note">No spam. One email when a new cert course launches. Unsubscribe anytime.</p>
   </div>
 </div>
+
+
+<section class="latest reveal" id="latest" aria-labelledby="latest-title">
+  <header><h2 id="latest-title">Latest updates</h2><time datetime="2026-12-18">December 18, 2026</time></header>
+  <div class="latest-list">
+    <a href="/blog/cis-df-mandate-explained.html#quick-check"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#calendar" width="160" height="160"/></svg><strong>CIS-DF &rarr;</strong><span>Check the December deadline and solve a CMDB case.</span></a>
+    <a href="/blog/how-to-pass-cad-2026.html#quick-check"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#layers" width="160" height="160"/></svg><strong>CAD &rarr;</strong><span>Pick the right rule for a form and an API.</span></a>
+    <a href="/blog/how-to-pass-cis-itsm-2026.html#quick-check"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#compass" width="160" height="160"/></svg><strong>CIS-ITSM &rarr;</strong><span>Decide what to do after a VPN restart.</span></a>
+  </div>
 </section>
+<!-- CIS-DF mandate -->
+<div class="countdown-banner reveal" id="dfCountdown">
+  <svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#calendar" width="160" height="160"/></svg>
+  <div class="countdown-label">CIS-Data Foundations Mandate</div>
+  <div class="countdown-headline">Pass CIS-DF before booking any of the seven affected exams.</div>
+  <div class="countdown-sub">Holders of an affected certification can register for a free first CIS-DF attempt through December 31, 2026. Earn CIS-DF by that date to keep the certification. A 2027 booking is too late. <a href="/blog/cis-df-mandate-explained.html">Check eligibility &rarr;</a></div>
+</div>
 
 <!-- FAQ -->
 <section class="faq-section" id="faq">
   <div class="sec-head reveal">
-    <div class="sec-label">FAQ</div>
+    <div class="sec-label">06 / FAQ</div>
     <h2 class="sec-title">Common questions</h2>
     <div class="faq-art" aria-hidden="true">?</div>
   </div>
@@ -2582,69 +2686,12 @@ h3.card-title,
   </div>
 </section>
 
-<!-- Study Guides -->
-<section class="section" id="guides">
-  <div class="sec-head reveal">
-    <div class="sec-label">Study Guides</div>
-    <h2 class="sec-title">Free exam prep guides for every certification.</h2>
-  </div>
-  <div class="guides-grid reveal-stagger">
-    <a href="/blog/how-to-pass-cis-df-2026.html" class="guide-card reveal" style="--i:0">
-      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#layers" width="160" height="160"/></svg></div>
-      <span class="guide-tag">Most popular</span>
-      <h3>How to pass CIS-Data Foundations</h3>
-      <p>CMDB, CSDM, domain weights, 4-week study plan. The prerequisite that unlocks 7 other CIS certs.</p>
-      <span class="guide-read">14 min read &rarr;</span>
-    </a>
-    <a href="/blog/servicenow-certification-path-2026.html" class="guide-card reveal" style="--i:1">
-      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#compass" width="160" height="160"/></svg></div>
-      <span class="guide-tag">Career path</span>
-      <h3>The complete certification path for 2026</h3>
-      <p>CSA to CTA. Which certs build on each other, which tracks pay the most, and the order that saves time.</p>
-      <span class="guide-read">14 min read &rarr;</span>
-    </a>
-    <a href="/blog/cis-df-mandate-explained.html" class="guide-card reveal" style="--i:2">
-      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#calendar" width="160" height="160"/></svg></div>
-      <span class="guide-tag">Must read</span>
-      <h3>The CIS-DF mandate explained</h3>
-      <p>Seven affected certifications, the first-attempt offer and the deadline for keeping your credentials.</p>
-      <span class="guide-read">10 min read &rarr;</span>
-    </a>
-    <a href="/blog/servicenow-salary-guide-2026.html" class="guide-card reveal" style="--i:3">
-      <div class="guide-cover" aria-hidden="true"><svg class="mini-art" aria-hidden="true" viewBox="0 0 160 160"><use href="#bars" width="160" height="160"/></svg></div>
-      <span class="guide-tag">Career guide</span>
-      <h3>ServiceNow salary guide 2026</h3>
-      <p>CSA $118K, CAD $126K, Security $143K, Architect $163K+. Which tracks pay the most and why.</p>
-      <span class="guide-read">14 min read &rarr;</span>
-    </a>
-  </div>
-  <div class="guides-more">
-    <div class="guides-more-hint">Browse guides for CSA, CAD, ITSM, Discovery, and more.</div>
-    <a href="/blog/" class="cta-btn">
-      View all 30 study guides
-      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-  </div>
-</section>
-
 <!-- CTA -->
 <section class="cta-section" id="cta">
   <div class="cta-inner reveal">
-    <div class="cta-compare">
-      <div class="cta-price-card pass">
-        <div class="cta-price-label">Practice tests</div>
-        <div class="cta-price-amount">Udemy</div>
-        <div class="cta-price-sub">lifetime access</div>
-      </div>
-      <div class="cta-vs">VS</div>
-      <div class="cta-price-card fail">
-        <div class="cta-price-label">CIS exam fee</div>
-        <div class="cta-price-amount">$450</div>
-        <div class="cta-price-sub">per attempt</div>
-      </div>
-    </div>
-    <h2 class="cta-headline">Try five questions for free.</h2>
-    <p class="cta-copy">Read the explanations and decide if the course fits your study plan.</p>
+    <div class="sec-label">07 / Start practicing</div>
+    <h2 class="cta-headline">Five questions.<br><em>How ready are you?</em></h2>
+    <p class="cta-copy">Get your score and review every answer for free. No sign-up needed.</p>
     <a href="#courses" class="cta-btn" data-picker aria-haspopup="dialog" data-track="cta-browse-all">
       Choose your practice test
       <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -2730,7 +2777,8 @@ const courses = [
 
 /* Track definitions for filter buttons */
 const tracks = {
-  all: "All Certs",
+  featured: "Featured",
+  all: "All exams",
   core: "Core (CSA/ITSM)",
   dev: "Developer",
   data: "Data & CMDB",
@@ -2745,15 +2793,14 @@ const tracks = {
 const filterRow = document.getElementById('filters');
 Object.entries(tracks).forEach(([key, label]) => {
   const btn = document.createElement('button');
-  btn.className = 'filter-btn' + (key === 'all' ? ' active' : '');
+  btn.className = 'filter-btn' + (key === 'featured' ? ' active' : '');
   btn.textContent = label;
   btn.dataset.track = key;
   btn.addEventListener('click', () => {
-    if (key === 'all') {
-      /* "All Certs" always resets to show everything */
+    if (key === 'all' || key === 'featured') {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderGrid(null);
+      renderGrid(key === 'all' ? null : key);
     } else if (btn.classList.contains('active')) {
       /* Unclick: deactivate this filter, show all */
       btn.classList.remove('active');
@@ -2771,6 +2818,13 @@ Object.entries(tracks).forEach(([key, label]) => {
 });
 
 const grid = document.getElementById('grid');
+const expand = document.querySelector('.show-exams');
+expand.addEventListener('click', () => {
+  const open = expand.getAttribute('aria-expanded') === 'true';
+  filterRow.querySelector(open ? '[data-track="featured"]' : '[data-track="all"]').click();
+  if (open) filterRow.scrollIntoView({block:'start'});
+  else grid.children[3]?.querySelector('a')?.focus({preventScroll:true});
+});
 const bc = { best:'b-best', high:'b-high', hot:'b-hot', new:'b-new', pop:'b-pop', begin:'b-begin' };
 const bl = { best:'Bestseller', high:'Highest Rated', hot:'Hot & New', new:'New', pop:'Most Popular', begin:'Beginner Friendly' };
 
@@ -2796,7 +2850,14 @@ function stars(r) {
 
 function renderGrid(trackFilter) {
   grid.innerHTML = '';
-  const filtered = trackFilter ? courses.filter(c => c.track === trackFilter) : courses;
+  const featured = ['DF','CSA','CAD'];
+  const selected = trackFilter === 'featured';
+  expand.hidden = !!trackFilter && !selected;
+  expand.setAttribute('aria-expanded', String(!selected));
+  expand.textContent = selected ? 'Show all ' + courses.length + ' exams' : 'Show featured exams';
+  const picks = courses.filter(c => featured.includes(c.code));
+  const filtered = selected ? picks : trackFilter ? courses.filter(c => c.track === trackFilter)
+    : picks.concat(courses.filter(c => !featured.includes(c.code)));
 
   filtered.forEach(c => {
 
@@ -2860,7 +2921,7 @@ const gridObserver = new IntersectionObserver(entries => {
 }, {rootMargin:'700px'});
 function ensureGrid() {
   gridObserver.disconnect();
-  if (!grid.querySelector('.course-card')) renderGrid(null);
+  if (!grid.querySelector('.course-card')) renderGrid('featured');
 }
 if (location.hash && !['#hero','#daily'].includes(location.hash)) ensureGrid();
 else gridObserver.observe(document.getElementById('courses'));
@@ -2934,7 +2995,7 @@ btns.forEach((b, i) => {
 });
 
 /* Map section IDs to their button index in the nav bar */
-const secs = ['hero', 'courses', 'why', 'faq', 'guides', 'cta'];
+const secs = ['hero', 'why', 'courses', 'guides', 'faq', 'cta'];
 const secToBtnIdx = {};
 btns.forEach((b, i) => { if (b.dataset.s) secToBtnIdx[b.dataset.s] = i; });
 
@@ -3029,7 +3090,7 @@ function handleLeadSubmit(form) {
   var shown = false;
 
   function showPopup() {
-    if (shown || sessionStorage.getItem('luckyx-exit-shown')) return;
+    if (!document.querySelector('#video video').paused || shown || sessionStorage.getItem('luckyx-exit-shown')) return;
     shown = true;
     sessionStorage.setItem('luckyx-exit-shown', '1');
     overlay.classList.add('active');
@@ -3068,16 +3129,6 @@ function handleLeadSubmit(form) {
 
 /* ======== THEME TOGGLE ======== */
 const themeToggle = document.getElementById('themeToggle');
-const savedTheme = localStorage.getItem('luckyx-theme');
-
-if (savedTheme) {
-  document.documentElement.setAttribute('data-theme', savedTheme);
-} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-  document.documentElement.setAttribute('data-theme', 'dark');
-} else {
-  document.documentElement.setAttribute('data-theme', 'light');
-}
-
 themeToggle.addEventListener('click', () => {
   const current = document.documentElement.getAttribute('data-theme');
   const next = current === 'light' ? 'dark' : 'light';
