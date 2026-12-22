@@ -105,3 +105,74 @@ a.lx-zoom {display:block;margin:16px 0 0;text-decoration:none;cursor:zoom-in;max
 .lx-image-dialog img {display:block;width:auto;height:auto;max-width:100%;margin:auto;cursor:zoom-in}
 .lx-image-dialog img.original-size {max-width:none;cursor:zoom-out;min-width:100%}
 body:has(.lx-image-dialog[open]) {overflow:hidden}
+
+/* Course covers */
+html.lx-quiz-entry,html:has(#free-quiz:target) {scroll-behavior:auto}
+.lx-medal {
+  --shine:28%;--diameter:62px;position:relative;display:grid;place-items:center;flex:none;
+  width:var(--diameter);height:var(--diameter);border-radius:50%;isolation:isolate;
+  color:#fff1cc;font:800 calc(var(--diameter)*.21)/1 Outfit,sans-serif;letter-spacing:-.02em;
+  background:conic-gradient(from 25deg,#b14409,#ffac44 14%,#fff8dd 19%,#cf500e 28%,#78300c 39%,#ffb558 54%,#fff1c8 60%,#ae3904 72%,#fc9236 81%,#ffda83 92%,#b14409);
+  box-shadow:1px 2px #f99231,2px 4px #a13b03,3px 6px #542004,0 8px 18px #12090099;
+  transform-style:preserve-3d;transform:perspective(360px) rotateY(-12deg) rotateX(7deg);
+}
+.lx-medal::before,.lx-medal::after {content:"";position:absolute;inset:5%;border-radius:inherit}
+.lx-medal::before {
+  background:radial-gradient(circle at var(--shine) 0%,#ffb45a40,transparent 58%),linear-gradient(145deg,#3b2116,#171017 70%);
+  box-shadow:inset 0 0 0 1px #772d08,inset 0 0 0 2px #ffae535c,inset 0 5px 12px #100606;
+}
+.lx-medal::after {
+  inset:10%;background:repeating-conic-gradient(#ffb75dad 0deg 1.8deg,transparent 2deg 10deg);
+  mask-image:radial-gradient(closest-side,transparent 86%,black 89%);
+}
+.lx-medal span {position:relative;text-shadow:0 2px #8f3408,0 0 12px #ff821a66;transition:transform .35s}
+.lx-medal.long {font-size:calc(var(--diameter)*.17)}
+:is(.card-top,.cp-hero) .lx-medal {position:absolute;bottom:18px;right:17px;z-index:2}
+.cp-hero .lx-medal {--diameter:clamp(54px,6.6vw,86px)}
+.cp-wrap .preview-kicker {gap:14px;text-align:left;max-width:100%}
+.preview-kicker .lx-medal {--diameter:48px}
+@media (max-width:520px) {
+  .cp-hero .lx-medal {--diameter:44px;bottom:10px;right:10px}
+  .card-top .lx-medal {--diameter:54px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:active-view-transition body[data-view=course] :is(.cp-wrap,.cp-hero) {animation:none}
+  html:not(.lx-quiz-entry) body[data-view=course] .cp-hero {view-transition-name:exam-cover}
+  .lx-quiz-entry .preview-kicker .lx-medal {view-transition-name:exam-medal}
+  ::view-transition-group(exam-cover),::view-transition-group(exam-medal) {
+    animation-duration:.64s;animation-timing-function:cubic-bezier(.19,.85,.23,1);z-index:5;
+  }
+  ::view-transition-image-pair(exam-cover) {isolation:isolate;border-radius:20px;overflow:hidden}
+  ::view-transition-old(exam-cover),::view-transition-new(exam-cover) {height:100%;object-fit:cover;animation-duration:.22s}
+  ::view-transition-old(exam-medal),::view-transition-new(exam-medal) {animation-duration:.4s}
+  ::view-transition-old(root) {animation:lx-leave .14s ease-in both}
+  ::view-transition-new(root) {animation:lx-enter .32s .12s ease-out both}
+  @keyframes lx-leave {to {opacity:0}}
+  @keyframes lx-enter {from {opacity:0;translate:0 10px}}
+}
+@media (prefers-reduced-motion:reduce) {
+  .lx-medal {transform:none}
+}
+
+/* Quiz result */
+.lx-result .lx-ring {position:relative;font-variant-numeric:tabular-nums;font-weight:750}
+.lx-result .lx-summary {position:relative}
+.lx-win .lx-ring {box-shadow:0 0 32px #ff8c3026}
+.lx-win {background:radial-gradient(ellipse at 5% 0%,var(--lx-tint),transparent 65%),var(--lx-panel)}
+.lx-win h3 {color:var(--lx-accent)}
+.lx-burst {position:absolute;inset:0;pointer-events:none}
+.lx-burst i {position:absolute;top:50%;left:50%;width:3px;height:7px;border-radius:100%;background:#ff932d;opacity:0}
+.lx-burst i:nth-child(odd) {height:4px;background:#ffca66}
+@media(prefers-reduced-motion:no-preference) {
+  .lx-counting .lx-summary {animation:lx-up .52s cubic-bezier(.21,.76,.26,1) backwards}
+  .lx-counting .lx-follow {animation:lx-up .48s .26s ease-out backwards}
+  .lx-burst i {animation:lx-fan .85s .78s ease-out both}
+  .lx-win.lx-counting .lx-ring {animation:lx-pop .59s .8s ease-out}
+}
+@keyframes lx-up {from {opacity:0;translate:0 14px}}
+@keyframes lx-pop {40% {scale:1.09;box-shadow:0 0 26px #ff912083}}
+@keyframes lx-fan {
+  from {transform:rotate(var(--a)) translateY(-38px);opacity:0}
+  18% {opacity:1}
+  to {transform:rotate(var(--a)) translateY(var(--reach)) scale(.2);opacity:0}
+}
