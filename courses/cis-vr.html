@@ -82,23 +82,23 @@
   "hasPart": [
     {
       "@type": "Question",
-      "name": "To facilitate \"Exception Management\", a user requests an exception for a Vulnerability. If the Risk Score of the item is below a certain threshold, the system can be configured to:",
+      "name": "You configure an approval level for exception requests in Vulnerability Response. What can you set in the Required approval field?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Auto-approve the exception without human intervention."
+        "text": "One approver required, or All users must approve"
       },
       "suggestedAnswer": [
         {
           "@type": "Answer",
-          "text": "Reject the request immediately."
+          "text": "Only one approver, there is no other choice"
         },
         {
           "@type": "Answer",
-          "text": "Escalate to the CISO."
+          "text": "A percentage of approvers"
         },
         {
           "@type": "Answer",
-          "text": "Create a Problem record."
+          "text": "No approval, exceptions are always approved"
         }
       ]
     },
@@ -107,34 +107,34 @@
       "name": "sn_vul.itsm_popup is the property that is set to True or False based on the customer desire for a popup when creating a Problem or Change record from a Vulnerability or VI record.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "True"
+        "text": "False"
       },
       "suggestedAnswer": [
         {
           "@type": "Answer",
-          "text": "False"
+          "text": "True"
         }
       ]
     },
     {
       "@type": "Question",
-      "name": "In the Vulnerability Manager Workspace, you want to create a static list of vulnerabilities to present to the Board of Directors regarding a specific campaign (e.g., \"Q4 Clean-up\"). Which object should you create?",
+      "name": "In the Vulnerability Manager Workspace, what concept allows a manager to organize specific Remediation Tasks and Vulnerable Items into a static campaign (e.g., \"Q4 Log4j Cleanup\") to track completion progress against a deadline?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A Remediation Effort"
+        "text": "Remediation Efforts"
       },
       "suggestedAnswer": [
         {
           "@type": "Answer",
-          "text": "A Watch Topic"
+          "text": "Filter Groups"
         },
         {
           "@type": "Answer",
-          "text": "A Remediation Task"
+          "text": "Watch Topics"
         },
         {
           "@type": "Answer",
-          "text": "A Dashboard Tab"
+          "text": "Remediation Target Rules"
         }
       ]
     },
@@ -169,13 +169,9 @@
       "name": "In the Vulnerability Response Exception Process selecting the Request Exception button (UI Action) opens which UI Page (as a popup)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "request_exception"
+        "text": "review_request"
       },
       "suggestedAnswer": [
-        {
-          "@type": "Answer",
-          "text": "review_request"
-        },
         {
           "@type": "Answer",
           "text": "notification_preview"
@@ -187,6 +183,10 @@
         {
           "@type": "Answer",
           "text": "block_request"
+        },
+        {
+          "@type": "Answer",
+          "text": "request_exception"
         }
       ]
     },
@@ -755,8 +755,8 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 </style>
 <!-- /lx:css -->
 <script defer src="/analytics.js"></script>
-<link rel="stylesheet" href="/study.css">
-<script defer src="/study.js"></script>
+<link rel="stylesheet" href="/study.css?v=20261222">
+<script defer src="/study.js?v=20261222"></script>
 <link rel="stylesheet" media="screen" href="/inside.css">
 <script defer src="/inside.js"></script>
 </head>
@@ -906,82 +906,82 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
     <div class="quiz-stage" id="quizStage">
       <div class="quiz-card-stack">
 <div class="quiz-card" data-question-index="0" data-tier="1" id="qcard0">
-<div class="quiz-q"><span class="quiz-q-num">1.</span>To facilitate "Exception Management", a user requests an exception for a Vulnerability. If the Risk Score of the item is below a certain threshold, the system can be configured to:</div><div class="quiz-answer-shell"><div class="quiz-answer-content">
+<div class="quiz-q"><span class="quiz-q-num">1.</span>You configure an approval level for exception requests in Vulnerability Response. What can you set in the Required approval field?</div><div class="quiz-answer-shell"><div class="quiz-answer-content">
 <ul class="quiz-opts">
-<li class="quiz-opt" data-exp="INCORRECT: Rejecting the request immediately is not a configurable behavior for low-risk exceptions. The system is designed to streamline approvals, not block them outright when risk is minimal." data-idx="0" data-q="0"><span class="quiz-opt-letter">A</span><span>Reject the request immediately.</span></li>
-<li class="quiz-opt" data-exp="CORRECT: When the Risk Score falls below a configured threshold, Vulnerability Response can auto-approve the exception without requiring human intervention. This speeds up exception handling for low-risk items and reduces the workload on approvers." data-idx="1" data-q="0"><span class="quiz-opt-letter">B</span><span>Auto-approve the exception without human intervention.</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: Escalating to the CISO is typically reserved for high-risk or critical exceptions, not for items below a risk threshold. Auto-escalation for low-risk items would be counterproductive." data-idx="2" data-q="0"><span class="quiz-opt-letter">C</span><span>Escalate to the CISO.</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: Creating a Problem record is part of ITSM integration for root cause analysis, not part of the exception approval workflow. Exception management and Problem management serve different purposes." data-idx="3" data-q="0"><span class="quiz-opt-letter">D</span><span>Create a Problem record.</span></li>
+<li class="quiz-opt" data-exp="CORRECT: Those are the two choices for Required approval." data-idx="0" data-q="0"><span class="quiz-opt-letter">A</span><span>One approver required, or All users must approve</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: You can also require all users to approve." data-idx="1" data-q="0"><span class="quiz-opt-letter">B</span><span>Only one approver, there is no other choice</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: There is no percentage option." data-idx="2" data-q="0"><span class="quiz-opt-letter">C</span><span>A percentage of approvers</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: Approval levels define who must approve." data-idx="3" data-q="0"><span class="quiz-opt-letter">D</span><span>No approval, exceptions are always approved</span></li>
 </ul><button class="quiz-submit-btn" data-q="0" type="button">Submit Answer</button>
 
 <details class="quiz-overall" id="qexp0">
 <summary class="quiz-overall-toggle">Show full explanation</summary>
 <div class="quiz-overall-content">
-<h5>Correct Answer</h5><p>B - Auto-approve the exception without human intervention.</p><h5>Source</h5><p><a href="https://servicenow.com/docs/bundle/zurich-security-management/page/product/vulnerability-response/concept/vr-exception-management.html" target="_blank">ServiceNow Zurich Documentation - Exception Management</a></p><h5>Expert Explanation</h5><p>Vulnerability Response Exception Management allows organizations to define risk thresholds that determine the approval path. When a vulnerability item has a risk score below the configured threshold, the system can automatically approve the exception, bypassing the manual approval process. This reduces administrative overhead while maintaining governance for higher-risk items.</p><h5>Why the Others Are Wrong</h5><p>Option A (Reject immediately) goes against the purpose of exception management, which is to allow acceptable risk. Option C (Escalate to CISO) is the opposite of what you want for low-risk items. Option D (Create a Problem record) belongs to ITSM processes, not to the exception approval workflow.</p><h5>Memory Tip</h5><p>Think of it like a fast lane at airport security: low-risk travelers get through automatically, while higher-risk ones go through extra screening. Low risk score = auto-approved, no human needed.</p><h5>Real-World Example</h5><p>Your scanner flags a vulnerability on a test server that scores a 1.2 out of 100 on risk. Instead of bothering the security manager for approval, the system auto-approves the exception because 1.2 is well below the threshold of 25 you configured. The security team can focus on the items that truly matter.</p>
+<h5>Correct Answer</h5><p>A. One approver required, or All users must approve</p><h5>Source</h5><p><a href="https://www.servicenow.com/docs/r/security-management/vulnerability-response/exception-mgt-config-approval-rule.html" target="_blank" rel="noopener noreferrer">Configure exception approval rules</a></p><a class="lx-zoom" href="/media/samples/cis-vr-0.webp" target="_blank" rel="noopener"><img src="/media/samples/cis-vr-0.webp" loading="lazy" decoding="async" width="960" height="244" alt="Configure exception approval rules · course visual"><span>Enlarge image</span></a><h5>Expert Explanation</h5><p>Those are the two choices for Required approval.</p><h5>Memory Tip</h5><p>One or all. Those are the two choices per level.</p>
 </div>
 </details>
 </div></div></div>
 <div class="quiz-card" data-question-index="1" data-tier="1" hidden="" id="qcard1">
 <div class="quiz-q"><span class="quiz-q-num">2.</span>sn_vul.itsm_popup is the property that is set to True or False based on the customer desire for a popup when creating a Problem or Change record from a Vulnerability or VI record.</div><div class="quiz-answer-shell"><div class="quiz-answer-content">
 <ul class="quiz-opts">
-<li class="quiz-opt" data-exp="CORRECT: The statement is true. The system property sn_vul.itsm_popup controls whether a popup dialog appears when a user creates a Problem or Change record directly from a Vulnerability or Vulnerable Item record. Setting it to True enables the popup, while False disables it." data-idx="0" data-q="1"><span class="quiz-opt-letter">A</span><span>True</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: The statement accurately describes the sn_vul.itsm_popup property. This property does exist and it does control the popup behavior when creating ITSM records from vulnerability records." data-idx="1" data-q="1"><span class="quiz-opt-letter">B</span><span>False</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: The behavior is described correctly, but the property name is wrong. The real property is sn_vul.popup." data-idx="0" data-q="1"><span class="quiz-opt-letter">A</span><span>True</span></li>
+<li class="quiz-opt" data-exp="CORRECT: The property is sn_vul.popup. A property named sn_vul.itsm_popup does not exist in Vulnerability Response." data-idx="1" data-q="1"><span class="quiz-opt-letter">B</span><span>False</span></li>
 </ul><button class="quiz-submit-btn" data-q="1" type="button">Submit Answer</button>
 
 <details class="quiz-overall" id="qexp1">
 <summary class="quiz-overall-toggle">Show full explanation</summary>
 <div class="quiz-overall-content">
-<h5>Correct Answer</h5><p>A - True</p><h5>Source</h5><p><a href="https://servicenow.com/docs/bundle/zurich-security-management/page/product/vulnerability-response/reference/vr-properties.html" target="_blank">ServiceNow Zurich Documentation - VR Properties</a></p><h5>Expert Explanation</h5><p>The sn_vul.itsm_popup system property is a boolean (True/False) setting that determines whether the platform shows a confirmation popup when a user creates a Problem or Change Request from a Vulnerability or Vulnerable Item record. This gives administrators control over the user experience during ITSM integration workflows.</p><h5>Why the Others Are Wrong</h5><p>Option B (False) is incorrect because the property description in the question is accurate. The sn_vul.itsm_popup property does indeed control popup behavior for Problem and Change record creation from VR records, exactly as described.</p><h5>Memory Tip</h5><p>Break the property name apart: sn_vul (Vulnerability Response) + itsm (IT Service Management) + popup (dialog box). The name itself tells you what it does: it controls the popup that bridges VR and ITSM.</p><h5>Real-World Example</h5><p>A vulnerability analyst clicks "Create Problem" on a critical vulnerability. If sn_vul.itsm_popup is True, a popup appears letting them confirm details before the Problem record is created. If False, the record is created directly without the extra confirmation step. Teams that want speed disable it; teams that want verification enable it.</p>
+<h5>Correct Answer</h5><p>B. False</p><h5>Source</h5><p><a href="https://www.servicenow.com/docs/r/security-management/vulnerability-response/vuln-change_mgmnt_create_change.html" target="_blank" rel="noopener noreferrer">Create a change request from a remediation task</a></p><a class="lx-zoom" href="/media/samples/cis-vr-1.webp" target="_blank" rel="noopener"><img src="/media/samples/cis-vr-1.webp" loading="lazy" decoding="async" width="1200" height="142" alt="Create a change request from a remediation task · course visual"><span>Enlarge image</span></a><h5>Expert Explanation</h5><p>The property that controls this popup is sn_vul.popup, not sn_vul.itsm_popup. Its description on the instance reads: "Allow customization when creating a Problem, Change or Security Incident in Vulnerability Item form." When it is true, the analyst gets a dialog to adjust the new Problem, Change or Security Incident before it is created.</p><h5>Memory Tip</h5><p>The property name is sn_vul.popup. There is no itsm_ in the middle.</p>
 </div>
 </details>
 </div></div></div>
 <div class="quiz-card" data-question-index="2" data-tier="1" hidden="" id="qcard2">
-<div class="quiz-q"><span class="quiz-q-num">3.</span>In the Vulnerability Manager Workspace, you want to create a static list of vulnerabilities to present to the Board of Directors regarding a specific campaign (e.g., "Q4 Clean-up"). Which object should you create?</div><div class="quiz-answer-shell"><div class="quiz-answer-content">
+<div class="quiz-q"><span class="quiz-q-num">3.</span>In the Vulnerability Manager Workspace, what concept allows a manager to organize specific Remediation Tasks and Vulnerable Items into a static campaign (e.g., "Q4 Log4j Cleanup") to track completion progress against a deadline?</div><div class="quiz-answer-shell"><div class="quiz-answer-content">
 <ul class="quiz-opts">
-<li class="quiz-opt" data-exp="INCORRECT: A Watch Topic is used for monitoring and grouping vulnerabilities for ongoing tracking, not for creating a static list to present to stakeholders. Watch Topics are dynamic monitoring tools." data-idx="0" data-q="2"><span class="quiz-opt-letter">A</span><span>A Watch Topic</span></li>
-<li class="quiz-opt" data-exp='CORRECT: A Remediation Effort is a container that groups multiple Remediation Tasks and Vulnerable Items toward a specific goal or campaign. Creating a Remediation Effort named "Q4 Clean-up" lets you organize and present a curated list of vulnerabilities and their remediation progress to the Board of Directors.' data-idx="1" data-q="2"><span class="quiz-opt-letter">B</span><span>A Remediation Effort</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: A Remediation Task is a single work item assigned to a person or group to fix specific vulnerabilities. It is a child of a Remediation Effort, not the grouping container itself." data-idx="2" data-q="2"><span class="quiz-opt-letter">C</span><span>A Remediation Task</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: A Dashboard Tab is a visualization layer in the workspace. It displays data but is not an object that contains or groups specific vulnerability records for campaign management." data-idx="3" data-q="2"><span class="quiz-opt-letter">D</span><span>A Dashboard Tab</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: As discussed previously, these are just saved queries. They define the criteria but do not act as a &quot;project file&quot; to track progress or assignment." data-idx="0" data-q="2"><span class="quiz-opt-letter">A</span><span>Filter Groups</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: These are dynamic dashboards/filters in the Workspace. A Watch Topic shows you what is happening (e.g., &quot;Show me all Criticals &gt; 30 days&quot;), but the list changes every day as new items arrive. You typically use a Watch Topic to find the bad items, and then create a Remediation Effort to fix them." data-idx="1" data-q="2"><span class="quiz-opt-letter">B</span><span>Watch Topics</span></li>
+<li class="quiz-opt" data-exp="CORRECT: In the Vulnerability Manager Workspace, a Remediation Effort is the dedicated object used to manage a specific, finite &quot;campaign&quot; or project. While standard remediation happens continuously (via automated groups), a manager often needs to intervene for a high-priority event (like &quot;Log4j&quot; or &quot;End of Year Cleanup&quot;)." data-idx="2" data-q="2"><span class="quiz-opt-letter">C</span><span>Remediation Efforts</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: These are the SLA engines that calculate due dates. They set the deadline, but they do not group the items into a manageable &quot;campaign&quot; folder." data-idx="3" data-q="2"><span class="quiz-opt-letter">D</span><span>Remediation Target Rules</span></li>
 </ul><button class="quiz-submit-btn" data-q="2" type="button">Submit Answer</button>
 
 <details class="quiz-overall" id="qexp2">
 <summary class="quiz-overall-toggle">Show full explanation</summary>
 <div class="quiz-overall-content">
-<h5>Correct Answer</h5><p>B - A Remediation Effort</p><h5>Source</h5><p><a href="https://servicenow.com/docs/bundle/zurich-security-management/page/product/vulnerability-response/concept/vr-remediation-effort.html" target="_blank">ServiceNow Zurich Documentation - Remediation Efforts</a></p><h5>Expert Explanation</h5><p>In the Vulnerability Manager Workspace, a Remediation Effort acts as a campaign container. It groups related Remediation Tasks and Vulnerable Items under a single goal, such as "Q4 Clean-up." This makes it ideal for presenting a cohesive view of remediation progress to leadership or the Board of Directors.</p><h5>Why the Others Are Wrong</h5><p>Option A (Watch Topic) is for ongoing monitoring of vulnerability trends, not static board presentations. Option C (Remediation Task) is a single work item, not a campaign container. Option D (Dashboard Tab) is a UI element for displaying analytics, not a record object that groups vulnerabilities.</p><h5>Memory Tip</h5><p>Think "Effort = Campaign." A Remediation Effort is like a project folder: it holds all the tasks and items for one specific initiative, making it presentation-ready for executives.</p><h5>Real-World Example</h5><p>Your CISO wants a summary of all vulnerabilities being addressed in Q4. You create a Remediation Effort called "Q4 Clean-up," assign the relevant Remediation Tasks and VIs to it, and then present the Effort dashboard to the Board showing progress, owners, and timelines all in one place.</p>
+<h5>Correct Answer</h5><p>C. Remediation Efforts</p><h5>Source</h5><p><a href="https://www.servicenow.com/docs/r/zwMwt0JEh8FTHmrqXNjCAw/36NwyUU7c_GCAKgO8ccD1g" target="_blank" rel="noopener noreferrer">Remediation efforts</a></p><a class="lx-zoom" href="/media/samples/cis-vr-2.png" target="_blank" rel="noopener"><img src="/media/samples/cis-vr-2.png" loading="lazy" decoding="async" width="960" height="194" alt="Remediation efforts · course visual"><span>Enlarge image</span></a><h5>Expert Explanation</h5><p>In the Vulnerability Manager Workspace, a Remediation Effort is the dedicated object used to manage a specific, finite "campaign" or project. While standard remediation happens continuously (via automated groups), a manager often needs to intervene for a high-priority event (like "Log4j" or "End of Year Cleanup"). They select a specific list of Vulnerable Items and bundle them into a Remediation Effort. This creates a static container that allows the manager to track the "Completion %" of that specific batch of work from start to finish, separate from the daily operational noise.</p><h5>Memory Tip</h5><p>A campaign with a deadline points to Remediation Efforts.</p>
 </div>
 </details>
 </div></div></div>
 <div class="quiz-card" data-question-index="3" data-tier="1" hidden="" id="qcard3">
 <div class="quiz-q"><span class="quiz-q-num">4.</span>CWE's are downloaded by a scheduled job into Vulnerability Response from which of the following sources?</div><div class="quiz-answer-shell"><div class="quiz-answer-content">
 <ul class="quiz-opts">
-<li class="quiz-opt" data-exp="CORRECT: CWE (Common Weakness Enumeration) data is downloaded into Vulnerability Response from MITRE via a scheduled job. MITRE is the organization that maintains the CWE database, which catalogs software and hardware weakness types." data-idx="0" data-q="3"><span class="quiz-opt-letter">A</span><span>Mitre</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: Microsoft Security Response Center (MSRC) publishes Microsoft-specific security advisories and patches, not the CWE database. MSRC data may feed into vulnerability definitions but is not the source for CWE entries." data-idx="1" data-q="3"><span class="quiz-opt-letter">B</span><span>Microsoft Security Response Center</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: Threat Intelligence in ServiceNow deals with threat indicators and observables (like malicious IPs and file hashes), not with importing CWE weakness definitions." data-idx="2" data-q="3"><span class="quiz-opt-letter">C</span><span>Threat Intelligence</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: Splunk is a SIEM and log analysis platform. While it can integrate with ServiceNow for security operations, it is not the source of CWE definitions." data-idx="3" data-q="3"><span class="quiz-opt-letter">D</span><span>Splunk</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: NVD (National Vulnerability Database) provides CVE vulnerability data and CVSS scores, not CWE entries. While NVD references CWEs in its CVE records, the CWE definitions themselves come from MITRE." data-idx="4" data-q="3"><span class="quiz-opt-letter">E</span><span>NVD</span></li>
+<li class="quiz-opt" data-exp="CORRECT: CWE is maintained by MITRE, and the CWE Comprehensive 2000 Integration imports it." data-idx="0" data-q="3"><span class="quiz-opt-letter">A</span><span>Mitre</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: MSRC publishes Microsoft security updates, not the CWE list." data-idx="1" data-q="3"><span class="quiz-opt-letter">B</span><span>Microsoft Security Response Center</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: Threat intelligence covers threat actors and indicators, not the CWE list." data-idx="2" data-q="3"><span class="quiz-opt-letter">C</span><span>Threat Intelligence</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: Splunk is a SIEM, not a CWE source." data-idx="3" data-q="3"><span class="quiz-opt-letter">D</span><span>Splunk</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: NVD provides CVE and CPE data. CVEs reference CWEs, but the CWE list comes from MITRE." data-idx="4" data-q="3"><span class="quiz-opt-letter">E</span><span>NVD</span></li>
 </ul><button class="quiz-submit-btn" data-q="3" type="button">Submit Answer</button>
 
 <details class="quiz-overall" id="qexp3">
 <summary class="quiz-overall-toggle">Show full explanation</summary>
 <div class="quiz-overall-content">
-<h5>Correct Answer</h5><p>A - Mitre</p><h5>Source</h5><p><a href="https://servicenow.com/docs/bundle/zurich-security-management/page/product/vulnerability-response/concept/vr-cwe-overview.html" target="_blank">ServiceNow Zurich Documentation - CWE in Vulnerability Response</a></p><h5>Expert Explanation</h5><p>Common Weakness Enumeration (CWE) is a community-developed list of software and hardware weakness types maintained by MITRE Corporation. ServiceNow Vulnerability Response uses a scheduled job to download CWE data directly from MITRE. These weakness types help categorize vulnerabilities by their root cause, enabling better analysis and prioritization.</p><h5>Why the Others Are Wrong</h5><p>Option B (MSRC) is Microsoft-specific and publishes patches, not CWE definitions. Option C (Threat Intelligence) handles threat indicators like IOCs, not weakness classifications. Option D (Splunk) is a SIEM tool, not a weakness taxonomy source. Option E (NVD) provides CVE and CVSS data and references CWEs, but the CWE definitions themselves originate from MITRE.</p><h5>Memory Tip</h5><p>CWE and MITRE share the same origin story. MITRE created CWE, just like MITRE created CVE. If you see "CWE," think "MITRE" since they are the official maintainers.</p><h5>Real-World Example</h5><p>Your scheduled job runs overnight and pulls the latest CWE list from MITRE. The next morning, when a scanner imports a vulnerability with CWE-79 (Cross-Site Scripting), VR already has the CWE definition loaded so analysts can see the root weakness type without leaving ServiceNow.</p>
+<h5>Correct Answer</h5><p>A. Mitre</p><h5>Source</h5><p><a href="https://www.servicenow.com/docs/r/security-management/vulnerability-response/c_NVDAndCWEDataImport.html" target="_blank" rel="noopener noreferrer">NVD and CWE data imports</a></p><a class="lx-zoom" href="/media/samples/cis-vr-3.png" target="_blank" rel="noopener"><img src="/media/samples/cis-vr-3.png" loading="lazy" decoding="async" width="1200" height="502" alt="NVD and CWE data imports · course visual"><span>Enlarge image</span></a><h5>Expert Explanation</h5><p>The CWE (Common Weakness Enumeration) list is a dictionary of software weakness types (e.g., "SQL Injection" or "Buffer Overflow"). This standard is maintained by the MITRE Corporation.</p><h5>Memory Tip</h5><p>Match CWEs to MITRE and CVEs to NVD.</p>
 </div>
 </details>
 </div></div></div>
 <div class="quiz-card" data-question-index="4" data-tier="1" hidden="" id="qcard4">
 <div class="quiz-q"><span class="quiz-q-num">5.</span>In the Vulnerability Response Exception Process selecting the Request Exception button (UI Action) opens which UI Page (as a popup)?</div><div class="quiz-answer-shell"><div class="quiz-answer-content">
 <ul class="quiz-opts">
-<li class="quiz-opt" data-exp="INCORRECT: review_request is not the UI Page that opens when clicking Request Exception. This name suggests a review step, not the initial exception request form." data-idx="0" data-q="4"><span class="quiz-opt-letter">A</span><span>review_request</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: notification_preview is related to viewing notification content, not to the exception request workflow." data-idx="1" data-q="4"><span class="quiz-opt-letter">B</span><span>notification_preview</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: preview_exception sounds plausible but is not the actual UI Page. The correct page is specifically named request_exception to match the action being performed." data-idx="2" data-q="4"><span class="quiz-opt-letter">C</span><span>preview_exception</span></li>
-<li class="quiz-opt" data-exp="INCORRECT: block_request does not exist as the UI Page for exception requests. Blocking a request is functionally opposite to requesting an exception." data-idx="3" data-q="4"><span class="quiz-opt-letter">D</span><span>block_request</span></li>
-<li class="quiz-opt" data-exp="CORRECT: Clicking the Request Exception UI Action (button) on a Vulnerability or Vulnerable Item record opens the request_exception UI Page as a popup. This page provides the form where users enter exception details like justification and requested duration." data-idx="4" data-q="4"><span class="quiz-opt-letter">E</span><span>request_exception</span></li>
+<li class="quiz-opt" data-exp="CORRECT: The Request Exception UI action opens the UI page sn_vul_review_request, which is review_request in the Vulnerability Response scope." data-idx="0" data-q="4"><span class="quiz-opt-letter">A</span><span>review_request</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: notification_preview is a platform page for previewing emails. It is not part of the exception process." data-idx="1" data-q="4"><span class="quiz-opt-letter">B</span><span>notification_preview</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: There is no UI page named preview_exception in Vulnerability Response." data-idx="2" data-q="4"><span class="quiz-opt-letter">C</span><span>preview_exception</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: There is no UI page named block_request in Vulnerability Response." data-idx="3" data-q="4"><span class="quiz-opt-letter">D</span><span>block_request</span></li>
+<li class="quiz-opt" data-exp="INCORRECT: request_exception is the action name of the UI action (the button), not the UI page that opens as the popup." data-idx="4" data-q="4"><span class="quiz-opt-letter">E</span><span>request_exception</span></li>
 </ul><button class="quiz-submit-btn" data-q="4" type="button">Submit Answer</button>
 
 <details class="quiz-overall" id="qexp4">
 <summary class="quiz-overall-toggle">Show full explanation</summary>
 <div class="quiz-overall-content">
-<h5>Correct Answer</h5><p>E - request_exception</p><h5>Source</h5><p><a href="https://servicenow.com/docs/bundle/zurich-security-management/page/product/vulnerability-response/concept/vr-exception-management.html" target="_blank">ServiceNow Zurich Documentation - Exception Management</a></p><h5>Expert Explanation</h5><p>In the Vulnerability Response exception process, the Request Exception button is a UI Action that opens a popup dialog. The underlying UI Page for this popup is called request_exception. This page presents the user with fields to fill in exception details such as justification, duration, and risk acceptance before submitting the request for approval.</p><h5>Why the Others Are Wrong</h5><p>Option A (review_request) implies a review stage, not the initial request. Option B (notification_preview) is for notification management, not exceptions. Option C (preview_exception) is a plausible distractor but not the actual page name. Option D (block_request) contradicts the purpose of requesting an exception.</p><h5>Memory Tip</h5><p>The UI Page name matches the button name exactly. "Request Exception" button opens "request_exception" page. ServiceNow often follows this convention where the UI Action name maps directly to the UI Page name in lowercase with underscores.</p><h5>Real-World Example</h5><p>An analyst finds a vulnerability on a legacy system that cannot be patched for another 90 days. They click "Request Exception," and the request_exception popup appears. They fill in the justification ("Legacy system - upgrade scheduled for Q2"), set the duration to 90 days, and submit. The request then routes to the appropriate approver based on risk score.</p>
+<h5>Correct Answer</h5><p>A. review_request</p><h5>Source</h5><p><a href="https://www.servicenow.com/docs/r/security-management/vulnerability-response/raise-exception-vi.html" target="_blank" rel="noopener noreferrer">Request an exception for a vulnerable item</a></p><a class="lx-zoom" href="/media/samples/cis-vr-4.png" target="_blank" rel="noopener"><img src="/media/samples/cis-vr-4.png" loading="lazy" decoding="async" width="960" height="432" alt="Request an exception for a vulnerable item · course visual"><span>Enlarge image</span></a><h5>Expert Explanation</h5><p>The Request Exception button is a client UI action. When you click it, its script checks the exception settings and then opens a modal with new dialogClass("sn_vul_review_request"), where dialogClass is GlideModal, titled "Request exception". sn_vul_review_request is the UI page review_request in the Vulnerability Response scope. Scoped UI pages are called with the scope prefix, so the code uses sn_vul_ in front of the page name.</p><h5>Memory Tip</h5><p>The action is request_exception. The page it opens is sn_vul_review_request.</p>
 </div>
 </details>
 </div></div></div>
@@ -1229,7 +1229,7 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 
 <script>
 const QUIZ={"slug": "cis-vr", "code": "VR", "totalQuestionCount": 214, "convertKitFormId": "9183962"};
-const answers=[1, 0, 1, 0, 4, 1, 1, [0, 5], 1, [1, 3, 5], [0, 1], 1, [0, 3], [0, 2, 3], 0];
+const answers=[0, 1, 2, 0, 0, 1, 1, [0, 5], 1, [1, 3, 5], [0, 1], 1, [0, 3], [0, 2, 3], 0];
 const STORAGE_EMAIL='luckyx-email-unlocked:v1',STORAGE_EMAIL_SOURCE='luckyx-email-source:v1',STORAGE_EMAIL_LEGACY_PREFIX='luckyx-email:',STORAGE_ANSWERS='luckyx-answers:'+QUIZ.slug,STORAGE_SCORE='luckyx-score:'+QUIZ.slug,STORAGE_CURRENT='luckyx-current:'+QUIZ.slug;
 const themeToggle=document.getElementById('themeToggle'),stage=document.getElementById('quizStage'),stageGate=document.getElementById('quizStageGate'),cards=Array.from(document.querySelectorAll('.quiz-card')),dots=Array.from(document.querySelectorAll('.preview-dot[data-slot]')),prevBtn=document.getElementById('quizPrevBtn'),nextBtn=document.getElementById('quizNextBtn'),navMeta=document.getElementById('quizNavMeta'),stepLabel=document.getElementById('quizStepLabel'),tierLabel=document.getElementById('quizTierLabel'),miniScore=document.getElementById('quizMiniScore'),gateForm=document.getElementById('quizGateForm'),gateEmail=document.getElementById('quizGateEmail'),gateSubmit=document.getElementById('quizGateSubmit'),gateMessage=document.getElementById('quizGateMessage'),finalBlock=document.getElementById('quizFinal'),finalScoreText=document.getElementById('quizFinalScoreText'),finalScoreValue=document.getElementById('quizFinalScoreValue'),crossSell=document.getElementById('quizCrossSell'),toast=document.getElementById('quizToast');
 let emailReady=false,storedAnswers={},currentIndex=0,startEventSent=false,tier1EventSent=false,tier2EventSent=false;const drafts={};
@@ -1255,14 +1255,14 @@ function normalizeCurrent(candidate){const limit=navigationLimit();if(!Number.is
 function sanitizeLockedState(){if(emailReady)return;const cleaned={};Object.keys(storedAnswers).forEach((key)=>{const qi=parseInt(key,10);if(Number.isInteger(qi)&&qi>=0&&qi<5)cleaned[qi]=storedAnswers[key];});storedAnswers=cleaned;writeAnswers();const free5=scoreSlice(0,4);localStorage.setItem(STORAGE_SCORE,JSON.stringify({free5:free5.correct,total15:free5.correct}));const storedCurrent=readCurrent();currentIndex=Number.isInteger(storedCurrent)?Math.min(storedCurrent,5):nextPendingIndex();writeCurrent();}
 function setMessage(text,cls){if(!gateMessage)return;gateMessage.textContent=text||'';gateMessage.classList.remove('is-error','is-success');if(cls)gateMessage.classList.add(cls);}
 function processSections(container){if(!container||container.dataset.processed)return;container.dataset.processed='1';const h5s=Array.from(container.querySelectorAll('h5'));if(!h5s.length)return;const sections=[];h5s.forEach((h5)=>{const title=h5.textContent.toLowerCase();let cls='exp-section';if(title.includes('correct answer'))cls+=' exp-correct-answer';else if(title.includes('source'))cls+=' exp-source';else if(title.includes('expert'))cls+=' exp-expert';else if(title.includes('why')||title.includes('wrong'))cls+=' exp-wrong';else if(title.includes('memory'))cls+=' exp-memory';else if(title.includes('real-world')||title.includes('example'))cls+=' exp-realworld';sections.push({cls,h5});});for(let i=0;i<sections.length;i+=1){const section=sections[i],div=document.createElement('div'),next=i<sections.length-1?sections[i+1].h5:null;div.className=section.cls;section.h5.parentNode.insertBefore(div,section.h5);div.appendChild(section.h5);while(div.nextSibling&&div.nextSibling!==next)div.appendChild(div.nextSibling);}}
-function showExplanations(qi){const card=document.getElementById('qcard'+qi);if(!card)return;const opts=card.querySelectorAll('.quiz-opt'),correct=correctIndicesFor(qi);opts.forEach((opt,index)=>{const per=opt.getAttribute('data-exp');if(!per||opt.querySelector('.quiz-opt-exp-inline'))return;const ok=correct.indexOf(index)!==-1,txt=per.replace(/^(CORRECT|INCORRECT):\s*/i,''),div=document.createElement('div'),icon=ok?'\u2713':'\u2717';div.className='quiz-opt-exp-inline '+(ok?'qoe-is-correct':'qoe-is-wrong');div.innerHTML='<div class="qoe-header">'+(ok?'<span class="qoe-correct">'+icon+' Correct</span>':'<span class="qoe-wrong">'+icon+' Incorrect</span>')+' <span class="qoe-letter">Option '+'ABCDEFG'[index]+'</span></div><div class="qoe-text">'+txt+'</div>';opt.appendChild(div);});const overall=document.getElementById('qexp'+qi);if(!overall)return;const content=overall.querySelector('.quiz-overall-content');if(!content||!content.innerHTML.trim())return;processSections(content);overall.open=false;overall.removeAttribute('open');overall.style.display='block';}
+function showExplanations(qi){const card=document.getElementById('qcard'+qi);if(!card)return;const opts=card.querySelectorAll('.quiz-opt'),correct=correctIndicesFor(qi);opts.forEach((opt,index)=>{const per=opt.getAttribute('data-exp');if(!per||opt.querySelector('.quiz-opt-exp-inline'))return;const ok=correct.indexOf(index)!==-1,txt=per.replace(/^(CORRECT|INCORRECT):\s*/i,''),div=document.createElement('div'),icon=ok?'\u2713':'\u2717';div.className='quiz-opt-exp-inline '+(ok?'qoe-is-correct':'qoe-is-wrong');div.innerHTML='<div class="qoe-header">'+(ok?'<span class="qoe-correct">'+icon+' Correct</span>':'<span class="qoe-wrong">'+icon+' Incorrect</span>')+' <span class="qoe-letter">Option '+'ABCDEFG'[index]+'</span></div><div class="qoe-text"></div>';div.lastElementChild.textContent=txt;opt.appendChild(div);});const overall=document.getElementById('qexp'+qi);if(!overall)return;const content=overall.querySelector('.quiz-overall-content');if(!content||!content.innerHTML.trim())return;processSections(content);overall.open=false;overall.style.display='block';}
 document.querySelectorAll('.quiz-overall').forEach((detail)=>{detail.addEventListener('toggle',function(){if(!this.open)return;document.querySelectorAll('.quiz-overall').forEach((other)=>{if(other!==this)other.open=false;});});});
 function clearOptionState(opt){opt.classList.remove('selected','correct','wrong');opt.removeAttribute('disabled');}
 function renderDraft(qi){const card=document.getElementById('qcard'+qi);if(!card)return;card.removeAttribute('data-state');const selected=drafts[qi]||[];card.querySelectorAll('.quiz-opt').forEach((opt,index)=>{clearOptionState(opt);if(selected.indexOf(index)!==-1)opt.classList.add('selected');if(isUnlocked(qi))opt.removeAttribute('disabled');else opt.setAttribute('disabled','');});const btn=card.querySelector('.quiz-submit-btn');if(btn)btn.style.display=selected.length&&isUnlocked(qi)?'inline-flex':'none';const overall=card.querySelector('.quiz-overall');if(overall){overall.open=false;overall.removeAttribute('open');overall.style.display='';}}
 function applyResponse(qi,response){const card=document.getElementById('qcard'+qi);if(!card||!response)return;const correct=correctIndicesFor(qi),opts=card.querySelectorAll('.quiz-opt');card.dataset.state=response.isCorrect?'correct':'wrong';opts.forEach((opt)=>clearOptionState(opt));if(response.isCorrect){response.selected.forEach((index)=>{if(opts[index])opts[index].classList.add('correct');});}else{response.selected.forEach((index)=>{if(!opts[index])return;if(correct.indexOf(index)===-1)opts[index].classList.add('wrong');else opts[index].classList.add('correct');});correct.forEach((index)=>{if(opts[index])opts[index].classList.add('correct');});}opts.forEach((opt)=>opt.setAttribute('disabled',''));const btn=card.querySelector('.quiz-submit-btn');if(btn)btn.style.display='none';showExplanations(qi);}
 function updateHeader(){if(stepLabel)stepLabel.textContent='Question '+(currentIndex+1)+' of 15';if(miniScore){const total=scoreSlice(0,14);miniScore.textContent=total.correct+' correct so far';}if(tierLabel){let label='Free',state='free';if(currentIndex>=5&&!emailReady){label='Email required';state='locked';}else if(currentIndex>=5&&emailReady){label='Preview unlocked';state='open';}tierLabel.textContent=label;tierLabel.dataset.state=state;}}
 function updateDots(){const limit=navigationLimit();dots.forEach((dot)=>{const idx=parseInt(dot.dataset.slot,10);dot.classList.remove('is-available','is-locked','is-correct','is-wrong','is-current');dot.classList.add(idx<=limit?'is-available':'is-locked');if(storedAnswers[idx])dot.classList.add(storedAnswers[idx].isCorrect?'is-correct':'is-wrong');if(idx===currentIndex)dot.classList.add('is-current');});}
-function updateVisibleCard(){cards.forEach((card)=>{const qi=parseInt(card.dataset.questionIndex,10),active=qi===currentIndex;card.hidden=!active;card.classList.toggle('is-active',active);card.setAttribute('aria-hidden',active?'false':'true');});}
+function updateVisibleCard(){cards.forEach((card)=>{const qi=parseInt(card.dataset.questionIndex,10),active=qi===currentIndex;card.hidden=!active;if(active&&qi<5&&storedAnswers[qi])card.querySelector('.quiz-overall').open=true;card.classList.toggle('is-active',active);card.setAttribute('aria-hidden',active?'false':'true');});}
 function updateStageGate(){const gateActive=currentIndex===5&&!emailReady;if(stage)stage.classList.toggle('is-gated',gateActive);if(stageGate)stageGate.hidden=!gateActive;}
 function updateNav(){const answered=!!storedAnswers[currentIndex],complete=scoreSlice(0,14).answered===15,limit=complete?14:navigationLimit(),gateActive=currentIndex===5&&!emailReady;if(prevBtn)prevBtn.disabled=currentIndex===0||gateActive;if(nextBtn){nextBtn.hidden=currentIndex===14&&complete;nextBtn.disabled=gateActive||!answered||currentIndex>=limit;nextBtn.textContent='Next question';}if(navMeta){if(gateActive)navMeta.textContent='Enter your email to continue.';else if(currentIndex===14&&complete)navMeta.textContent='Preview complete. Your score is below.';else if(answered)navMeta.textContent='Ready for the next question.';else navMeta.textContent='Choose an answer and submit to continue.';}}
 function updateFinal(){const total=scoreSlice(0,14),complete=total.answered===15;if(finalBlock){finalBlock.hidden=!complete;if(complete){finalScoreText.textContent=total.correct+'/15';finalScoreValue.textContent=total.correct+'/15';}}if(crossSell)crossSell.hidden=!complete;}
@@ -1279,7 +1279,14 @@ if(nextBtn){nextBtn.addEventListener('click',()=>{const complete=scoreSlice(0,14
 function handleGateSubmit(event){event.preventDefault();const email=gateEmail.value.trim().toLowerCase(),valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&email.length<=254;if(!valid){setMessage('Use a valid email address.','is-error');return;}gateSubmit.disabled=true;gateSubmit.textContent='Sending...';setMessage('');fetch('https://app.convertkit.com/forms/'+QUIZ.convertKitFormId+'/subscriptions',{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({email_address:email,fields:{source:'quiz-gate-'+QUIZ.slug}})}).then((response)=>{if(!response.ok&&response.status!==200&&response.status!==201)throw new Error('gate failed');localStorage.setItem(STORAGE_EMAIL,'1');localStorage.setItem(STORAGE_EMAIL_SOURCE,QUIZ.slug);cleanupLegacyEmailKeys();evt('quiz_email_submit');if(typeof gtag==='function')gtag('event','generate_lead',{event_category:'email_capture',event_label:'quiz-gate',source:'quiz-gate',cert:QUIZ.code,value:1});showToast('Questions 6-15 are ready.');gateForm.reset();setMessage('');gateSubmit.disabled=false;gateSubmit.textContent='Continue with 10 More Questions';setEmailAccess(true);currentIndex=Math.max(currentIndex,5);render();}).catch(()=>{gateSubmit.disabled=false;gateSubmit.textContent='Continue with 10 More Questions';setMessage('That did not go through. Please try again.','is-error');});}
 if(gateForm)gateForm.addEventListener('submit',handleGateSubmit);
 window.luckyxClickContext=function(){const total=scoreSlice(0,14);return{cert:QUIZ.code,quiz_answered:total.answered,quiz_score:total.correct,quiz_unlocked:emailReady?'yes':'no'};};
-migrateLegacyUnlock();storedAnswers=readAnswers();emailReady=hasGlobalUnlock();if(emailReady){currentIndex=readCurrent();}else{sanitizeLockedState();}startEventSent=Object.keys(storedAnswers).length>0;tier1EventSent=scoreSlice(0,4).answered===5;tier2EventSent=scoreSlice(0,14).answered===15;setEmailAccess(emailReady);render();evt('quiz_page_view');
+migrateLegacyUnlock();storedAnswers=readAnswers();
+const revisionKey='lx-samples-dec22:'+QUIZ.slug;
+if(!localStorage.getItem(revisionKey)){
+  for(const i of [0, 1, 2, 4])delete storedAnswers[i];
+  writeAnswers();
+  localStorage.setItem(revisionKey,'1');
+}
+emailReady=hasGlobalUnlock();if(emailReady){currentIndex=readCurrent();}else{sanitizeLockedState();}startEventSent=Object.keys(storedAnswers).length>0;tier1EventSent=scoreSlice(0,4).answered===5;tier2EventSent=scoreSlice(0,14).answered===15;setEmailAccess(emailReady);render();evt('quiz_page_view');
 </script>
 </body>
 </html>
