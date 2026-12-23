@@ -51,7 +51,7 @@
 - [CIS-DF vs CSA Comparison](https://luckyx.dev/blog/cis-df-vs-csa.html)
 - [CSA vs CAD Comparison](https://luckyx.dev/blog/csa-vs-cad.html#role-check) - Admin and developer roles compared using one laptop request, with official exam blueprints and free previews.
 - [How to Pass CSA 2026](https://luckyx.dev/blog/how-to-pass-csa-2026.html)
-- [How to Pass CAD 2026](https://luckyx.dev/blog/how-to-pass-cad-2026.html)
+- [How to Pass CAD 2026](https://luckyx.dev/blog/how-to-pass-cad-2026.html) - Business Rule timing and a GlideAjax callback example for undefined results.
 - [How to test data refresh rules in ServiceNow CMDB](https://luckyx.dev/blog/servicenow-cmdb-data-refresh-rules.html) - Can a lower-priority source update a CI? Test static reconciliation with two sources, one RAM field and a 10-minute data refresh rule.
 - [How to Pass CIS-DF 2026](https://luckyx.dev/blog/how-to-pass-cis-df-2026.html)
 - [How to Pass CIS-ITSM 2026](https://luckyx.dev/blog/how-to-pass-cis-itsm-2026.html)

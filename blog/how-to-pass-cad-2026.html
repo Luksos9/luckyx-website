@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" href="/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>How to Pass ServiceNow CAD Exam 2026: Prerequisites, Study Plan, Practice Test | Lucky X</title>
-<meta name="description" content="CAD exam guide: CSA prerequisite, Zurich domain weights, 6-week study plan, scripting focus areas, and 320 practice questions with explanations.">
+<meta name="description" content="Study for ServiceNow CAD with a six-week plan, a GlideAjax callback example, a Business Rule exercise and a free practice quiz.">
 <meta name="keywords" content="ServiceNow CAD exam 2026, how to pass CAD, Certified Application Developer study guide, CAD exam prep, ServiceNow CAD practice test, CAD domain weights Zurich, ServiceNow developer certification">
 <meta name="author" content="Lucky X">
 <meta name="robots" content="index, follow">
@@ -14,7 +14,7 @@
 <!-- Open Graph -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Pass the ServiceNow CAD Exam in 2026">
-<meta property="og:description" content="Zurich domain weights, a 6-week study plan, scripting deep-dives, and the mistakes that cost developers a $150 retake.">
+<meta property="og:description" content="Study for ServiceNow CAD with a six-week plan, a GlideAjax callback example, a Business Rule exercise and a free practice quiz.">
 <meta property="og:url" content="https://luckyx.dev/blog/how-to-pass-cad-2026.html">
 <meta property="og:site_name" content="Lucky X">
 <meta property="og:image" content="https://luckyx.dev/og-image.png">
@@ -25,7 +25,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Pass the ServiceNow CAD Exam in 2026">
-<meta name="twitter:description" content="Domain weights, study plan, scripting tips, and free questions for ServiceNow CAD.">
+<meta name="twitter:description" content="Study for ServiceNow CAD with a six-week plan, a GlideAjax callback example, a Business Rule exercise and a free practice quiz.">
 <meta name="twitter:image" content="https://luckyx.dev/og-image.png">
 <meta name="twitter:creator" content="@luckyxdev">
 
@@ -40,7 +40,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "How to Pass the ServiceNow CAD Exam in 2026",
-  "description": "A complete CAD study guide: Zurich domain weights, a 6-week study plan focused on scripting and security, common mistakes, and how the developer track differs from the admin path.",
+  "description": "Study for ServiceNow CAD with a six-week plan, a GlideAjax callback example, a Business Rule exercise and a free practice quiz.",
   "image": "https://luckyx.dev/og-image.png",
   "datePublished": "2026-03-17",
   "dateModified": "2026-12-18",
@@ -488,9 +488,28 @@ a:hover { text-decoration: underline; }
 
         <p>In a business rule, "current" is the record being processed and "previous" is its state before the update. A common exam question shows a before-business-rule script that compares current.state to previous.state and asks when it fires. Know that "previous" is only populated on updates, not inserts. On an insert, previous fields are empty strings.</p>
 
-        <h3>Client-side GlideRecord</h3>
+        <h3 id="glideajax">Why does my GlideAjax helper return undefined?</h3>
 
-        <p>GlideRecord calls from client scripts make synchronous server calls by default, which blocks the browser. The exam tests whether you know to use GlideAjax instead for asynchronous server lookups from the client side. If a question shows a client script using GlideRecord with a callback, understand that this is the asynchronous pattern and still has performance implications compared to GlideAjax through a script include.</p>
+        <p><strong>The helper finishes before the server replies.</strong> If you only return a value inside the callback, the helper itself returns nothing. Use the answer inside the callback or pass it to the next function from there.</p>
+
+        <p>Suppose you want to show the caller’s office on an incident. Your client-callable Script Include, CallerInfo, has a getOffice method that returns an office name. You already set up a GlideAjax request called ga with the method and caller ID. Compare these two ways to finish the lookup.</p>
+
+        <p><strong>Too early.</strong> The caller works in Kraków. This still logs <code>undefined</code>.</p>
+        <pre style="overflow:auto"><code>function readOffice(ga) {
+  ga.getXMLAnswer(function (office) {
+    return office;
+  });
+}
+console.log(readOffice(ga));</code></pre>
+
+        <p><strong>When the answer arrives.</strong> This logs <code>Kraków</code> if that is what the server sends.</p>
+        <pre style="overflow:auto"><code>ga.getXMLAnswer(function (office) {
+  console.log(office);
+});</code></pre>
+
+        <p>Still seeing an empty value inside the callback? Check the method name, the caller ID and what the Script Include returns. Moving the log fixes timing. It cannot supply missing data.</p>
+        <p>ServiceNow’s <a href="https://www.servicenow.com/docs/r/api-reference/c_GlideAjaxAPI.html">GlideAjax reference</a> shows how to set up the request. It also explains why <code>getXMLWait()</code> can freeze the form and why you cannot use it in a scoped app.</p>
+        <p><a href="/courses/cad.html#free-quiz">Try the free CAD quiz &rarr;</a></p>
 
         <h3>Flow Designer vs workflow</h3>
 
