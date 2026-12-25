@@ -39,6 +39,102 @@
   });
 
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still');
+  function answerGroup(question, options, count, submit) {
+    const group = make('fieldset', '');
+    group.append(make('legend', question));
+    group.append(make('p', count === 1 ? 'Choose one answer' : 'Choose ' + count + ' answers', 'lx-hint'));
+    submit.disabled = true;
+    const selected = () => inputs.flatMap((o,i) => o.checked ? [i] : []);
+    const inputs = options.map((text,i) => {
+      const label = make('label', '');
+      const input = document.createElement('input');
+      input.type = count === 1 ? 'radio' : 'checkbox';
+      input.name = 'lx-answer';
+      input.onchange = () => { submit.disabled = selected().length !== count; };
+      label.append(input, make('b', String.fromCharCode(65+i)), make('span', text));
+      group.append(label);
+      return input;
+    });
+    return {group, inputs, selected};
+  }
+
+  function practiceMissed(cards) {
+    const dialog = make('dialog', '', 'lx-daily lx-retry');
+    dialog.setAttribute('aria-label','Practice missed questions');
+    const header = make('header','');
+    const step = make('strong', '', 'lx-tag');
+    const close = make('button','Close');
+    close.onclick = () => dialog.close();
+    header.append(step,close);
+    const progress = make('progress', '');
+    progress.setAttribute('aria-label', 'Questions checked this round');
+    const action = make('button', 'Check answer', 'lx-action');
+    const area = make('div','');
+    dialog.append(header, progress, area, action);
+    dialog.addEventListener('close', () => dialog.remove(), {once:true});
+    document.body.append(dialog);
+    dialog.showModal();
+    let remaining = [];
+    function ask(index) {
+      const card = cards[index];
+      step.textContent = 'Practice ' + (index + 1) + ' of ' + cards.length;
+      progress.max = cards.length;
+      progress.value = index;
+      const options = all('.quiz-opt', card);
+      const correct = options.flatMap((opt, i) => opt.classList.contains('correct') ? [i] : []);
+      const {group, inputs, selected} = answerGroup(questionText(card), options.map(opt => opt.children[1].textContent), correct.length, action);
+      area.replaceChildren(group);
+      action.textContent = 'Check answer';
+      inputs[0].focus({preventScroll:true});
+      dialog.scrollTop = 0;
+      action.onclick = () => {
+        const picks = selected();
+        const right = correct.every(i => picks.includes(i));
+        if (!right) remaining.push(card);
+        progress.value = index + 1;
+        const feedback = make('div','', 'lx-feedback');
+        const letters = correct.map(i => String.fromCharCode(65+i)).join(', ');
+        feedback.append(make('strong', right ? 'Correct' : 'Correct answer' + (correct.length > 1 ? 's' : '') + ' · ' + letters));
+        inputs.forEach((input,i) => {
+          input.disabled = true;
+          if (!input.checked && !correct.includes(i)) return;
+          const good = correct.includes(i);
+          input.parentElement.classList.add(good ? 'lx-good' : 'lx-bad');
+          const reason = options[i].dataset.exp?.replace(/^(in)?correct\s*[:.-]?\s*/i,'');
+          if (reason) {
+            const line = make('p',reason);
+            line.prepend(make('b',String.fromCharCode(65+i),good ? 'lx-good' : 'lx-bad'));
+            feedback.append(line);
+          }
+        });
+        area.append(feedback);
+        const last = index + 1 === cards.length;
+        action.textContent = last ? 'See practice results' : 'Next question';
+        action.onclick = () => last ? finish() : ask(index + 1);
+        feedback.tabIndex = -1;
+        feedback.focus({preventScroll:true});
+        feedback.scrollIntoView({block:'start',behavior:'instant'});
+      };
+    }
+    function finish() {
+      step.textContent = 'Practice results';
+      const count = remaining.length;
+      const heading = make('h2', (cards.length-count) + ' of ' + cards.length + ' correct this round');
+      area.replaceChildren(heading, make('p', count ? 'You can try again. Only the questions you missed will appear.' : 'You corrected every mistake. Your original score stays the same.'));
+      action.textContent = count ? retryLabel(count) : 'Back to results';
+      action.onclick = () => {
+        if (!count) return dialog.close();
+        cards = remaining;
+        remaining = [];
+        ask(0);
+      };
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+    ask(0);
+  }
+  const retryLabel = count => 'Retry ' + count + ' missed question' + (count === 1 ? '' : 's');
+
   const score = one('.lx-result');
   if (score) {
     if (location.hash === '#free-quiz') {
@@ -49,6 +145,26 @@
       },{once:true});
     }
     const dots = one('#quizProgress');
+    const stage = one('#quizStage');
+    const syncOptions = () => {
+      all('.quiz-card.is-active .quiz-opt',stage).forEach(opt => {
+        const disabled = opt.hasAttribute('disabled');
+        opt.tabIndex = disabled ? -1 : 0;
+        opt.setAttribute('role','button');
+        opt.setAttribute('aria-disabled',String(disabled));
+        if (!disabled) opt.setAttribute('aria-pressed',String(opt.classList.contains('selected')));
+        else opt.removeAttribute('aria-pressed');
+      });
+    };
+    stage.addEventListener('keydown', event => {
+      if (!event.target.matches('.quiz-opt:not([disabled])') || ![' ', 'Enter'].includes(event.key)) return;
+      event.preventDefault();
+      if (!event.repeat) event.target.click();
+    });
+    one('#quizNextBtn').addEventListener('click', () => {
+      syncOptions();
+      one('.quiz-card.is-active .quiz-opt:not([disabled])', stage)?.focus({preventScroll:true});
+    });
 
     function celebrate() {
       if (still()) return;
@@ -81,6 +197,7 @@
     }
     let last = '';
     function report() {
+      syncOptions();
       const completed = all('.is-correct, .is-wrong', dots);
       const n = completed.length;
       const signature = completed.map(d => d.classList.contains('is-correct') ? '1' : '0').join('');
@@ -99,13 +216,18 @@
       const body = make('div', '');
       body.append(make('h3', 'Exam readiness check'), make('strong', right + ' of ' + n + ' correct'));
       body.append(make('p', missed.length
-        ? 'Review the missed questions below. Explain why the correct option fits before trying a new set.'
+        ? 'Try the questions you missed again, or read the explanations below. Practice leaves your original score unchanged.'
         : 'You got every answer right. Try a fresh set without notes and explain each choice.'));
       body.append(make('small', 'This score covers your preview only. It cannot predict an exam pass.'));
       const row = make('div', '', 'lx-summary');
       row.append(badge, body);
       score.replaceChildren(row);
       if (missed.length) {
+        if (window.HTMLDialogElement) {
+          const retry = make('button',retryLabel(missed.length),'lx-action lx-start-retry');
+          retry.onclick = () => practiceMissed(missed.map(dot => one('#qcard' + dot.dataset.slot)));
+          score.append(retry);
+        }
         const review = make('details', '');
         review.append(make('summary', 'Review missed questions (' + missed.length + ')'));
         missed.forEach(dot => {
@@ -226,25 +348,10 @@
       if (!correct.length || !correct.every(i => Number.isInteger(i) && options[i])) throw Error();
       const key = 'lx-daily-v1';
       const saved = get(key);
-      const group = make('fieldset', '');
-      group.append(make('legend', question));
-      const hint = make('p', correct.length === 1 ? 'Choose one answer' : 'Choose ' + correct.length + ' answers', 'lx-hint');
-      group.append(hint);
       const submit = make('button', 'Check answer', 'lx-action');
-      submit.disabled = true;
+      const {group, inputs, selected} = answerGroup(question, options.map(opt => opt[0]), correct.length, submit);
       const feedback = make('div', '', 'lx-feedback');
       feedback.setAttribute('aria-live', 'polite');
-      const selected = () => inputs.flatMap((o,i) => o.checked ? [i] : []);
-      const inputs = options.map((opt,i) => {
-        const label = make('label', '');
-        const input = document.createElement('input');
-        input.type = correct.length === 1 ? 'radio' : 'checkbox';
-        input.name = 'lx-answer';
-        input.onchange = () => { submit.disabled = selected().length !== correct.length; };
-        label.append(input, make('b', String.fromCharCode(65+i)), make('span', opt[0]));
-        group.append(label);
-        return input;
-      });
       function finish(picks, restored) {
         const right = picks.length === correct.length && picks.every(i => correct.includes(i));
         inputs.forEach((input,i) => {

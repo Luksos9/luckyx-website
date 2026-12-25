@@ -62,6 +62,29 @@
 .lx-result summary{cursor:pointer;font-weight:650}
 .lx-result h4{margin-top:16px}
 .lx-result .quiz-overall-content{display:block!important;max-height:none;opacity:1}
+.quiz-opt:focus-visible,.lx-retry header button:focus-visible{outline:2px solid var(--lx-accent);outline-offset:3px}
+.lx-result .lx-start-retry{margin-top:16px;width:auto}
+.lx-retry{margin:auto;width:min(640px,95vw);max-height:92dvh;overscroll-behavior:contain}
+.lx-retry::backdrop{background:#0b0c11bf}
+html:has(.lx-retry[open]){overflow:hidden}
+.lx-retry header button{background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--lx-line);border-radius:24px}
+.lx-retry progress{width:100%;height:6px;appearance:none;background:var(--lx-line);border:none;overflow:hidden;border-radius:4px;margin:12px 0 2px;accent-color:var(--lx-accent)}
+.lx-retry progress::-webkit-progress-bar{background:transparent}
+.lx-retry progress::-webkit-progress-value{background:var(--lx-accent)}
+.lx-retry h2{margin:18px 0 8px}
+.lx-retry p{line-height:1.55}
+.lx-retry .lx-feedback{padding:14px;background:var(--lx-base);border-radius:12px;scroll-margin-top:16px}
+.lx-retry .lx-feedback p{display:flex;align-items:flex-start;gap:10px;font-size:14px;margin-bottom:0}
+.lx-retry .lx-feedback b{flex:none;width:24px;line-height:24px;text-align:center;border-radius:6px;color:white}
+.lx-retry .lx-feedback[tabindex]:focus,.lx-retry h2[tabindex]:focus{outline:none}
+.lx-retry label.lx-good:has(input){background:#28aa7020;border-color:#339863}
+.lx-retry label.lx-bad:has(input){background:#e53e3114;border-color:#d94a40}
+.lx-retry label.lx-good:has(input) b,.lx-retry b.lx-good{background:#167747;color:white}
+.lx-retry label.lx-bad:has(input) b,.lx-retry b.lx-bad{background:#b3312e;color:white}
+.lx-retry .lx-action{margin-top:14px}
+.lx-retry label:has(input:disabled){cursor:default}
+.lx-retry label:has(input:disabled:not(:checked)):not(.lx-good){border-color:var(--lx-line);background:transparent}
+.lx-retry .lx-action:focus-visible,.lx-start-retry:focus-visible{outline-color:var(--lx-accent)}
 .lx-hub{background:var(--lx-base);font:16px/1.6 'DM Sans',system-ui,sans-serif;margin:0}
 .lx-hub *{box-sizing:border-box}
 .lx-hub main{width:min(1180px,90%);margin:32px auto 110px}
