@@ -112,32 +112,71 @@
   const picker = document.getElementById('exam-picker');
   const input = picker.querySelector('input');
   const list = picker.querySelector('.picker-list');
-  const normal = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
   const labels = new Map(JSON.parse(document.getElementById('lx-exams').textContent));
+  const words = text => text.toLowerCase().replace(/\b(servicenow|certified|implementation specialist)\b/g, ' ')
+    .replace(/\bmgmt\b/g, 'management').match(/[a-z0-9]+/g) || [];
+  const exams = Array.from(labels, ([slug, code]) => {
+    const course = courses.find(c => c.slug === slug);
+    const codes = [code, course.code, slug].map(name => words(name).join(''));
+    const terms = words([code, course.code, course.title, course.desc, slug, tracks[course.track]].join(' '));
+    return { course, codes, terms };
+  });
+  function search(query) {
+    const tokens = words(query);
+    const exact = exams.find(e => e.codes.includes(tokens.join('')));
+    if (exact) return [exact.course];
+    return exams.filter(e => tokens.every(t => e.terms.some(word => word.startsWith(t))))
+      .map(e => e.course);
+  }
+  catalogSearch.parentElement.hidden = false;
+  catalogSearch.addEventListener('input', () => {
+    const query = catalogSearch.value.trim();
+    selectTrack(currentTrack, query ? search(query) : null);
+  });
+  catalogSearch.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) grid.querySelector('.card-free-quiz')?.focus();
+  });
+
+  function progress(slug) {
+    try {
+      const saved = JSON.parse(localStorage.getItem('luckyx-answers:' + slug));
+      let n = 0;
+      while (n < 5 && saved?.[n]?.selected?.length && typeof saved[n].isCorrect === 'boolean') n++;
+      return n < 5 ? n : 0;
+    } catch { return 0; }
+  }
   function filter() {
-    const term = normal(input.value);
-    let count = 0;
+    const matches = new Set(search(input.value).map(c => c.slug));
     for (const row of list.children) {
-      row.hidden = !row.dataset.search.includes(term);
-      if (!row.hidden) count++;
+      row.hidden = !matches.has(row.dataset.slug);
     }
-    picker.querySelector('.picker-empty').hidden = count > 0;
+    picker.querySelector('[role="status"]').textContent = matches.size + (matches.size === 1 ? ' exam' : ' exams');
+    picker.querySelector('.picker-empty').hidden = matches.size > 0;
     list.scrollTop = 0;
   }
   function populate() {
+    list.replaceChildren();
+    const started = document.createDocumentFragment();
     for (const [slug, code] of labels) {
       const course = courses.find(c => c.slug === slug);
       const row = document.createElement('div');
-      row.dataset.search = normal([code,course.title,slug,course.desc,course.code].join(' '));
+      row.dataset.slug = slug;
+      const answered = progress(slug);
       const info = document.createElement('strong');
       info.textContent = course.title;
       const note = document.createElement('small');
       note.textContent = code + ' · ' + course.q + ' questions';
       info.append(note);
+      if (answered) {
+        const resume = document.createElement('small');
+        resume.className = 'picker-resume';
+        resume.textContent = answered + ' of 5 answered on this device';
+        info.append(resume);
+      }
       const trial = document.createElement('a');
-      trial.textContent = 'Try 5 free';
+      trial.textContent = answered ? 'Continue' : 'Try 5 free';
       trial.href = '/courses/' + slug + '.html#free-quiz';
-      trial.setAttribute('aria-label','Try 5 free ' + code + ' questions');
+      trial.setAttribute('aria-label',answered ? 'Continue ' + code + ' practice' : 'Try 5 free ' + code + ' questions');
       trial.dataset.trackPlacement = 'exam-picker';
       const price = document.createElement('a');
       price.textContent = 'Udemy ↗';
@@ -147,15 +186,17 @@
       price.dataset.trackPlacement = 'exam-picker';
       price.setAttribute('aria-label','See ' + code + ' price on Udemy');
       row.append(info,trial,price);
-      list.append(row);
+      (answered ? started : list).append(row);
     }
+    list.prepend(started);
   }
   for (const trigger of document.querySelectorAll('[data-picker]')) {
     trigger.addEventListener('click', event => {
       if (!picker.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (!list.childElementCount) populate();
+      populate();
       event.preventDefault();
       input.value = '';
+      input.autofocus = !matchMedia('(pointer: coarse)').matches;
       picker.showModal();
       filter();
       window.gtag?.('event','exam_picker_open',{placement:trigger.closest('.hero')?'hero':'footer'});
@@ -167,7 +208,20 @@
       event.preventDefault();
       picker.close();
     }
-    if (event.key === 'Enter') list.querySelector('div:not([hidden]) a')?.click();
+    if (event.isComposing || !['Enter','ArrowDown','ArrowUp'].includes(event.key)) return;
+    event.preventDefault();
+    const links = list.querySelectorAll(':scope > div:not([hidden]) a:first-of-type');
+    if (event.key === 'Enter' && links.length === 1) links[0].click();
+    else links[event.key === 'ArrowUp' ? links.length - 1 : 0]?.focus();
+  });
+  list.addEventListener('keydown', event => {
+    if (!['ArrowDown','ArrowUp'].includes(event.key)) return;
+    const column = event.target.matches('a:last-of-type') ? 'last' : 'first';
+    const links = [...list.querySelectorAll(':scope > div:not([hidden]) a:' + column + '-of-type')];
+    const index = links.indexOf(event.target);
+    if (index < 0) return;
+    event.preventDefault();
+    (links[index + (event.key === 'ArrowUp' ? -1 : 1)] || input).focus();
   });
   picker.querySelector('button').onclick = () => picker.close();
   picker.addEventListener('click', e => {

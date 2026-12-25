@@ -5,7 +5,7 @@
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" href="/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/home.css?v=20261222c" as="style">
+<link rel="preload" href="/home.css?v=20261225a" as="style">
 <link rel="preload" href="/study.css?v=20261222c" as="style">
 <link rel="preload" href="/luckyx-prism.svg" as="image">
 <title>ServiceNow Practice Tests | Free CSA, CAD &amp; CIS Questions</title>
@@ -2041,8 +2041,8 @@ h3.card-title,
 </style>
 <script defer src="/analytics.js"></script>
 <link rel="stylesheet" href="/study.css?v=20261222c">
-<link rel="stylesheet" href="/home.css?v=20261222c">
-<script defer src="/home.js?v=20261222c"></script>
+<link rel="stylesheet" href="/home.css?v=20261225a">
+<script defer src="/home.js?v=20261225a"></script>
 <script defer src="/study.js?v=20261222c"></script>
 </head>
 <body class="lx-shell">
@@ -2270,9 +2270,10 @@ h3.card-title,
 <dialog id="exam-picker" aria-labelledby="picker-heading">
   <header><h2 id="picker-heading">Choose your exam</h2><button type="button" aria-label="Close">&times;</button></header>
   <p>Try 5 questions free or check the full test price on Udemy.</p>
-  <input type="search" aria-label="Search exams" placeholder="Search CSA, developer, CMDB..." autofocus>
-  <div class="picker-list"></div>
-  <p class="picker-empty" hidden>No matches. Try an exam code or <a href="/quiz.html">take the 2-minute quiz</a>.</p>
+  <input type="search" aria-label="Search exams" aria-controls="picker-results" placeholder="Search CSA, developer, CMDB..." autocomplete="off" spellcheck="false">
+  <div class="picker-meta"><span role="status"></span><a href="/quiz.html">Help me choose &rarr;</a></div>
+  <div class="picker-list" id="picker-results"></div>
+  <p class="picker-empty" hidden>Try another exam name, code or topic.</p>
 </dialog>
 <div class="practice-title reveal">
   <div class="sec-label">02 / Your turn</div>
@@ -2431,7 +2432,13 @@ h3.card-title,
     <h2 class="sec-title">Which exam are you taking?</h2>
   </div>
 
-  <div class="filter-row reveal" id="filters"></div>
+  <div class="exam-search" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="catalog-search" type="search" placeholder="Exam, code or topic" aria-label="Search all practice tests" aria-controls="grid" autocomplete="off" spellcheck="false">
+    <span role="status"></span>
+  </div>
+  <div class="filter-row reveal" id="filters" role="group" aria-label="Filter practice tests"></div>
+  <p class="catalog-empty" hidden>Try a different search or <a href="/quiz.html">find an exam with the 2-minute quiz</a>.</p>
   <div class="course-grid" id="grid">
     <!-- Static course links for SEO (visible without JS, replaced by JS-rendered cards) -->
     <noscript>
@@ -2751,30 +2758,31 @@ const tracks = {
   risk: "Risk & Compliance"
 };
 
-/* Render filter buttons with toggle behavior */
+/* Use one selection for the track buttons and text search. */
 const filterRow = document.getElementById('filters');
+const catalogSearch = document.getElementById('catalog-search');
+let currentTrack = 'featured';
+function selectTrack(key, matches) {
+  if (!matches) {
+    currentTrack = key;
+    catalogSearch.value = '';
+  }
+  for (const button of filterRow.children) {
+    const active = !matches && button.dataset.track === key;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  }
+  renderGrid(key === 'all' ? null : key, matches);
+}
 Object.entries(tracks).forEach(([key, label]) => {
   const btn = document.createElement('button');
   btn.className = 'filter-btn' + (key === 'featured' ? ' active' : '');
+  btn.setAttribute('aria-pressed', String(key === 'featured'));
+  btn.setAttribute('aria-controls', 'grid');
   btn.textContent = label;
   btn.dataset.track = key;
   btn.addEventListener('click', () => {
-    if (key === 'all' || key === 'featured') {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderGrid(key === 'all' ? null : key);
-    } else if (btn.classList.contains('active')) {
-      /* Unclick: deactivate this filter, show all */
-      btn.classList.remove('active');
-      const allBtn = filterRow.querySelector('[data-track="all"]');
-      if (allBtn) allBtn.classList.add('active');
-      renderGrid(null);
-    } else {
-      /* Click: activate this filter */
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderGrid(key);
-    }
+    selectTrack(key !== 'featured' && btn.classList.contains('active') ? 'all' : key);
   });
   filterRow.appendChild(btn);
 });
@@ -2810,16 +2818,19 @@ function stars(r) {
   return s;
 }
 
-function renderGrid(trackFilter) {
+function renderGrid(trackFilter, matches) {
+  imgObs?.disconnect();
   grid.innerHTML = '';
   const featured = ['DF','CSA','CAD'];
   const selected = trackFilter === 'featured';
-  expand.hidden = !!trackFilter && !selected;
+  expand.hidden = !!matches || (!!trackFilter && !selected);
   expand.setAttribute('aria-expanded', String(!selected));
   expand.textContent = selected ? 'Show all ' + courses.length + ' exams' : 'Show featured exams';
   const picks = courses.filter(c => featured.includes(c.code));
-  const filtered = selected ? picks : trackFilter ? courses.filter(c => c.track === trackFilter)
-    : picks.concat(courses.filter(c => !featured.includes(c.code)));
+  const filtered = matches || (selected ? picks : trackFilter ? courses.filter(c => c.track === trackFilter)
+    : picks.concat(courses.filter(c => !featured.includes(c.code))));
+  catalogSearch.nextElementSibling.textContent = filtered.length + (filtered.length === 1 ? ' exam' : ' exams');
+  document.querySelector('.catalog-empty').hidden = filtered.length !== 0;
 
   filtered.forEach(c => {
 
@@ -2880,7 +2891,7 @@ const gridObserver = new IntersectionObserver(entries => {
 }, {rootMargin:'700px'});
 function ensureGrid() {
   gridObserver.disconnect();
-  if (!grid.querySelector('.course-card')) renderGrid('featured');
+  if (!catalogSearch.value.trim() && !grid.querySelector('.course-card')) renderGrid(currentTrack === 'all' ? null : currentTrack);
 }
 if (location.hash && !['#hero','#daily'].includes(location.hash)) ensureGrid();
 else gridObserver.observe(document.getElementById('courses'));
