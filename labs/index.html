@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky X Labs | ServiceNow practice</title>
+<meta name="description" content="Try three free ServiceNow exercises. Trace a flow, review a script and fix a delivery lookup using fictional records.">
+<link rel="icon" href="/luckyx-icon.svg">
+<style>
+@font-face{font-family:Outfit;src:url(/outfit-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f7f5ef;--muted:#b3b3bc;--hot:#ff914d;--line:#39393f;--mint:#88e0b6}
+body{margin:0;background:#101012;color:var(--ink);font:17px/1.45 Outfit,Arial,sans-serif}
+main,header,footer{width:min(1120px,92%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+footer{margin-top:42px;padding:22px 0 42px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--hot)}
+.logo{font-size:24px;letter-spacing:-1px;font-weight:800;text-decoration:none}
+.logo span,small{color:var(--hot)}
+small,.tag,th{font:600 12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
+.tag{color:var(--muted)}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.05em;line-height:1.04;margin:14px 0}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.025em;margin:10px 0 18px}
+p{color:var(--muted);max-width:65ch}
+button{color:inherit;background:transparent;border:1px solid var(--line);border-radius:11px;cursor:pointer;font:inherit;text-align:left;padding:13px 15px}
+button:hover{border-color:var(--hot);background:#262326}
+:focus-visible{outline:3px solid #ffc08e;outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 30px}
+nav button{display:flex;align-items:center;gap:10px;font-weight:550}
+nav button[aria-current]{background:#35251e;border-color:var(--hot)}
+nav i{font:600 14px monospace;color:var(--hot)}
+nav b{margin-left:auto;color:var(--mint);font-size:13px}
+.grid{display:grid;grid-template-columns:1.07fr 1fr;gap:clamp(22px,4vw,48px);margin-top:26px;align-items:start}
+section{min-width:0}
+.sheet{background:#1b1b20;border:1px solid var(--line);border-radius:18px;padding:clamp(15px,2.4vw,28px)}
+.sheet .row{margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:12px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted)}td:last-child,th:last-child{text-align:right}
+pre{font:14px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#ffbe8b;background:#101012;border-radius:10px;padding:15px;margin:20px 0 12px}
+.sheet p{font-size:15px}
+#choices{display:grid;gap:9px}
+#choices button{display:flex;gap:14px;align-items:baseline}
+#choices button[aria-pressed=true]{border-color:var(--hot);background:#35251e}
+#choices button[aria-pressed=true].good{border-color:var(--mint);background:#192d25}
+#choices span{font:600 14px monospace;color:var(--muted)}
+#feedback{margin-top:18px}#feedback strong{color:var(--hot)}#feedback .good{color:var(--mint)}
+#feedback p{font-size:16px;margin-top:5px}
+#next{background:var(--hot);color:#191210;font-weight:650;margin-top:18px}
+#next:hover{background:#ffb077}
+#summary{padding:30px 0}#summary li{margin:10px 0}#summary a{color:var(--hot)}
+#restart{font-size:14px;padding:8px 12px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}nav{gap:6px;margin:18px 0 22px}nav button{display:block;font-size:14px;padding:9px}nav i{display:block;margin-bottom:4px}nav b{display:block}td,th{font-size:13px}th{font-size:10px}pre{font-size:13px}body{font-size:16px}.logo{font-size:21px}header{font-size:14px}footer{margin-top:22px}}
+</style>
+<!-- lx:consent -->
+<script>
+  /* Consent Mode v2: analytics stays off until the visitor accepts the notice (consent.js). */
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+  try { if (localStorage.getItem('luckyx-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+</script>
+<script defer src="/consent.js?v=2"></script>
+<!-- /lx:consent -->
+<script>
+if (location.hostname === 'luckyx.dev') {
+  gtag('js', new Date());
+  gtag('config', 'G-BLYHHC76GG');
+}
+</script>
+</head>
+<body>
+<header><a class="logo" href="/">Lucky <span>X</span> Labs</a><a href="/blog/">Study guides ↗</a></header>
+<main>
+<nav id="labs" aria-label="Choose a lab"></nav>
+<div class="row"><small id="meta"></small><span class="tag" id="progress"></span></div>
+<h1 tabindex="-1" id="headline"></h1>
+<p id="intro"></p>
+<div class="grid" id="work">
+<section class="sheet" aria-label="Case evidence">
+<div class="row"><small id="ref"></small><span class="tag">Simulation</span></div>
+<table aria-label="Test records"><thead id="columns"></thead><tbody id="rows"></tbody></table>
+<pre id="code"></pre>
+<p id="rule"></p>
+</section>
+<section aria-labelledby="question">
+<small id="step"></small>
+<h2 id="question"></h2>
+<div id="choices"></div>
+<div role="status" id="feedback"></div>
+<button id="next" hidden></button>
+</section>
+</div>
+<section id="summary" hidden>
+<ol id="lessons"></ol>
+<a href="https://lukaszszumilas.com/build-agent/?utm_source=luckyx&amp;utm_medium=lab&amp;utm_campaign=flow_review#lab">Try another case in the Build Agent workshop →</a>
+</section>
+</main>
+<footer><span>Independent ServiceNow practice · Fictional data · Progress stays in this browser</span><button id="restart">Reset progress</button><a href="/privacy.html">Privacy</a></footer>
+<script>
+const labs = [
+{
+ name:'Fix the flow', slug:'warehouse', topic:'Flow Designer', ref:'RITM0042', title:'The warehouse finished. Why did the request fail?',
+ intro:'Build Agent created a flow for a return kit. It passed with one task. Then a colleague added a follow-up.',
+ cols:['Task','Created','Result'], rule:'Only the warehouse task decides the request status.',
+ lesson:'Wait for and read the same task ID. Test two tasks with opposite outcomes.',
+ steps:[
+ {rows:[['T41 · Warehouse','09:00','Complete'],['T42 · Follow-up','09:15','Incomplete']],code:'Wait for T41 to close\nRead newest task on RITM0042\nCopy its result to the request',q:'What will this flow actually do?',options:[
+ ['Close Complete','That is the intended result. The wait uses T41, but the next step reads the newer task.'],
+ ['Close Incomplete','T42 wins the lookup. The flow waited for T41, then read the result from a different record.',true],
+ ['Wait for another update','Both tasks have closed. The issue is which result the flow reads.']]},
+ {rows:[['T41 · Warehouse','09:00','Incomplete'],['T42 · Follow-up','09:15','Complete']],code:'Second run · outcomes reversed\nExpected: Closed Incomplete',q:'Which change passes both runs?',options:[
+ ['Always close Complete','The first run passes. This run hides the warehouse failure.'],
+ ['Read the newest closed task','That still picks T42. The request incorrectly closes Complete.'],
+ ['Keep the warehouse ID and read it after the wait','T41 now gives Closed Incomplete. In the first run the same rule gives Closed Complete.',true]]}
+ ]},
+{
+ name:'Review AI code', slug:'loop', topic:'Server-side scripting', ref:'INC · export',title:'Three incidents. One number repeated.',
+ intro:'An AI-generated export should keep each incident number as plain text. The log inside the loop looks right. The saved list repeats the last value.',
+ cols:['Row','Number','Export'],rule:'Simplified script. The query has already run. Store the number as it was on each iteration.',
+ lesson:'Copy each field value while the cursor is on that row. Check the finished array.',
+ steps:[
+ {rows:[['01','INC101','INC103'],['02','INC102','INC103'],['03','INC103','INC103']],code:'var ids = [];\nwhile (gr.next()) {\n  ids.push(gr.number);\n}',q:'What would you change first?',options:[
+ ['Use gr.getValue("number") inside the loop','The list now stores a string for each row instead of a field object tied to the moving record.',true],
+ ['Sort the query by number','Sorting can change the last value. The list still holds field objects.'],
+ ['Remove duplicates after the loop','You get a shorter list and lose the other incident numbers.']]},
+ {rows:[['01','INC105','?'],['02','INC101','?'],['03','INC103','?']],code:'while (gr.next()) {\n  ids.push(gr.getValue("number"));\n}',q:'Which check would catch the original bug?',options:[
+ ['Assert that the list has three entries','Three copies of INC103 also pass that check.'],
+ ['Compare the final list with INC105, INC101, INC103 in that order','This checks every value after the cursor has moved. The original list fails even though its length is correct.',true],
+ ['Log the number inside the loop','The current value can look right on every pass even if the final list is wrong.']]}
+ ]},
+{
+ name:'Debug a request',slug:'lookup',topic:'Catalog automation',ref:'REQ · delivery',title:'The right laptop went to the wrong Alex.',
+ intro:'A laptop request includes a unique employee ID. A suggested lookup uses the first matching display name instead.',
+ cols:['Employee','Name','Office'],rule:'Use the requested employee ID. If there is no unique match, stop and send the request for review.',
+ lesson:'Use a stable identifier and handle zero or multiple matches explicitly.',
+ steps:[
+ {rows:[['E14','Alex Lee','London'],['E37','Alex Lee','Kraków']],code:'Requested for: E37\nName: Alex Lee\nSelected: first name match → E14',q:'Which rule works if the rows change order?',options:[
+ ['Choose the last Alex Lee','It works today. Reverse the rows and the laptop goes to London.'],
+ ['Choose the requester’s office','A manager in London can order a laptop for someone in Kraków.'],
+ ['Require exactly one match for E37','The laptop goes to Kraków. The order of the rows no longer matters.',true]]},
+ {rows:[['E14','Alex Lee','London'],['E38','Alex Lee','Paris']],code:'Requested for: E37\nMatches for E37: 0',q:'A new import removed E37. What happens now?',options:[
+ ['Hold delivery and flag the missing ID','No shipment leaves. A person can verify the employee record before retrying.',true],
+ ['Use the first Alex Lee as a fallback','E14 receives a laptop meant for E37. The original failure is back.'],
+ ['Mark the request complete','The employee receives nothing and the team loses sight of the unresolved request.']]}
+ ]}];
+const el=id=>document.getElementById(id);
+const key='luckyx-labs-v1';
+const started=new Set();
+function measure(event){
+ try{
+  if(location.hostname==='luckyx.dev' && localStorage.getItem('luckyx-consent')==='granted'){
+   gtag('event',event,{lab_id:labs[current].slug});
+  }
+ }catch{}
+}
+let progress=[0,0,0], current=0, step=0;
+try {
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(Array.isArray(saved)&&saved.length===labs.length&&saved.every(x=>[0,1,2].includes(x))) progress=saved;
+} catch {}
+function save(){try{localStorage.setItem(key,JSON.stringify(progress))}catch{}}
+function row(values,tag){
+ const tr=document.createElement('tr');
+ for(const v of values){const cell=document.createElement(tag);cell.textContent=v;tr.append(cell)}
+ return tr;
+}
+function menu(){
+ el('progress').textContent=progress.filter(n=>n===2).length+' / 3 labs complete';
+ el('labs').replaceChildren(...labs.map((lab,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML='<i>0'+(i+1)+'</i>'+lab.name+'<b>'+(progress[i]===2?'Done':progress[i]?'1/2':'')+'</b>';
+  if(current===i)b.setAttribute('aria-current','step');
+  b.onclick=()=>{location.hash=lab.slug;openLab(i,true)};
+  return b;
+ }));
+}
+function openLab(i,focus){
+ current=i;step=progress[i]===1?1:0;
+ el('work').hidden=false;el('work').style.display='';
+ el('summary').hidden=true;
+ const lab=labs[i];
+ el('headline').textContent=lab.title;el('intro').textContent=lab.intro;
+ el('meta').textContent=lab.topic+' · 2–3 min';el('ref').textContent=lab.ref;
+ el('columns').replaceChildren(row(lab.cols,'th'));el('rule').textContent=lab.rule;
+ menu();render();
+ if(focus)el('headline').focus();
+}
+function render(){
+ const s=labs[current].steps[step];
+ el('step').textContent='Decision '+(step+1)+' of 2';
+ el('question').textContent=s.q;el('code').textContent=s.code;
+ el('rows').replaceChildren(...s.rows.map(r=>row(r,'td')));
+ el('feedback').replaceChildren();el('next').hidden=true;
+ el('choices').replaceChildren(...s.options.map(([label,why,ok],i)=>{
+  const b=document.createElement('button');
+  b.innerHTML='<span>'+String.fromCharCode(65+i)+'</span>'+label;
+  b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+   if(!started.has(current)){started.add(current);measure('lab_start')}
+   for(const option of el('choices').children)option.setAttribute('aria-pressed','false');
+   b.setAttribute('aria-pressed','true');b.classList.toggle('good',!!ok);
+   el('feedback').innerHTML='<strong class="'+(ok?'good':'')+'">'+(ok?'Correct':'Try again')+'</strong><p>'+why+'</p>';
+   el('next').hidden=!ok;
+   if(ok){
+    if(step===1 && progress[current]<2)measure('lab_complete');
+    progress[current]=Math.max(progress[current],step+1);save();menu();
+    el('next').textContent=!step?'Run the second test →':progress.every(x=>x===2)?'See your review notes →':'Next lab →';
+   }
+  };
+  return b;
+ }));
+}
+el('next').onclick=()=>{
+ if(!step){step=1;render();el('headline').focus();return}
+ const next=progress.findIndex(x=>x<2);
+ if(next>=0){location.hash=labs[next].slug;openLab(next,true);return}
+ current=-1;menu();el('work').style.display='none';el('summary').hidden=false;
+ el('meta').textContent='Review notes';el('headline').textContent='Three checks for your next review.';
+ el('intro').textContent='Try any lab again from the menu above.';
+ el('lessons').replaceChildren(...labs.map(l=>{const li=document.createElement('li');li.textContent=l.lesson;return li}));
+ el('headline').focus();
+};
+el('restart').onclick=()=>{if(confirm('Clear your progress on these three labs?')){progress=[0,0,0];save();location.hash=labs[0].slug;openLab(0,true)}};
+function route(){
+ const i=labs.findIndex(l=>'#'+l.slug===location.hash);
+ openLab(i>=0?i:0,false);
+}
+window.addEventListener('hashchange',()=>{if(labs[current]&&location.hash==='#'+labs[current].slug)return;route()});
+route();
+</script>
+</body>
+</html>
