@@ -516,6 +516,19 @@ console.log(readOffice(ga));</code></pre>
         <p>ServiceNow is moving from legacy workflows to Flow Designer. The Zurich exam still tests both. Know the structural differences: Flow Designer uses actions and subflows, while legacy workflows use activities. Flow Designer supports IntegrationHub actions. The exam asks about triggers, conditions, and when Flow Designer is the right choice versus a business rule.</p>
 
 
+        <section class="lx-check" id="task-reference" aria-labelledby="task-question">
+          <span>Flow Designer &nbsp; / &nbsp; Practice scenario</span>
+          <h3 id="task-question">Which task decides the result?</h3>
+          <p>A flow creates a warehouse task and waits for it to close. Someone adds a follow-up task to the same request. The warehouse finishes successfully. The follow-up closes incomplete.</p>
+          <p>Only the warehouse result matters. Would you read the newest task, the last task to close, or the task created by the flow?</p>
+          <details>
+            <summary>Check your answer</summary>
+            <p>Keep the warehouse task ID and use it for both the wait and the result check. Both tasks share the same parent. Sorting them by time can pick the wrong one.</p>
+            <p>Reverse the two outcomes. The request should now close incomplete, even if the follow-up succeeded.</p>
+            <a class="lx-next" href="https://lukaszszumilas.com/build-agent/#outcome">Try both outcomes in the interactive demo &rarr;</a>
+          </details>
+        </section>
+
         <h2 id="common-mistakes">5 mistakes that fail developers</h2>
 
         <p>Treating CAD like a harder version of CSA. The exams test different skills. CSA is about configuring the platform. CAD is about building on it. Studying CSA material harder will not prepare you for CAD scripting questions. You need to write code in your PDI, not just read documentation.</p>
