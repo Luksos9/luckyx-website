@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" href="/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>How to Pass CIS-ITSM in 2026: Study Guide & Domain Weights | Lucky X Study Guides</title>
-<meta name="description" content="The complete CIS-ITSM study guide: domain weights, a 5-week study plan, common mistakes, and free practice questions. CIS-DF is now a mandatory.">
+<meta name="description" content="Study for CIS-ITSM with a five-week plan, exam weights and a worked example of when to close a requested item after a catalog task ends.">
 <meta name="keywords" content="CIS-ITSM study guide, CIS-ITSM exam prep, ServiceNow IT Service Management certification 2026, CIS-ITSM practice test, how to pass CIS-ITSM">
 <meta name="author" content="Lucky X">
 <meta name="robots" content="index, follow">
@@ -14,7 +14,7 @@
 <!-- Open Graph -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Pass CIS-ITSM in 2026: Study Guide & Domain Weights">
-<meta property="og:description" content="The complete CIS-ITSM study guide: domain weights, a 5-week study plan, common mistakes, and free practice questions. CIS-DF is now a mandatory prerequisite.">
+<meta property="og:description" content="Study for CIS-ITSM with a five-week plan, exam weights and a worked example of when to close a requested item after a catalog task ends.">
 <meta property="og:url" content="https://luckyx.dev/blog/how-to-pass-cis-itsm-2026.html">
 <meta property="og:site_name" content="Lucky X">
 <meta property="og:image" content="https://luckyx.dev/og-image.png">
@@ -25,7 +25,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Pass CIS-ITSM in 2026: Study Guide & Domain Weights">
-<meta name="twitter:description" content="The complete CIS-ITSM study guide: domain weights, a 5-week study plan, common mistakes, and free practice questions.">
+<meta name="twitter:description" content="Study for CIS-ITSM with a five-week plan, exam weights and a worked example of when to close a requested item after a catalog task ends.">
 <meta name="twitter:image" content="https://luckyx.dev/og-image.png">
 <meta name="twitter:creator" content="@luckyxdev">
 
@@ -40,7 +40,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "How to Pass CIS-ITSM in 2026: Study Guide & Domain Weights",
-  "description": "The complete CIS-ITSM study guide: domain weights, a 5-week study plan, common mistakes, and free practice questions. CIS-DF is now a mandatory prerequisite.",
+  "description": "Study for CIS-ITSM with a five-week plan, exam weights and a worked example of when to close a requested item after a catalog task ends.",
   "image": "https://luckyx.dev/og-image.png",
   "datePublished": "2026-03-17",
   "dateModified": "2026-12-18",
@@ -344,7 +344,7 @@ a:hover { text-decoration: underline; }
 
         <p>CIS-DF covers CMDB, CSDM, data governance, and the identification and reconciliation engine. It is a different exam from ITSM, but the CMDB knowledge it tests is directly relevant. Every incident, problem, change, and request record in ServiceNow connects to configuration items in the CMDB. Understanding how that data layer works makes you a better ITSM practitioner, not just a certified one.</p>
 
-        <p>For a full breakdown of the CIS-DF exam, read the <a href="/blog/how-to-pass-cis-df-2026.html">CIS-DF study guide</a>. The <a href="/courses/cis-data-foundations.html">CIS-DF practice test</a> has 470 questions covering all five DF domains.</p>
+        <p>For a full breakdown of the CIS-DF exam, read the <a href="/blog/how-to-pass-cis-df-2026.html">CIS-DF study guide</a>. The <a href="/courses/cis-data-foundations.html">CIS-DF practice test</a> has 491 questions covering all five DF domains.</p>
 
         <p>The seven certifications that now require CIS-DF are: ITSM, Discovery, HAM, SAM, Service Mapping, SIR, and VR. If you already hold any of these, you must pass CIS-DF by December 31, 2026 or your existing certification expires.</p>
 
@@ -481,6 +481,23 @@ a:hover { text-decoration: underline; }
           <a href="https://www.udemy.com/course/pass-your-servicenow-cis-itsm-exam/?referralCode=3D0B3C1C48CE64275156" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 220-question practice test</a>
         </div>
 
+
+        <h2 id="catalog-task">Should I close the RITM when a catalog task closes?</h2>
+
+        <p><strong>Only if the item’s required work is done.</strong> A catalog task tracks one piece of work. The requested item (RITM) tracks what the user asked for. A task can stop being active even when the work failed.</p>
+
+        <p>Suppose a new starter needs a building pass. Security prints the badge. Facilities activates it. Both tasks are required. The badge is on the desk, but it still won’t open the door.</p>
+
+        <ul>
+          <li><strong>Printing complete, activation open.</strong> Keep the item open.</li>
+          <li><strong>Printing complete, activation unsuccessful.</strong> No active tasks may remain. Follow the failure path, because the pass still does not work.</li>
+          <li><strong>Both tasks complete.</strong> If these are the only requirements, the item can close successfully.</li>
+        </ul>
+
+        <p>In Workflow Studio, the Wait option on <a href="https://www.servicenow.com/docs/r/build-workflows/workflow-studio/create-catalog-task-flow-designer.html">Create Catalog Task</a> pauses the flow until that task is inactive. It does not check the other task.</p>
+        <p>For this example, after both tasks have been created, use <a href="https://www.servicenow.com/docs/r/build-workflows/workflow-studio/lookup-records-flow-designer.html">Look Up Records</a> on Catalog Task with Requested item set to the current RITM and Active set to true. A count of zero means no matching tasks are active. Check that both expected tasks exist and succeeded before using <a href="https://www.servicenow.com/docs/r/build-workflows/workflow-studio/update-record-flow-designer.html">Update Record</a> on the requested item. The parent request may contain other items.</p>
+
+        <p><a href="/courses/cis-itsm.html#free-quiz">Try the free CIS-ITSM quiz &rarr;</a></p>
 
         <h2 id="common-mistakes">5 mistakes that fail people</h2>
 

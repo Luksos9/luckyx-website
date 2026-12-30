@@ -8,7 +8,7 @@
 - Add #free-quiz to any course URL for 5 questions without registration. Email is required for questions 6 to 15.
 - [Course comparison](https://luckyx.dev/compare.html) and [author](https://luckyx.dev/about.html)
 - 18 ServiceNow certification practice test courses
-- 4,865 practice questions with sourced explanations
+- 4,886 practice questions with sourced explanations
 - 30,000+ enrollments
 - 4.6 average rating across all courses
 - Author: Lukasz Szumilas — passed all 18 ServiceNow certification exams on the first attempt
@@ -20,7 +20,7 @@
 
 ## Courses
 
-- [CIS Data Foundations / CSDM](https://luckyx.dev/courses/cis-data-foundations.html): 470 questions — CMDB health, CSDM, prerequisite for 7 other certs
+- [CIS Data Foundations / CSDM](https://luckyx.dev/courses/cis-data-foundations.html): 491 questions — CMDB health, CSDM, prerequisite for 7 other certs
 - [CSA System Administrator](https://luckyx.dev/courses/csa.html): 392 questions — broadest ServiceNow exam
 - [CAD Certified Application Developer](https://luckyx.dev/courses/cad.html): 320 questions — scripting, Flow Designer, scoping
 - [CIS-ITSM IT Service Management](https://luckyx.dev/courses/cis-itsm.html): 220 questions — incident, problem, change, request
@@ -54,7 +54,7 @@
 - [How to Pass CAD 2026](https://luckyx.dev/blog/how-to-pass-cad-2026.html) - Business Rule timing and a GlideAjax callback example for undefined results.
 - [How to test data refresh rules in ServiceNow CMDB](https://luckyx.dev/blog/servicenow-cmdb-data-refresh-rules.html) - Can a lower-priority source update a CI? Test static reconciliation with two sources, one RAM field and a 10-minute data refresh rule.
 - [How to Pass CIS-DF 2026](https://luckyx.dev/blog/how-to-pass-cis-df-2026.html)
-- [How to Pass CIS-ITSM 2026](https://luckyx.dev/blog/how-to-pass-cis-itsm-2026.html)
+- [How to Pass CIS-ITSM 2026](https://luckyx.dev/blog/how-to-pass-cis-itsm-2026.html) - When a catalog task closes, check the remaining work before closing the requested item.
 - [How to Study for ServiceNow Exams](https://luckyx.dev/blog/how-to-study-for-servicenow-exams.html)
 - [Exam Dumps vs Practice Tests](https://luckyx.dev/blog/exam-dumps-vs-practice-tests.html)
 - [Pearson VUE ServiceNow Exam Guide](https://luckyx.dev/blog/pearson-vue-servicenow-exam-guide.html)

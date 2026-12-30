@@ -85,7 +85,7 @@ def sentence_prefix(text, limit=200):
 
 META_OVERRIDES = {
     'cis-data-foundations': 'Pass CIS-DF before registering for any of the seven affected CIS exams. '
-                            '470 practice questions cover CMDB health, CSDM, and data quality.',
+                            '491 practice questions cover CMDB health, CSDM, and data quality.',
 }
 
 
