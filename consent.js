@@ -15,12 +15,18 @@
     try { return localStorage.getItem(KEY); } catch (error) { return null; }
   }
 
-  function save(value) {
-    try { localStorage.setItem(KEY, value); } catch (error) { /* private mode: the choice lasts for this page only */ }
+  function update(value) {
+    stored = value;
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', { analytics_storage: value === 'granted' ? 'granted' : 'denied' });
       if (value === 'granted') loadAnalytics();
     }
+    window.dispatchEvent(new Event('luckyx-consent-change'));
+  }
+
+  function save(value) {
+    try { localStorage.setItem(KEY, value); } catch (error) { /* private mode: the choice lasts for this page only */ }
+    update(value);
   }
 
   function injectStyle() {
@@ -60,9 +66,15 @@
     document.body.appendChild(box);
   }
 
-  window.luckyxConsent = { open: show };
-
   var stored = read();
+  window.luckyxConsent = { open: show, granted: function () { return stored === 'granted'; } };
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY && e.key !== null) return;
+    var value = read();
+    if (value !== stored) update(value);
+    if (value === 'granted' || value === 'denied') hide();
+    else show();
+  });
   if (stored === 'granted') loadAnalytics();
   if (stored !== 'granted' && stored !== 'denied') {
     if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);

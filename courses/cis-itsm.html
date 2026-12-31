@@ -487,7 +487,8 @@
 <script>
   (function() {
     if (location.hash === '#free-quiz') document.documentElement.classList.add('lx-quiz-entry');
-    var t = localStorage.getItem('luckyx-theme');
+    var t;
+    try { t = localStorage.getItem('luckyx-theme'); } catch (e) { /* default theme */ }
     document.documentElement.setAttribute('data-theme', t || 'dark');
   })();
 </script>
@@ -754,7 +755,7 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 @media (max-width:720px){.quiz-gate-email-input{flex:0 0 auto;width:100%}}
 </style>
 <!-- /lx:css -->
-<script defer src="/analytics.js"></script>
+<script defer src="/analytics.js?v=20261231"></script>
 <link rel="stylesheet" href="/study.css?v=20261222c">
 <script defer src="/study.js?v=20261222c"></script>
 <link rel="stylesheet" media="screen" href="/inside.css">
@@ -1232,29 +1233,47 @@ details.quiz-overall[open] .quiz-overall-toggle::before{transform:rotate(90deg)}
 <script>
 const QUIZ={"slug": "cis-itsm", "code": "ITSM", "totalQuestionCount": 220, "convertKitFormId": "9183962"};
 const answers=[1, 1, 1, 2, 0, 0, 1, [0, 1, 2], 3, [0, 1, 2], [0, 1], 4, [1, 3, 4], [0, 4], 2];
+const quizStorage = (() => {
+  try {
+    const saved = window.localStorage;
+    const key = 'luckyx:storage-test:' + QUIZ.slug;
+    saved.setItem(key, '1');
+    saved.removeItem(key);
+    return saved;
+  } catch {
+    const pageData = new Map();
+    return {
+      get length() { return pageData.size; },
+      key: i => Array.from(pageData.keys())[i] ?? null,
+      getItem: key => pageData.get(key) ?? null,
+      setItem: (key, value) => pageData.set(key, String(value)),
+      removeItem: key => pageData.delete(key)
+    };
+  }
+})();
 const STORAGE_EMAIL='luckyx-email-unlocked:v1',STORAGE_EMAIL_SOURCE='luckyx-email-source:v1',STORAGE_EMAIL_LEGACY_PREFIX='luckyx-email:',STORAGE_ANSWERS='luckyx-answers:'+QUIZ.slug,STORAGE_SCORE='luckyx-score:'+QUIZ.slug,STORAGE_CURRENT='luckyx-current:'+QUIZ.slug;
 const themeToggle=document.getElementById('themeToggle'),stage=document.getElementById('quizStage'),stageGate=document.getElementById('quizStageGate'),cards=Array.from(document.querySelectorAll('.quiz-card')),dots=Array.from(document.querySelectorAll('.preview-dot[data-slot]')),prevBtn=document.getElementById('quizPrevBtn'),nextBtn=document.getElementById('quizNextBtn'),navMeta=document.getElementById('quizNavMeta'),stepLabel=document.getElementById('quizStepLabel'),tierLabel=document.getElementById('quizTierLabel'),miniScore=document.getElementById('quizMiniScore'),gateForm=document.getElementById('quizGateForm'),gateEmail=document.getElementById('quizGateEmail'),gateSubmit=document.getElementById('quizGateSubmit'),gateMessage=document.getElementById('quizGateMessage'),finalBlock=document.getElementById('quizFinal'),finalScoreText=document.getElementById('quizFinalScoreText'),finalScoreValue=document.getElementById('quizFinalScoreValue'),crossSell=document.getElementById('quizCrossSell'),toast=document.getElementById('quizToast');
 let emailReady=false,storedAnswers={},currentIndex=0,startEventSent=false,tier1EventSent=false,tier2EventSent=false;const drafts={};
-if(themeToggle){themeToggle.addEventListener('click',()=>{const current=document.documentElement.getAttribute('data-theme');const next=current==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',next);localStorage.setItem('luckyx-theme',next);});}
-function evt(name,extra){if(typeof gtag!=='function')return;gtag('event',name,Object.assign({cert:QUIZ.code},extra||{}));}
+if(themeToggle){themeToggle.addEventListener('click',()=>{const current=document.documentElement.getAttribute('data-theme');const next=current==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',next);quizStorage.setItem('luckyx-theme',next);});}
+function evt(name,extra){if(window.luckyxConsent?.granted?.()!==true||typeof gtag!=='function')return;gtag('event',name,Object.assign({cert:QUIZ.code},extra||{}));}
 function showToast(message){if(!toast)return;toast.textContent=message;toast.classList.add('show');window.clearTimeout(showToast._timer);showToast._timer=window.setTimeout(()=>toast.classList.remove('show'),2600);}
-function readJson(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback;}catch(err){return fallback;}}
+function readJson(key,fallback){try{const raw=quizStorage.getItem(key);return raw?JSON.parse(raw):fallback;}catch(err){return fallback;}}
 function normalizeSelection(value){if(!Array.isArray(value))return[];return Array.from(new Set(value.map((item)=>parseInt(item,10)).filter((item)=>Number.isInteger(item)&&item>=0))).sort((a,b)=>a-b);}
 function readAnswers(){const parsed=readJson(STORAGE_ANSWERS,{}),out={};if(!parsed||typeof parsed!=='object')return out;Object.keys(parsed).forEach((key)=>{const qi=parseInt(key,10),item=parsed[key];if(!Number.isInteger(qi)||qi<0||qi>=15||!item||typeof item!=='object')return;const selected=normalizeSelection(item.selected);if(!selected.length||typeof item.isCorrect!=='boolean')return;out[qi]={selected,isCorrect:item.isCorrect};});return out;}
-function readCurrent(){const raw=localStorage.getItem(STORAGE_CURRENT),value=parseInt(raw,10);return Number.isInteger(value)?value:null;}
-function hasGlobalUnlock(){return localStorage.getItem(STORAGE_EMAIL)==='1';}
-function cleanupLegacyEmailKeys(){const legacy=[];for(let i=0;i<localStorage.length;i+=1){const key=localStorage.key(i);if(key&&key.startsWith(STORAGE_EMAIL_LEGACY_PREFIX))legacy.push(key);}legacy.forEach((key)=>localStorage.removeItem(key));}
-function migrateLegacyUnlock(){if(hasGlobalUnlock()){cleanupLegacyEmailKeys();return true;}let source='';for(let i=0;i<localStorage.length;i+=1){const key=localStorage.key(i);if(!key||!key.startsWith(STORAGE_EMAIL_LEGACY_PREFIX))continue;if(localStorage.getItem(key)==='1'){source=key.slice(STORAGE_EMAIL_LEGACY_PREFIX.length);break;}}if(source){localStorage.setItem(STORAGE_EMAIL,'1');localStorage.setItem(STORAGE_EMAIL_SOURCE,source);}cleanupLegacyEmailKeys();return hasGlobalUnlock();}
-function writeAnswers(){localStorage.setItem(STORAGE_ANSWERS,JSON.stringify(storedAnswers));}
-function writeCurrent(){localStorage.setItem(STORAGE_CURRENT,String(currentIndex));}
+function readCurrent(){const raw=quizStorage.getItem(STORAGE_CURRENT),value=parseInt(raw,10);return Number.isInteger(value)?value:null;}
+function hasGlobalUnlock(){return quizStorage.getItem(STORAGE_EMAIL)==='1';}
+function cleanupLegacyEmailKeys(){const legacy=[];for(let i=0;i<quizStorage.length;i+=1){const key=quizStorage.key(i);if(key&&key.startsWith(STORAGE_EMAIL_LEGACY_PREFIX))legacy.push(key);}legacy.forEach((key)=>quizStorage.removeItem(key));}
+function migrateLegacyUnlock(){if(hasGlobalUnlock()){cleanupLegacyEmailKeys();return true;}let source='';for(let i=0;i<quizStorage.length;i+=1){const key=quizStorage.key(i);if(!key||!key.startsWith(STORAGE_EMAIL_LEGACY_PREFIX))continue;if(quizStorage.getItem(key)==='1'){source=key.slice(STORAGE_EMAIL_LEGACY_PREFIX.length);break;}}if(source){quizStorage.setItem(STORAGE_EMAIL,'1');quizStorage.setItem(STORAGE_EMAIL_SOURCE,source);}cleanupLegacyEmailKeys();return hasGlobalUnlock();}
+function writeAnswers(){quizStorage.setItem(STORAGE_ANSWERS,JSON.stringify(storedAnswers));}
+function writeCurrent(){quizStorage.setItem(STORAGE_CURRENT,String(currentIndex));}
 function scoreSlice(start,end){let answered=0,correct=0;for(let i=start;i<=end;i+=1){if(!storedAnswers[i])continue;answered+=1;if(storedAnswers[i].isCorrect)correct+=1;}return{answered,correct};}
-function saveScoreState(){const free5=scoreSlice(0,4),total15=scoreSlice(0,14);localStorage.setItem(STORAGE_SCORE,JSON.stringify({free5:free5.correct,total15:total15.correct}));}
+function saveScoreState(){const free5=scoreSlice(0,4),total15=scoreSlice(0,14);quizStorage.setItem(STORAGE_SCORE,JSON.stringify({free5:free5.correct,total15:total15.correct}));}
 function correctIndicesFor(qi){return(Array.isArray(answers[qi])?answers[qi].slice():[answers[qi]]).sort((a,b)=>a-b);}
 function isUnlocked(qi){return qi<5||emailReady;}
 function nextPendingIndex(){const max=emailReady?14:5;for(let i=0;i<=max;i+=1){if(!storedAnswers[i])return i;}return max;}
 function navigationLimit(){return nextPendingIndex();}
 function normalizeCurrent(candidate){const limit=navigationLimit();if(!Number.isInteger(candidate))return limit;if(candidate<0)return 0;if(candidate>limit)return limit;return candidate;}
-function sanitizeLockedState(){if(emailReady)return;const cleaned={};Object.keys(storedAnswers).forEach((key)=>{const qi=parseInt(key,10);if(Number.isInteger(qi)&&qi>=0&&qi<5)cleaned[qi]=storedAnswers[key];});storedAnswers=cleaned;writeAnswers();const free5=scoreSlice(0,4);localStorage.setItem(STORAGE_SCORE,JSON.stringify({free5:free5.correct,total15:free5.correct}));const storedCurrent=readCurrent();currentIndex=Number.isInteger(storedCurrent)?Math.min(storedCurrent,5):nextPendingIndex();writeCurrent();}
+function sanitizeLockedState(){if(emailReady)return;const cleaned={};Object.keys(storedAnswers).forEach((key)=>{const qi=parseInt(key,10);if(Number.isInteger(qi)&&qi>=0&&qi<5)cleaned[qi]=storedAnswers[key];});storedAnswers=cleaned;writeAnswers();const free5=scoreSlice(0,4);quizStorage.setItem(STORAGE_SCORE,JSON.stringify({free5:free5.correct,total15:free5.correct}));const storedCurrent=readCurrent();currentIndex=Number.isInteger(storedCurrent)?Math.min(storedCurrent,5):nextPendingIndex();writeCurrent();}
 function setMessage(text,cls){if(!gateMessage)return;gateMessage.textContent=text||'';gateMessage.classList.remove('is-error','is-success');if(cls)gateMessage.classList.add(cls);}
 function processSections(container){if(!container||container.dataset.processed)return;container.dataset.processed='1';const h5s=Array.from(container.querySelectorAll('h5'));if(!h5s.length)return;const sections=[];h5s.forEach((h5)=>{const title=h5.textContent.toLowerCase();let cls='exp-section';if(title.includes('correct answer'))cls+=' exp-correct-answer';else if(title.includes('source'))cls+=' exp-source';else if(title.includes('expert'))cls+=' exp-expert';else if(title.includes('why')||title.includes('wrong'))cls+=' exp-wrong';else if(title.includes('memory'))cls+=' exp-memory';else if(title.includes('real-world')||title.includes('example'))cls+=' exp-realworld';sections.push({cls,h5});});for(let i=0;i<sections.length;i+=1){const section=sections[i],div=document.createElement('div'),next=i<sections.length-1?sections[i+1].h5:null;div.className=section.cls;section.h5.parentNode.insertBefore(div,section.h5);div.appendChild(section.h5);while(div.nextSibling&&div.nextSibling!==next)div.appendChild(div.nextSibling);}}
 function showExplanations(qi){const card=document.getElementById('qcard'+qi);if(!card)return;const opts=card.querySelectorAll('.quiz-opt'),correct=correctIndicesFor(qi);opts.forEach((opt,index)=>{const per=opt.getAttribute('data-exp');if(!per||opt.querySelector('.quiz-opt-exp-inline'))return;const ok=correct.indexOf(index)!==-1,txt=per.replace(/^(CORRECT|INCORRECT):\s*/i,''),div=document.createElement('div'),icon=ok?'\u2713':'\u2717';div.className='quiz-opt-exp-inline '+(ok?'qoe-is-correct':'qoe-is-wrong');div.innerHTML='<div class="qoe-header">'+(ok?'<span class="qoe-correct">'+icon+' Correct</span>':'<span class="qoe-wrong">'+icon+' Incorrect</span>')+' <span class="qoe-letter">Option '+'ABCDEFG'[index]+'</span></div><div class="qoe-text"></div>';div.lastElementChild.textContent=txt;opt.appendChild(div);});const overall=document.getElementById('qexp'+qi);if(!overall)return;const content=overall.querySelector('.quiz-overall-content');if(!content||!content.innerHTML.trim())return;processSections(content);overall.open=false;overall.style.display='block';}
@@ -1278,10 +1297,10 @@ function submitAnswer(){const qi=parseInt(this.dataset.q,10);if(!isUnlocked(qi)|
 document.querySelectorAll('.quiz-submit-btn[data-q]').forEach((btn)=>btn.addEventListener('click',submitAnswer));
 if(prevBtn){prevBtn.addEventListener('click',()=>{if(currentIndex===0||currentIndex===5&&!emailReady)return;currentIndex-=1;render();scrollToCurrent();});}
 if(nextBtn){nextBtn.addEventListener('click',()=>{const complete=scoreSlice(0,14).answered===15,limit=complete?14:navigationLimit();if(currentIndex===5&&!emailReady)return;if(!storedAnswers[currentIndex]||currentIndex>=limit)return;currentIndex+=1;render();scrollToCurrent();if(currentIndex===5&&!emailReady&&gateEmail)window.setTimeout(()=>gateEmail.focus(),180);});}
-function handleGateSubmit(event){event.preventDefault();const email=gateEmail.value.trim().toLowerCase(),valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&email.length<=254;if(!valid){setMessage('Use a valid email address.','is-error');return;}gateSubmit.disabled=true;gateSubmit.textContent='Sending...';setMessage('');fetch('https://app.convertkit.com/forms/'+QUIZ.convertKitFormId+'/subscriptions',{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({email_address:email,fields:{source:'quiz-gate-'+QUIZ.slug}})}).then((response)=>{if(!response.ok&&response.status!==200&&response.status!==201)throw new Error('gate failed');localStorage.setItem(STORAGE_EMAIL,'1');localStorage.setItem(STORAGE_EMAIL_SOURCE,QUIZ.slug);cleanupLegacyEmailKeys();evt('quiz_email_submit');if(typeof gtag==='function')gtag('event','generate_lead',{event_category:'email_capture',event_label:'quiz-gate',source:'quiz-gate',cert:QUIZ.code,value:1});showToast('Questions 6-15 are ready.');gateForm.reset();setMessage('');gateSubmit.disabled=false;gateSubmit.textContent='Continue with 10 More Questions';setEmailAccess(true);currentIndex=Math.max(currentIndex,5);render();}).catch(()=>{gateSubmit.disabled=false;gateSubmit.textContent='Continue with 10 More Questions';setMessage('That did not go through. Please try again.','is-error');});}
+function handleGateSubmit(event){event.preventDefault();const email=gateEmail.value.trim().toLowerCase(),valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&email.length<=254;if(!valid){setMessage('Use a valid email address.','is-error');return;}gateSubmit.disabled=true;gateSubmit.textContent='Sending...';setMessage('');fetch('https://app.convertkit.com/forms/'+QUIZ.convertKitFormId+'/subscriptions',{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({email_address:email,fields:{source:'quiz-gate-'+QUIZ.slug}})}).then((response)=>{if(!response.ok&&response.status!==200&&response.status!==201)throw new Error('gate failed');quizStorage.setItem(STORAGE_EMAIL,'1');quizStorage.setItem(STORAGE_EMAIL_SOURCE,QUIZ.slug);cleanupLegacyEmailKeys();window.luckyxLead?.('quiz-gate',QUIZ.code);showToast('Questions 6-15 are ready.');gateForm.reset();setMessage('');gateSubmit.disabled=false;gateSubmit.textContent='Continue with 10 More Questions';setEmailAccess(true);currentIndex=Math.max(currentIndex,5);render();}).catch(()=>{gateSubmit.disabled=false;gateSubmit.textContent='Continue with 10 More Questions';setMessage('That did not go through. Please try again.','is-error');});}
 if(gateForm)gateForm.addEventListener('submit',handleGateSubmit);
 window.luckyxClickContext=function(){const total=scoreSlice(0,14);return{cert:QUIZ.code,quiz_answered:total.answered,quiz_score:total.correct,quiz_unlocked:emailReady?'yes':'no'};};
-migrateLegacyUnlock();storedAnswers=readAnswers();emailReady=hasGlobalUnlock();if(emailReady){currentIndex=readCurrent();}else{sanitizeLockedState();}startEventSent=Object.keys(storedAnswers).length>0;tier1EventSent=scoreSlice(0,4).answered===5;tier2EventSent=scoreSlice(0,14).answered===15;setEmailAccess(emailReady);render();evt('quiz_page_view');
+migrateLegacyUnlock();storedAnswers=readAnswers();emailReady=hasGlobalUnlock();if(emailReady){currentIndex=readCurrent();}else{sanitizeLockedState();}startEventSent=Object.keys(storedAnswers).length>0;tier1EventSent=scoreSlice(0,4).answered===5;tier2EventSent=scoreSlice(0,14).answered===15;setEmailAccess(emailReady);render();document.addEventListener('DOMContentLoaded',()=>evt('quiz_page_view'),{once:true});
 </script>
 </body>
 </html>

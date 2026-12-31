@@ -101,7 +101,8 @@
 
 <script>
   (function() {
-    var t = localStorage.getItem('luckyx-theme');
+    var t;
+    try { t = localStorage.getItem('luckyx-theme'); } catch (e) { /* default theme */ }
     if (t) document.documentElement.setAttribute('data-theme', t);
     else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
     else document.documentElement.setAttribute('data-theme', 'light');
@@ -261,7 +262,7 @@ a:hover { text-decoration: underline; }
   .bp-table-wrap .bp-domain-table { min-width: 500px; }
 }
 </style>
-<script defer src="/analytics.js"></script>
+<script defer src="/analytics.js?v=20261231"></script>
 <link rel="stylesheet" media="screen" href="/inside.css">
 <script defer src="/inside.js"></script>
 </head>
@@ -544,7 +545,7 @@ console.log(readOffice(ga));</code></pre>
 
         <h2 id="free-questions">Try 15 free practice questions</h2>
 
-        <p>The <a href="/courses/cad.html#free-quiz">CAD course page</a> has a 15-question free preview. Each question shows per-option explanations after you answer, with links to the relevant Zurich documentation. No email required, no paywall.</p>
+        <p>Try the first five questions in the <a href="/courses/cad.html#free-quiz">CAD preview</a> without signing up. Enter your email to unlock questions 6&ndash;15 for free. Each answer comes with an explanation.</p>
 
         <p>If you score above 75% on the free preview without studying, focus your remaining prep on Managing Applications (25%) and whichever 20% domain scored lowest. If you score below 50%, start from week 1 of the study plan above and give yourself the full six weeks.</p>
 
@@ -567,6 +568,11 @@ console.log(readOffice(ga));</code></pre>
           <a href="https://www.udemy.com/course/pass-your-servicenow-cad-exam/?referralCode=CF61F2B36C7F02F40EFB" target="_blank" rel="sponsored noopener" class="bp-cta-btn">Get the 320-question practice test</a>
         </div>
 
+
+        <p id="build-agent-example"><strong>Build ServiceNow apps with AI</strong><br>
+          Build Agent can turn a plain-language request into a first version of an app. See how I plan a change around an existing catalog item and decide when to use Workflow Studio.
+          <a data-build-agent="cad_guide" href="https://lukaszszumilas.com/build-agent/?via=cad&amp;utm_source=luckyx&amp;utm_medium=referral&amp;utm_campaign=build_agent&amp;utm_content=cad_guide#course">Explore my upcoming ServiceNow Build Agent course on Udemy</a>.
+        </p>
 
         <!-- EMAIL CAPTURE -->
         <div class="bp-email-section">
@@ -618,7 +624,7 @@ document.getElementById('themeToggle').addEventListener('click', function() {
   var cur = document.documentElement.getAttribute('data-theme') || 'dark';
   var next = cur === 'light' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('luckyx-theme', next);
+  try { localStorage.setItem('luckyx-theme', next); } catch (e) { /* current page only */ }
 });
 </script>
 

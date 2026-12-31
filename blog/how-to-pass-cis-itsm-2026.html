@@ -100,7 +100,8 @@
 
 <script>
   (function() {
-    var t = localStorage.getItem('luckyx-theme');
+    var t;
+    try { t = localStorage.getItem('luckyx-theme'); } catch (e) { /* default theme */ }
     if (t) document.documentElement.setAttribute('data-theme', t);
     else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
     else document.documentElement.setAttribute('data-theme', 'light');
@@ -258,7 +259,7 @@ a:hover { text-decoration: underline; }
 .bp-footer { text-align: center; padding: 40px 24px; font-size: 0.84rem; color: var(--text-faint); border-top: 1px solid var(--border); margin-top: 60px; }
 .bp-footer a { color: var(--text-dim); }
 </style>
-<script defer src="/analytics.js"></script>
+<script defer src="/analytics.js?v=20261231"></script>
 <link rel="stylesheet" media="screen" href="/inside.css">
 <script defer src="/inside.js"></script>
 </head>
@@ -529,7 +530,7 @@ a:hover { text-decoration: underline; }
 
         <h2 id="free-questions">Try free practice questions</h2>
 
-        <p>The <a href="/courses/cis-itsm.html#free-quiz">CIS-ITSM course page</a> has free practice questions you can try right now. Each question shows per-option explanations after you answer, so you can see exactly why an option is correct or incorrect. No email required. No paywall. Scroll to the quiz section and start.</p>
+        <p>Try the first five questions in the <a href="/courses/cis-itsm.html#free-quiz">CIS-ITSM preview</a> without signing up. Enter your email to unlock questions 6&ndash;15 for free. You can review why each option is right or wrong after you answer.</p>
 
         <p>These free questions cover the same format as the full 220-question bank: multiple choice, multi-select, scenario-based. They will give you a feel for the difficulty level and the kind of reasoning the exam requires.</p>
 
@@ -609,7 +610,7 @@ document.getElementById('themeToggle').addEventListener('click', function() {
   var cur = document.documentElement.getAttribute('data-theme') || 'dark';
   var next = cur === 'light' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('luckyx-theme', next);
+  try { localStorage.setItem('luckyx-theme', next); } catch (e) { /* current page only */ }
 });
 </script>
 
@@ -629,7 +630,7 @@ document.getElementById('themeToggle').addEventListener('click', function() {
     })
     .then(function(r) {
       if (!r.ok) throw new Error('Subscription failed');
-      if (typeof gtag === 'function') gtag('event', 'generate_lead', {source: 'blog-roadmap'});
+      window.luckyxLead?.('blog-roadmap');
     })
     .then(function() {
       form.innerHTML = '<p style="color:var(--orange);font-weight:600;">Check your inbox for the roadmap PDF.</p>';
